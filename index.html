@@ -660,6 +660,8 @@ body.cal-grabbing,body.cal-grabbing *{cursor:grabbing!important;user-select:none
 [data-theme="dark"] .cchip.u-none{background:rgba(255,255,255,.07);color:var(--muted)}
 .nhead{display:flex;align-items:center;gap:7px;margin-bottom:3px}
 .nhead .ptitle{margin:0}
+.subby{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.3;overflow-wrap:anywhere}.subby b{font-weight:600;color:var(--ink-2)}
+.mf-sub{font-size:11.5px;color:var(--muted);align-self:center;line-height:1.3;min-width:0;margin-right:6px;overflow-wrap:anywhere}.mf-sub b{font-weight:600;color:var(--ink-2)}.mf-sub:empty{display:none}
 .ava{width:22px;height:22px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;font-family:"Outfit";display:inline-grid;place-items:center;flex-shrink:0;letter-spacing:.02em;text-transform:capitalize}
 .pagenav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;background:#1b1f23;border:1px solid #2c3137;border-radius:16px;padding:6px;box-shadow:0 10px 34px rgba(0,0,0,.32);z-index:40}
 .pnav{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:transparent;color:#99a3a0;padding:8px 20px;border-radius:11px;font-weight:600;font-size:11px;letter-spacing:.02em;min-width:76px;transition:.14s}
@@ -1050,6 +1052,8 @@ body.phone .mh .x{width:44px;height:44px}
 body.phone .mb{flex:1 1 auto;max-height:none;padding:16px 14px}
 body.phone .mf{flex-wrap:wrap;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));position:sticky;bottom:0}
 body.phone .mf>span{display:none}
+body.phone .mf>span.mf-sub{display:block;flex:1 1 100%;order:-2;margin:0 0 2px;font-size:12px}
+body.phone .mf>span.mf-sub:empty{display:none}
 body.phone .mf .btn{min-height:46px;flex:1 1 30%;justify-content:center}
 body.phone .mf .btn.primary{flex:1 1 100%;order:-1}
 /* calendar header wraps into two rows: title + arrows, then the switches */
@@ -1280,7 +1284,7 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
       </div>
       <div class="frow"><label>Notes <span class="opt">— optional</span></label><textarea class="inp" id="fNotes" placeholder="Anything the editor should know…"></textarea></div>
     </div>
-    <div class="mf"><button class="btn del-entry" id="delEntry" type="button" style="display:none" title="Delete this entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><span id="delLabel">Delete</span></button><button class="btn" id="dupEntry" type="button" style="display:none">Duplicate</button><span style="flex:1"></span><button class="btn" data-close>Cancel</button><button class="btn primary" id="saveEntry">Save Entry</button></div>
+    <div class="mf"><span class="mf-sub" id="subByNote"></span><button class="btn del-entry" id="delEntry" type="button" style="display:none" title="Delete this entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><span id="delLabel">Delete</span></button><button class="btn" id="dupEntry" type="button" style="display:none">Duplicate</button><span style="flex:1"></span><button class="btn" data-close>Cancel</button><button class="btn primary" id="saveEntry">Save Entry</button></div>
   </div>
 </div>
 
@@ -1485,7 +1489,7 @@ let FBSDK={};
 const backend={
   async upsertClient(c){const i=state.clients.findIndex(x=>x.abbr===c.abbr);if(i>=0)state.clients[i]=c;else state.clients.push(c);if(fb())await FBSDK.setDoc(FBSDK.doc(db,"clients",c.abbr),c);else LS.set(LK_C,state.clients);},
   async removeClient(abbr){state.clients=state.clients.filter(c=>c.abbr!==abbr);if(fb())await FBSDK.deleteDoc(FBSDK.doc(db,"clients",abbr));else LS.set(LK_C,state.clients);},
-  async upsertTask(t){const i=state.tasks.findIndex(x=>x.id===t.id);if(i>=0)state.tasks[i]=t;else state.tasks.push(t);if(fb())await FBSDK.setDoc(FBSDK.doc(db,"tasks",t.id),t);else LS.set(LK_T,state.tasks);},
+  async upsertTask(t){const i=state.tasks.findIndex(x=>x.id===t.id);stampSubmitter(t,i>=0?state.tasks[i]:null);if(i>=0)state.tasks[i]=t;else state.tasks.push(t);if(fb())await FBSDK.setDoc(FBSDK.doc(db,"tasks",t.id),t);else LS.set(LK_T,state.tasks);},
   async removeTask(id){state.tasks=state.tasks.filter(t=>t.id!==id);if(fb())await FBSDK.deleteDoc(FBSDK.doc(db,"tasks",id));else LS.set(LK_T,state.tasks);},
   async saveEditors(){if(fb())await FBSDK.setDoc(FBSDK.doc(db,"config","editors"),{list:EDITORS_LIST});else LS.set(LK_ED,EDITORS_LIST);},
   async saveCategories(){if(fb())await FBSDK.setDoc(FBSDK.doc(db,"config","categories"),{list:CATEGORIES});else LS.set(LK_CAT,CATEGORIES);},
@@ -1635,6 +1639,62 @@ function handleVersionDoc(list){
   else if(nonce&&nonce!==APPVER_NONCE){APPVER_NONCE=nonce;forceReload("n:"+nonce);}
 }
 function isAdmin(){return MYROLE==="admin";}
+
+/* ===== Submitted by (v2.28.0) =====
+   Every task records who put it in: createdBy = the Google ID the person
+   signed in with (their sign-in email, lowercase). That is what is shown, as
+   is — Daniel's call (2026-11-13): the Google ID, not a display name. It is
+   stamped in the one place every task write passes through (the raw
+   backend.upsertTask), so the New Entry form, the calendar quick-adds, batch
+   create, CSV import, Jarvis proposals and undo/redo all get it without each
+   having to remember. Editing keeps the original stamp; duplicating gives the
+   copy the duplicator's. Tasks from before this version carry no stamp and
+   read "not recorded" — never guessed. Tasks made by the Slack bridge arrive
+   with createdBy "slack:<handle>", createdByName and createdVia:"slack". */
+function submitterSelf(){
+  return (MYEMAIL||"").toLowerCase();
+}
+function stampSubmitter(t,prev){
+  if(!t)return t;
+  if(prev){
+    if(!t.createdBy&&prev.createdBy){t.createdBy=prev.createdBy;if(prev.createdByName)t.createdByName=prev.createdByName;if(prev.createdVia)t.createdVia=prev.createdVia;}
+    return t;
+  }
+  if(!t.createdBy){const me=submitterSelf();if(me)t.createdBy=me;}
+  return t;
+}
+function submitterLabel(t){
+  if(!t||!t.createdBy)return "";
+  const id=String(t.createdBy);
+  if(/^slack:/.test(id))return t.createdByName||("@"+id.slice(6));
+  return id.toLowerCase();
+}
+function submitterWhen(ts,withTime){
+  if(!ts)return "";
+  const d=new Date(typeof ts==="number"?ts:(Number(ts)||ts));if(isNaN(d))return "";
+  const o={month:"short",day:"numeric"};if(d.getFullYear()!==new Date().getFullYear())o.year="numeric";
+  if(withTime){o.hour="numeric";o.minute="2-digit";}
+  try{return new Intl.DateTimeFormat("en-US",{timeZone:projTZ(),...o}).format(d);}catch(e){return d.toLocaleDateString("en-US",o);}
+}
+function submitterHTML(t){
+  const who=submitterLabel(t);if(!who)return "";
+  const via=t.createdVia==="slack"?" via Slack":"",when=submitterWhen(t.createdAt);
+  return `<div class="subby" title="Submitted by ${esc(t.createdBy)}">Submitted by <b>${esc(who)}</b>${via}${when?" · "+esc(when):""}</div>`;
+}
+function setSubmitterNote(t){
+  const el=$("#subByNote");if(!el)return;
+  if(t){
+    const who=submitterLabel(t),when=submitterWhen(t.createdAt,true);
+    el.innerHTML=who
+      ?`Submitted by <b>${esc(who)}</b>${t.createdVia==="slack"?" via Slack":""}${when?" · "+esc(when):""}`
+      :`Submitted by <b>not recorded</b>${when?" · added "+esc(when):""}`;
+    el.title=t.createdBy||"";
+  }else{
+    const me=submitterSelf();
+    el.innerHTML=me?`Will be recorded as submitted by <b>${esc(me)}</b>`:"";
+    el.title=me;
+  }
+}
 async function setRole(email,role){email=(email||"").trim().toLowerCase();if(!email||!/.+@.+\..+/.test(email)){toast("Enter a valid email");return;}if(OWNERS.includes(email)){toast("That address is a permanent owner");return;}if(!isAdmin()){toast("Admins only");return;}await backend.setRole(email,role);toast(roleLabel(role)+" access set for "+email);}
 async function removeRoleFor(email){if(!isAdmin())return;if(OWNERS.includes(email)){toast("Owners can't be removed");return;}await backend.removeRole(email);toast("Access removed for "+email);}
 async function renameRole(oldEmail,newEmail){
@@ -1838,7 +1898,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clientByAbbr=a=>state.clients.find(c=>c.abbr===a);
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1900);}
-const APP_VERSION="2.27.0", APP_BUILD="2026-11-06";
+const APP_VERSION="2.28.0", APP_BUILD="2026-11-13";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -3175,6 +3235,7 @@ function rowHTML(t){
         ${t.footageUrl2?link(t.footageUrl2,"Additional footage — second location",ICON.folder):""}
         ${link(t.audioUrl,"Audio file",ICON.audio)}
       </div>
+      ${submitterHTML(t)}
     </div>
     <div class="rowacts">
       ${(t.type==="daily"||t.type==="longform")?`<button class="ic deliv ${t.delivered?"on":""}" data-act="deliv" title="${t.delivered?"Delivered to Slack — click to unmark":"Mark delivered to Slack"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>`:""}
@@ -3287,6 +3348,7 @@ async function dupTask(id){
   if(state.locked)return;
   const t=state.tasks.find(x=>x.id===id);if(!t)return;
   const copy={...t,id:"t"+Date.now()+Math.random().toString(36).slice(2,6),projectName:"(copy) "+(t.projectName||clientNameFor(t)),completed:false,completedAt:null,createdAt:Date.now()};
+  delete copy.createdBy;delete copy.createdByName;delete copy.createdVia; // the copy is the duplicator's
   await backend.upsertTask(copy);touchActivity();refreshUI();toast("Project duplicated");
 }
 function clientNameFor(t){const c=clientByAbbr(t.clientAbbr);return c?c.name:t.clientAbbr;}
@@ -3329,6 +3391,7 @@ function openAdd(prefillDate,prefillClient){
   $("#fName").value="";$("#fAssignee").value="";$("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value="";
   $("#fDue").value=prefillDate||"";const fd=$("#fDelivered");if(fd)fd.checked=false;const fr=$("#fRecur");if(fr)fr.value="none";const fv=$("#fRevision");if(fv)fv.checked=false;const fp=$("#fPriority");if(fp)fp.checked=false;const fcx=$("#fCaptions");if(fcx)fcx.checked=false;const fmu=$("#fMusic");if(fmu)fmu.checked=false;const fst=$("#fScreenTitle");if(fst)fst.value="";
   const de=$("#dupEntry");if(de)de.style.display="none";const del=$("#delEntry");if(del){del.style.display="none";del.classList.remove("armed");const dl=$("#delLabel");if(dl)dl.textContent="Delete";}
+  setSubmitterNote(null);
   setModalRO(false);
   $("#addScrim").classList.add("open");
 }
@@ -3338,6 +3401,7 @@ async function dupFilming(id){
   if(state.locked)return;
   const t=state.tasks.find(x=>x.id===id);if(!t)return;
   const copy={...t,id:"t"+Date.now()+Math.random().toString(36).slice(2,6),completed:false,completedAt:null,recurred:false,footageUrl:"",footageUrl2:"",delivered:false,createdAt:Date.now()};
+  delete copy.createdBy;delete copy.createdByName;delete copy.createdVia; // the copy is the duplicator's
   await backend.upsertTask(copy);refreshUI();toast("Footage run duplicated");
 }
 function bizDaysUntil(ds){
@@ -3554,6 +3618,7 @@ function convertSticky(id){
   $("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value=t.notes||"";
   const fd=$("#fDelivered");if(fd)fd.checked=false;const fr=$("#fRecur");if(fr)fr.value="none";const fv=$("#fRevision");if(fv)fv.checked=false;const fp=$("#fPriority");if(fp)fp.checked=false;const fcx=$("#fCaptions");if(fcx)fcx.checked=false;const fmu=$("#fMusic");if(fmu)fmu.checked=false;const fst=$("#fScreenTitle");if(fst)fst.value="";
   const de=$("#dupEntry");if(de)de.style.display="none";
+  setSubmitterNote(t);
   $("#addScrim").classList.add("open");
 }
 function filmingHTML(){
@@ -3620,6 +3685,7 @@ function openEdit(id){
   $("#fProject").value=t.projectUrl||"";$("#fFootage").value=t.footageUrl||"";$("#fFootage2").value=t.footageUrl2||"";$("#fAudio").value=t.audioUrl||"";$("#fNotes").value=t.notes||"";
   const fd=$("#fDelivered");if(fd)fd.checked=!!t.delivered;const fr=$("#fRecur");if(fr)fr.value=t.recur||"none";const fv=$("#fRevision");if(fv)fv.checked=!!t.revision;const fp=$("#fPriority");if(fp)fp.checked=!!t.priority;const fcx=$("#fCaptions");if(fcx)fcx.checked=!!t.captions;const fmu=$("#fMusic");if(fmu)fmu.checked=!!t.music;const fst=$("#fScreenTitle");if(fst)fst.value=t.screenTitle||"";
   const de=$("#dupEntry");if(de)de.style.display=ro?"none":"";const del=$("#delEntry");if(del){del.style.display=ro?"none":"";del.classList.remove("armed");const dl=$("#delLabel");if(dl)dl.textContent="Delete";}
+  setSubmitterNote(t);
   setModalRO(ro);
   $("#addScrim").classList.add("open");
 }
