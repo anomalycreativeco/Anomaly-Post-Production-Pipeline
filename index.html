@@ -578,6 +578,24 @@ textarea.inp{resize:vertical;min-height:64px}
 .stitle{font-size:12px;color:var(--sage-800);font-weight:600;margin:1px 0 3px}
 .captag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--sage-tint);color:var(--sage-800);margin:0 6px 4px 0}
 .cl-days .clStarted{margin-left:14px}
+/* client last day (v2.29.0) */
+.cl-days .clEnds{margin-left:10px}
+.cl-endclr{border:0;background:none;color:var(--muted);font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:3px 2px;text-decoration:underline}
+.cl-endclr:hover{color:var(--ink)}
+.cl-endclr[hidden]{display:none}
+.cl-endtag{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:var(--amber-soft);color:var(--amber);white-space:nowrap;margin-left:4px}
+.cl-endtag.ended{background:var(--line-2);color:var(--ink-2)}
+.cl-after{border:1px solid var(--red);background:var(--red-soft);color:var(--red);border-radius:999px;font-family:inherit;font-size:11px;font-weight:700;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.cl-after:hover{background:var(--red);color:#fff}
+.cl-item.ended .name-ed,.cl-item.ended .abbr-ed{color:var(--muted)}
+.cl-item.ended .dchip.on{opacity:.45}
+.pc-ended{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 7px;background:var(--line-2);color:var(--ink-2)}
+#endSummary{font-size:13px;line-height:1.5;margin-bottom:10px}
+#endList{overflow-x:auto}
+#endList table{width:100%;border-collapse:collapse;font-size:12.5px}
+#endList th{text-align:left;font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.55;padding:6px 8px}
+#endList td{padding:6px 8px;border-top:1px solid var(--line)}
+#endList td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
 .cl-start{border:1px solid var(--line-2);border-radius:7px;padding:3px 6px;font-size:11.5px;background:var(--paper);color:var(--ink);font-family:inherit}
 .search{position:relative;margin-bottom:12px}
 .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
@@ -1248,6 +1266,13 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
     <div class="mf"><span style="flex:1"></span><button class="btn" data-aiclose>Reject all</button><button class="btn primary" id="aiAccept" disabled>Accept</button></div>
   </div>
 </div>
+<div class="scrim" id="endScrim">
+  <div class="modal">
+    <div class="mh"><h2 id="endTitle">After the last day</h2><button class="x" data-endclose><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="mb"><div id="endSummary"></div><div id="endList"></div></div>
+    <div class="mf"><span style="flex:1"></span><button class="btn" id="endKeep" data-endclose>Keep them</button><button class="btn del-entry" id="endDelete">Delete</button></div>
+  </div>
+</div>
 <div class="scrim" id="socScrim">
   <div class="modal">
     <div class="mh"><h2>Paste social links</h2><button class="x" data-socclose><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1883,6 +1908,11 @@ function addCadence(ds,recur){
 async function maybeRecur(t){
   if(t.type!=="filming"||!t.recur||t.recur==="none"||t.recurred)return;
   const next=addCadence(t.dueDate||todayStr(),t.recur);if(!next)return;
+  const _why=afterEndNote(t.clientAbbr,next);
+  if(_why){   // the series stops at the client's last day instead of spawning a run past it
+    await backend.upsertTask({...t,completed:true,completedAt:t.completedAt||Date.now(),recurred:true});
+    refreshUI();toast("No next footage run: "+_why);return;
+  }
   await backend.upsertTask({...t,completed:true,completedAt:t.completedAt||Date.now(),recurred:true});
   const child={...t,id:"t"+Date.now()+Math.random().toString(36).slice(2,6),dueDate:next,completed:false,completedAt:null,recurred:false,footageUrl:"",footageUrl2:"",delivered:false,createdAt:Date.now()};
   await backend.upsertTask(child);refreshUI();toast("Next footage run scheduled for "+next);
@@ -1897,8 +1927,28 @@ async function afterConfigChange(){rebuildConfigUI();render();}
 const $=s=>document.querySelector(s);
 const esc=s=>(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clientByAbbr=a=>state.clients.find(c=>c.abbr===a);
+/* ===== Client last day (v2.29.0) =====
+   startDate floors a client's posting schedule; endDate (the "Last day" in the
+   Clients manager) caps it. Outside that window nothing schedule-driven
+   exists: no ghost slots, no "missed", no 30-day stats, no batch or next-slot
+   dates. Real entries are never changed by it. One dated after the last day
+   stays until a person deletes it, and the Clients manager says how many
+   there are. Everything on or before the last day is untouched history. */
+function clientActiveOn(c,ds){return !!c&&(!c.startDate||c.startDate<=ds)&&(!c.endDate||c.endDate>=ds);}
+function clientEnded(c,today){return !!(c&&c.endDate&&c.endDate<(today||todayStr()));}
+function entriesAfterEnd(c){
+  if(!c||!c.endDate)return [];
+  return state.tasks.filter(t=>t.clientAbbr===c.abbr&&t.dueDate&&t.dueDate>c.endDate).sort((a,b)=>a.dueDate<b.dueDate?-1:a.dueDate>b.dueDate?1:0);
+}
+function dayLabel(ds){const d=new Date(ds+"T12:00");return isNaN(d)?String(ds||""):d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});}
+// "" when ds is inside the client's window, otherwise the sentence to show
+function afterEndNote(abbr,ds){
+  const c=clientByAbbr(abbr);
+  if(!c||!c.endDate||!ds||ds<=c.endDate)return "";
+  return `${c.name}'s last day ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
+}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1900);}
-const APP_VERSION="2.28.0", APP_BUILD="2026-11-13";
+const APP_VERSION="2.29.0", APP_BUILD="2026-12-10";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -1981,8 +2031,10 @@ function nextOpenSlots(abbr,count,fromDate){
   const d=new Date(start+"T00:00:00");
   if(isNaN(d))return out;
   const booked=cand=>state.tasks.some(t=>t.clientAbbr===abbr&&t.dueDate===cand&&t.type!=="filming"&&t.type!=="braindump");
+  const _cl=clientByAbbr(abbr), _end=(_cl&&_cl.endDate)||"";   // never past the client's last day
   for(let i=0;i<400&&out.length<count;i++,d.setDate(d.getDate()+1)){
     const cand=ymd(d);
+    if(_end&&cand>_end)break;
     if(days.length&&!days.includes(d.getDay()))continue;
     if(isSkipped(abbr,cand)||booked(cand)||used.has(cand))continue;
     out.push(cand); used.add(cand);
@@ -2053,7 +2105,7 @@ function renderBatchPreview(){
   const short=rows.filter(r=>!r.due&&!r.skip).length;
   const nice=ds=>new Date(ds+"T12:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
   const last=rows.length-1;
-  el.innerHTML=`<div class="sum">${rows.length} folder${rows.length>1?"s":""} &rarr; ${abbr}${days.length?"":" (no posting schedule set — using every day)"}${short?` &middot; <span class="warn">${short} couldn't be placed</span>`:""}${skipped?` &middot; <span class="bskipnote">${skipped} skipped as scratch</span>`:""}${rows.length>1?' &middot; drag to reorder — the top one goes out first':""}</div>
+  el.innerHTML=`<div class="sum">${rows.length} folder${rows.length>1?"s":""} &rarr; ${abbr}${days.length?"":" (no posting schedule set — using every day)"}${short?` &middot; <span class="warn">${short} couldn't be placed${(clientByAbbr(abbr)||{}).endDate?" &mdash; "+esc(abbr)+"'s last day is "+dayLabel(clientByAbbr(abbr).endDate):""}</span>`:""}${skipped?` &middot; <span class="bskipnote">${skipped} skipped as scratch</span>`:""}${rows.length>1?' &middot; drag to reorder — the top one goes out first':""}</div>
     <table><thead><tr><th></th><th>Due</th><th>Project name</th><th>Footage</th></tr></thead><tbody>
     ${rows.map((r,i)=>`<tr class="brow${r.skip?" bskip":""}" data-bi="${i}">
       <td class="bord"><span class="bnum">${r.skip?"&mdash;":i+1}</span>
@@ -2144,7 +2196,7 @@ async function fetchFrameioFolders(){
 }
 function openBatch(){
   if(state.locked||!canEdit()){toast("Managers and admins only");return;}
-  fillClientSelect($("#bClient"));
+  fillClientSelect($("#bClient"),{activeOnly:true});
   $("#bType").innerHTML=TYPES.filter(t=>t.id!=="filming"&&t.id!=="braindump").map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("");
   $("#bAssignee").innerHTML=bdEdOpts("");
   $("#bStart").value=todayStr();
@@ -2669,7 +2721,7 @@ function calendarHTML(tasks){
   const ghostsFor=(ds)=>{
     if(!showGhosts||ds>horizon)return"";
     const wd=new Date(ds+"T00:00:00").getDay();
-    const due=state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&(!c.startDate||ds>=c.startDate)&&(state.cat==="all"||c.cat===state.cat)&&(!state.clientFilter||c.abbr===state.clientFilter)&&!state.tasks.some(t=>t.clientAbbr===c.abbr&&t.dueDate===ds&&t.type!=="filming"&&t.type!=="braindump")&&!isSkipped(c.abbr,ds));
+    const due=state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&clientActiveOn(c,ds)&&(state.cat==="all"||c.cat===state.cat)&&(!state.clientFilter||c.abbr===state.clientFilter)&&!state.tasks.some(t=>t.clientAbbr===c.abbr&&t.dueDate===ds&&t.type!=="filming"&&t.type!=="braindump")&&!isSkipped(c.abbr,ds));
     if(ds<todayLocal) return ds<STATS_SINCE?"":due.map(c=>`<button class="cchip ghost missed" data-mclient="${esc(c.abbr)}" data-mdate="${ds}" title="Missed scheduled post for ${esc(c.name)} — check to mark done, drag to reschedule, or × to dismiss"><span class="ghost-check" data-mdone="1" title="Mark completed"></span><span class="ghost-mlbl">${esc(c.abbr)} · missed</span><span class="ghost-x" data-mx="1" title="Dismiss">×</span></button>`).join("");
     return due.map(c=>`<button class="cchip ghost" data-gdate="${ds}" data-gclient="${esc(c.abbr)}" title="Scheduled post for ${esc(c.name)} — click to add">${esc(c.abbr)} · +</button>`).join("");
   };
@@ -2897,7 +2949,7 @@ function perClientStats(){
     const open=posts.filter(t=>!t.completed).length;
     const sched=SCHEDULE[c.abbr]||[];
     let scheduled30=0,delivered30=0;const missedDates=[];
-    if(sched.length)days.forEach(({ds,wd})=>{if(c.startDate&&ds<c.startDate)return;if(sched.includes(wd)){scheduled30++;if(posts.some(t=>t.dueDate===ds&&t.completed))delivered30++;else missedDates.push(ds);}});
+    if(sched.length)days.forEach(({ds,wd})=>{if(!clientActiveOn(c,ds))return;if(sched.includes(wd)){scheduled30++;if(posts.some(t=>t.dueDate===ds&&t.completed))delivered30++;else missedDates.push(ds);}});
     const missed30=scheduled30-delivered30;
     const missRate=scheduled30?missed30/scheduled30:null;
     const tc={};posts.forEach(t=>{tc[t.type]=(tc[t.type]||0)+1;});const typeData=Object.keys(tc).map(t=>({label:(TYPE_MAP[t]||{}).label||t,value:tc[t],color:(TYPE_MAP[t]||{}).color||"#c4c9c7"}));
@@ -2905,7 +2957,7 @@ function perClientStats(){
     let health="ok";
     if((missRate!=null&&missRate>=0.34)||overdue>=4||missedNow>=2||(onTimeRate!=null&&onTimeRate<60))health="bad";
     else if((missRate!=null&&missRate>=0.12)||overdue>=1||(onTimeRate!=null&&onTimeRate<85))health="warn";
-    return {abbr:c.abbr,name:c.name,completed:comp.length,onTimeRate,overdue,missedNow,open,scheduled30,delivered30,missed30,missRate,missedDates:missedDates.slice(0,8),typeData,score,health};
+    return {abbr:c.abbr,name:c.name,endDate:c.endDate||"",ended:clientEnded(c,today),completed:comp.length,onTimeRate,overdue,missedNow,open,scheduled30,delivered30,missed30,missRate,missedDates:missedDates.slice(0,8),typeData,score,health};
   });
 }
 function perEditorStats(){
@@ -2970,7 +3022,7 @@ function clientPanelHTML(){
     </div>`:"";
     return `<div class="pc-row ${exp?'exp':''}" data-pc="${esc(r.abbr)}">
       <div class="pc-main">
-        <div class="pc-name">${dot(r.health)}<span class="pc-abbr">${esc(r.abbr)}</span> <span class="pc-full">${esc(r.name)}</span></div>
+        <div class="pc-name">${dot(r.health)}<span class="pc-abbr">${esc(r.abbr)}</span> <span class="pc-full">${esc(r.name)}</span>${r.ended?`<span class="pc-ended" title="Last day was ${dayLabel(r.endDate)}. Nothing is scheduled after it.">ended</span>`:""}</div>
         <div class="pc-cell">${r.completed}</div>
         <div class="pc-cell ot ${otCls}">${pct(r.onTimeRate)}</div>
         <div class="pc-cell ${r.overdue?'bad-t':''}">${r.overdue}</div>
@@ -3276,10 +3328,11 @@ function isSkipped(abbr,ds){return SKIPS.has(skipKey(abbr,ds));}
 function unassignedTodayCount(){
   const ds=todayStr(), wd=new Date(ds+"T00:00:00").getDay();
   const existing=state.tasks.filter(t=>t.dueDate===ds&&t.type!=="filming"&&t.type!=="braindump");
-  return state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&(!c.startDate||ds>=c.startDate)&&!existing.some(t=>t.clientAbbr===c.abbr)&&!isSkipped(c.abbr,ds)).length;
+  return state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&clientActiveOn(c,ds)&&!existing.some(t=>t.clientAbbr===c.abbr)&&!isSkipped(c.abbr,ds)).length;
 }
 async function reassignMiss(abbr,fromDate,toDate){
   if(state.locked)return;
+  const _why=afterEndNote(abbr,toDate); if(_why){toast(_why+", so it can't be rescheduled past it");return;}
   const task={id:"t"+Date.now()+Math.random().toString(36).slice(2,6),type:"daily",clientAbbr:abbr,projectName:"",assignee:"",dueDate:toDate,projectUrl:"",footageUrl:"",audioUrl:"",notes:"",delivered:false,recur:"none",completed:false,completedAt:null,createdAt:Date.now()};
   SKIPS.add(skipKey(abbr,fromDate));
   await backend.upsertTask(task); await backend.saveSkips();
@@ -3297,7 +3350,7 @@ async function clearAllMissed(){
     const ds=ymd(d), wd=d.getDay();
     if(ds<STATS_SINCE) break;
     const existing=state.tasks.filter(t=>t.dueDate===ds&&t.type!=="filming"&&t.type!=="braindump");
-    state.clients.forEach(c=>{ if((SCHEDULE[c.abbr]||[]).includes(wd)&&(!c.startDate||ds>=c.startDate)&&!existing.some(t=>t.clientAbbr===c.abbr)&&!isSkipped(c.abbr,ds)) keys.push(skipKey(c.abbr,ds)); });
+    state.clients.forEach(c=>{ if((SCHEDULE[c.abbr]||[]).includes(wd)&&clientActiveOn(c,ds)&&!existing.some(t=>t.clientAbbr===c.abbr)&&!isSkipped(c.abbr,ds)) keys.push(skipKey(c.abbr,ds)); });
   }
   if(!keys.length){toast("No missed markers to clear");return;}
   if(!confirm("Clear "+keys.length+" missed marker"+(keys.length>1?"s":"")+" from past days?\n\nThey'll be dismissed for the whole team. Newly missed scheduled posts will still appear going forward.")) return;
@@ -3377,7 +3430,16 @@ function syncDueRow(){
   const ref=$("#refRow");if(ref)ref.classList.toggle("hidden",film);
   const au=$("#audioRow");if(au)au.classList.toggle("hidden",film);
 }
-function fillClientSelect(sel){sel.innerHTML=state.clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.abbr)}">${esc(c.abbr)} — ${esc(c.name)}</option>`).join("");}
+function fillClientSelect(sel,opts){
+  // A client whose last day has passed drops into an "Ended clients" group at
+  // the bottom of the New Entry picker: late bookkeeping stays possible, but
+  // it is hard to pick by accident. Batch leaves them out, since it could not
+  // place anything for them anyway.
+  const today=todayStr(), all=state.clients.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  const opt=c=>`<option value="${esc(c.abbr)}">${esc(c.abbr)} — ${esc(c.name)}${clientEnded(c,today)?" (ended "+dayLabel(c.endDate)+")":""}</option>`;
+  const ended=(opts&&opts.activeOnly)?[]:all.filter(c=>clientEnded(c,today));
+  sel.innerHTML=all.filter(c=>!clientEnded(c,today)).map(opt).join("")+(ended.length?`<optgroup label="Ended clients">${ended.map(opt).join("")}</optgroup>`:"");
+}
 function openAdd(prefillDate,prefillClient){
   if(state.locked)return;
   pendingMiss=null;
@@ -3694,6 +3756,11 @@ async function saveEntry(){
   const id=$("#editId").value,abbr=$("#fClient").value;
   if(!abbr){toast("Pick a client");return;}
   const due=TYPE_MAP[curType].due?($("#fDue").value||null):null;
+  if(due){
+    // a date past the client's last day is allowed, but never by accident
+    const _why=afterEndNote(abbr,due), _ex=id?state.tasks.find(x=>x.id===id):null;
+    if(_why&&!(_ex&&_ex.dueDate===due&&_ex.clientAbbr===abbr)&&!confirm(_why+". This entry is dated "+dayLabel(due)+", which is after it.\n\nSave it anyway?"))return;
+  }
   const data={type:curType,clientAbbr:abbr,projectName:$("#fName").value.trim(),assignee:$("#fAssignee").value,dueDate:due,projectUrl:curType==="filming"?"":$("#fProject").value.trim(),footageUrl:$("#fFootage").value.trim(),footageUrl2:$("#fFootage2").value.trim(),audioUrl:curType==="filming"?"":$("#fAudio").value.trim(),notes:$("#fNotes").value.trim(),delivered:(curType==="daily"||curType==="longform")?$("#fDelivered").checked:false,recur:curType==="filming"?$("#fRecur").value:"none",revision:$("#fRevision")?$("#fRevision").checked:false,priority:$("#fPriority")?$("#fPriority").checked:false,captions:$("#fCaptions")?$("#fCaptions").checked:false,music:$("#fMusic")?$("#fMusic").checked:false,screenTitle:$("#fScreenTitle")?$("#fScreenTitle").value.trim():""};
   let task;
   if(id){const ex=state.tasks.find(x=>x.id===id);task=ex?{...ex,...data}:{id,completed:false,completedAt:null,createdAt:Date.now(),...data};}
@@ -3730,16 +3797,17 @@ async function runCdSeed(){
 function renderClients(filter=""){
   const f=filter.toLowerCase();
   const list=state.clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).filter(c=>!f||c.name.toLowerCase().includes(f)||c.abbr.toLowerCase().includes(f));
-  $("#cliList").innerHTML=list.map(c=>`
-    <div class="cl-item" data-abbr="${esc(c.abbr)}">
+  const _today=todayStr();
+  $("#cliList").innerHTML=list.map(c=>{const _ended=clientEnded(c,_today), _after=entriesAfterEnd(c).length;return `
+    <div class="cl-item${_ended?" ended":""}" data-abbr="${esc(c.abbr)}">
       <input class="cl-ed abbr-ed" data-act="abbr" value="${esc(c.abbr)}" maxlength="6" spellcheck="false" title="Client code — edits move all its entries">
       <input class="cl-ed name-ed" data-act="name" value="${esc(c.name)}" spellcheck="false" title="Client name">
       <select data-act="cat">${CATEGORIES.map(o=>`<option value="${o.key}" ${c.cat===o.key?"selected":""}>${esc(o.label)}</option>`).join("")}</select>
       <select data-act="cd" class="cl-cd ${c.director?"has":""}" title="Creative director - blank means we don't post for this client"><option value="">&mdash; no CD &mdash;</option>${DIRECTORS.map(d=>`<option value="${esc(d)}" ${c.director===d?"selected":""}>${esc(d)}</option>`).join("")}</select>
       <button class="ic del" data-act="rm" title="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
-      <div class="cl-days"><span class="lbl">Posts on</span>${["S","M","T","W","T","F","S"].map((d,i)=>`<button type="button" class="dchip ${(SCHEDULE[c.abbr]||[]).includes(i)?"on":""}" data-day="${i}" title="${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][i]}">${d}</button>`).join("")}<span class="lbl clStarted">Started</span><input type="date" class="cl-start" data-act="start" value="${esc(c.startDate||"")}" title="Nothing before this date counts — no missed slots, no stats"></div>
+      <div class="cl-days"><span class="lbl">Posts on</span>${["S","M","T","W","T","F","S"].map((d,i)=>`<button type="button" class="dchip ${(SCHEDULE[c.abbr]||[]).includes(i)?"on":""}" data-day="${i}" title="${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][i]}">${d}</button>`).join("")}<span class="lbl clStarted">Started</span><input type="date" class="cl-start" data-act="start" value="${esc(c.startDate||"")}" title="Nothing before this date counts — no missed slots, no stats"><span class="lbl clEnds">Last day</span><input type="date" class="cl-start cl-end" data-act="end" value="${esc(c.endDate||"")}" title="The client's final day with us. Nothing is scheduled after it: no posting slots, no missed flags, no stats. Everything on or before it stays."><button type="button" class="cl-endclr" data-act="endclr" title="Remove the last day, so the client goes back to an open-ended schedule"${c.endDate?"":" hidden"}>Clear</button>${c.endDate?`<span class="cl-endtag${_ended?" ended":""}">${_ended?"Ended":"Ends"} ${dayLabel(c.endDate)}</span>`:""}${_after?`<button type="button" class="cl-after" data-act="after" title="See them, then keep or delete them">${_after} entr${_after===1?"y":"ies"} dated after the last day</button>`:""}</div>
       <div class="cl-social">${SOCIAL_KEYS.map(([k,ph])=>`<input class="cl-soc" data-act="social-${k}" data-key="${k}" value="${esc((c.social||{})[k]||"")}" placeholder="${ph}" spellcheck="false" autocomplete="off" title="${SOCIAL_LABEL[k]} — feeds the hub's weekly Social Stats">`).join("")}</div>
-    </div>`).join("")||`<div class="empty">No matches.</div>`;
+    </div>`;}).join("")||`<div class="empty">No matches.</div>`;
   const _sv=()=>($("#cliSearch")&&$("#cliSearch").value)||"";
   const _seed=$("#cdSeed"); if(_seed) _seed.onclick=runCdSeed;
   const _sp=$("#socPaste"); if(_sp) _sp.onclick=openSocialPaste;
@@ -3749,6 +3817,26 @@ function renderClients(filter=""){
     const cdSel=it.querySelector('[data-act="cd"]');
     const stIn=it.querySelector('[data-act="start"]');
     if(stIn) stIn.onchange=async e=>{const c=clientByAbbr(abbr);if(c){await backend.upsertClient({...c,startDate:e.target.value||""});render();}};
+    const enIn=it.querySelector('[data-act="end"]');
+    if(enIn){
+      // Chrome fires "change" on every keystroke that forms a valid date
+      // (typing 2026 passes through the years 0002, 0020 and 0202), so a typed
+      // date is saved only once the field is left. A date picked from the
+      // popup calendar saves at once; on a phone it saves when the picker closes.
+      let typed=false;
+      const commit=()=>{
+        if(!enIn.isConnected)return;
+        if(!enIn.value&&enIn.validity&&enIn.validity.badInput){toast("Enter the full date, or use Clear");return;}
+        setClientEnd(abbr,enIn.value||"");
+      };
+      enIn.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();enIn.blur();}else if(e.key!=="Tab"&&e.key!=="Shift")typed=true;};
+      enIn.onchange=()=>{if(!typed&&!matchMedia("(pointer:coarse)").matches)commit();};
+      enIn.onblur=()=>{typed=false;commit();};
+    }
+    const enClr=it.querySelector('[data-act="endclr"]');
+    if(enClr) enClr.onclick=()=>setClientEnd(abbr,"");
+    const enAft=it.querySelector('[data-act="after"]');
+    if(enAft) enAft.onclick=()=>openEndReview(abbr);
     // onchange, not oninput, and no re-render: typing a URL must not lose focus
     it.querySelectorAll('[data-act^="social-"]').forEach(inp=>{
       inp.onkeydown=e=>{if(e.key==="Enter")inp.blur();};
@@ -3771,6 +3859,71 @@ function renderClients(filter=""){
       await backend.removeClient(abbr);if(SCHEDULE[abbr]){delete SCHEDULE[abbr];await backend.saveSchedule();}renderClients($("#cliSearch").value);render();
     };
   });
+}
+/* Setting a last day never deletes anything. If entries are already dated
+   after it, the review list opens and says how many; removing them is a
+   separate, confirmed click. */
+async function setClientEnd(abbr,val){
+  if(state.locked||!canEdit()){toast("Managers and admins only");return;}
+  const c=clientByAbbr(abbr); if(!c)return;
+  const sv=($("#cliSearch")&&$("#cliSearch").value)||"";
+  const redraw=()=>{if($("#cliList"))renderClients(sv);};   // puts the field back to the saved value
+  const end=/^\d{4}-\d{2}-\d{2}$/.test(val)?val:"";
+  if((c.endDate||"")===end)return;
+  if(end&&(end<"2020-01-01"||end>"2100-12-31")){toast("That date doesn't look right");redraw();return;}
+  if(end&&c.startDate&&end<c.startDate){toast("The last day can't be before the start date");redraw();return;}
+  const next={...c}; if(end)next.endDate=end; else delete next.endDate;
+  try{ await backend.upsertClient(next); }
+  catch(e){
+    // upsertClient updates memory before the write, so put the old record back
+    const i=state.clients.findIndex(x=>x.abbr===abbr); if(i>=0)state.clients[i]=c;
+    redraw(); toast("Couldn't save the last day ("+(e.code||e.message||"error")+")"); return;
+  }
+  touchActivity(); render();
+  const s2=$("#cliSearch"); if(s2&&sv){s2.value=sv;redraw();}
+  if(!end){toast("Last day cleared for "+abbr);return;}
+  const n=entriesAfterEnd(next).length;
+  if(n) openEndReview(abbr);
+  else toast("Last day set to "+dayLabel(end)+". Nothing is dated after it.");
+}
+let END_REVIEW="";
+function openEndReview(abbr){
+  const c=clientByAbbr(abbr); if(!c||!c.endDate)return;
+  const rows=entriesAfterEnd(c), n=rows.length;
+  END_REVIEW=abbr;
+  $("#endTitle").textContent=c.name+": after the last day";
+  $("#endSummary").innerHTML=n
+    ?`<b>${n} entr${n===1?"y":"ies"}</b> for ${esc(c.name)} ${n===1?"is":"are"} dated after the last day, <b>${dayLabel(c.endDate)}</b>. Nothing has been removed. You can keep ${n===1?"it":"them"}, or delete ${n===1?"it":"them"} here. Everything on or before the last day is left alone.`
+    :`Nothing for ${esc(c.name)} is dated after the last day, <b>${dayLabel(c.endDate)}</b>.`;
+  const nice=ds=>new Date(ds+"T12:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+  $("#endList").innerHTML=n?`<table><thead><tr><th>Due</th><th>Type</th><th>Entry</th><th>Editor</th><th>Status</th></tr></thead><tbody>${rows.map(t=>`<tr><td class="d">${nice(t.dueDate)}</td><td>${esc((TYPE_MAP[t.type]&&TYPE_MAP[t.type].label)||t.type||"")}</td><td>${esc(t.projectName||"")||"&mdash;"}</td><td>${esc(t.assignee||"")||"&mdash;"}</td><td>${t.completed?"Done":"Open"}</td></tr>`).join("")}</tbody></table>`:"";
+  const btn=$("#endDelete"), keep=$("#endKeep");
+  btn.style.display=(n&&canEdit()&&!state.locked)?"":"none"; btn.disabled=false;
+  btn.textContent=`Delete ${n} entr${n===1?"y":"ies"}`;
+  if(keep)keep.textContent=n?(n===1?"Keep it":"Keep them"):"Close";
+  $("#endScrim").classList.add("open");
+}
+function closeEndReview(){$("#endScrim").classList.remove("open");END_REVIEW="";}
+async function deleteAfterEnd(){
+  if(state.locked||!canEdit()){toast("Managers and admins only");return;}
+  const c=clientByAbbr(END_REVIEW); if(!c||!c.endDate)return;
+  const rows=entriesAfterEnd(c), n=rows.length;
+  if(!n){closeEndReview();return;}
+  if(!confirm(`Delete ${n} ${c.name} entr${n===1?"y":"ies"} dated after ${dayLabel(c.endDate)}?\n\nThis removes ${n===1?"it":"them"} for the whole team. Entries on or before the last day are not touched.`))return;
+  const btn=$("#endDelete"); btn.disabled=true;
+  // One history entry for the lot, so a single Undo brings every one back
+  // (same reason aiCommit bypasses the per-row history).
+  const done=[]; let err=null;
+  histOn=false;
+  try{ for(const t of rows){ await _rawRemove(t.id); done.push(t); } }
+  catch(e){ err=e; }
+  finally{ histOn=true; }
+  if(done.length){ _histLast=0; histRecord({undo:done.map(t=>({k:"u",t:{...t}})),redo:done.map(t=>({k:"r",id:t.id}))}); }
+  btn.disabled=false;
+  touchActivity(); refreshUI();
+  if(err){ toast("Deleted "+done.length+" of "+n+", then stopped ("+(err.code||err.message||err)+")"); if(END_REVIEW)openEndReview(END_REVIEW); return; }
+  closeEndReview();
+  toast("Deleted "+done.length+" entr"+(done.length===1?"y":"ies")+". Undo brings "+(done.length===1?"it":"them")+" back.");
 }
 function suggestAbbr(name){
   const clean=name.replace(/[^a-zA-Z ]/g,"").trim();
@@ -4262,11 +4415,14 @@ function wireUp(){
     // next OPEN posting day: on the client's schedule, not skipped, and not already filled
     const selfId=($("#editId").value||"").trim();
     const slotTaken=cand=>state.tasks.some(t=>t.id!==selfId&&t.clientAbbr===abbr&&t.dueDate===cand&&t.type!=="filming"&&t.type!=="braindump");
-    let ds=null,passed=0;
+    const _cl=clientByAbbr(abbr), _end=(_cl&&_cl.endDate)||"";
+    let ds=null,passed=0,capped=false;
     for(let i=0;i<70;i++){d.setDate(d.getDate()+1);const cand=ymd(d);
+      if(_end&&cand>_end){capped=true;break;}   // nothing is scheduled past the last day
       if(!days.includes(d.getDay())||isSkipped(abbr,cand))continue;
       if(slotTaken(cand)){passed++;continue;}
       ds=cand;break;}
+    if(!ds&&capped){toast("No open posting day left for "+abbr+" on or before its last day ("+dayLabel(_end)+")");return;}
     if(!ds){toast("No open posting day for "+abbr+" in the next 10 weeks — every slot is already filled");return;}
     $("#fDue").value=ds;
     const nice=new Date(ds+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
@@ -4373,7 +4529,7 @@ function jContext(){
     today:todayStr(),
     counts:{active:active.length,dueToday:active.filter(t=>t.dueDate===todayStr()).length},
     weekday:new Date(todayStr()+"T00:00:00").getDay(),
-    clients:state.clients.map(c=>({abbr:c.abbr,name:c.name,cat:c.cat})),
+    clients:state.clients.map(c=>({abbr:c.abbr,name:c.name,cat:c.cat,...(c.endDate?{lastDay:c.endDate}:{})})),
     editors:(EDITORS_LIST||[]).map(e=>e.name),
     types:(TYPES||[]).filter(t=>t.id!=="braindump").map(t=>t.id),
     schedule:SCHEDULE,
@@ -4417,7 +4573,7 @@ function aiResolveOps(ops){
           ? when.date : aiClaimSlot(abbr,when.slotFrom||when.date,claimed);
         push({client:abbr,type,assignee:asg,due,prevDue:null,prevAssignee:null,
           projectName:o.projectName||"",
-          error:!cl?("Unknown client "+abbr):(due?"":"No open posting day")});
+          error:!cl?("Unknown client "+abbr):(due?afterEndNote(abbr,due):"No open posting day")});
       }
       return;
     }
@@ -4429,7 +4585,7 @@ function aiResolveOps(ops){
         ? when.date : aiClaimSlot(t.clientAbbr,when.slotFrom,claimed);
       push({taskId:t.id,client:t.clientAbbr,type:t.type,projectName:t.projectName||"",
         assignee:t.assignee||"",due,prevDue:t.dueDate||null,prevAssignee:t.assignee||"",
-        error:due?"":"No open posting day"});
+        error:due?afterEndNote(t.clientAbbr,due):"No open posting day"});
     } else if(o.op==="reassign"){
       const asg=editors.includes(o.assignee)?o.assignee:"";
       push({taskId:t.id,client:t.clientAbbr,type:t.type,projectName:t.projectName||"",
@@ -4731,6 +4887,9 @@ function initAiProposal(){
   const soc=$("#socScrim");
   if(soc){soc.addEventListener("click",e=>{if(e.target.closest("[data-socclose]")||e.target===soc)closeSocialPaste();});
     $("#socList").addEventListener("input",previewSocialPaste);$("#socApply").onclick=applySocialPaste;}
+  const endS=$("#endScrim");
+  if(endS){endS.addEventListener("click",e=>{if(e.target.closest("[data-endclose]")||e.target===endS)closeEndReview();});
+    $("#endDelete").onclick=deleteAfterEnd;}
   const scrim=$("#aiScrim"); if(!scrim)return;
   scrim.addEventListener("click",e=>{ if(e.target.closest("[data-aiclose]")||e.target===scrim) closeAiProposal(); });
   $("#aiAccept").addEventListener("click",aiCommit);
