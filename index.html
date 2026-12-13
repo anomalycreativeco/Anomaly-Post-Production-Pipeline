@@ -580,9 +580,8 @@ textarea.inp{resize:vertical;min-height:64px}
 .cl-days .clStarted{margin-left:14px}
 /* client last day (v2.29.0) */
 .cl-days .clEnds{margin-left:10px}
-.cl-endclr{border:0;background:none;color:var(--muted);font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:3px 2px;text-decoration:underline}
-.cl-endclr:hover{color:var(--ink)}
-.cl-endclr[hidden]{display:none}
+.cl-item select.cl-endsel{border:1px solid var(--line-2);border-radius:7px;padding:3px 4px;font-size:11.5px;font-weight:600;background:var(--paper);color:var(--ink);font-family:inherit}
+.cl-end[hidden]{display:none}
 .cl-endtag{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:var(--amber-soft);color:var(--amber);white-space:nowrap;margin-left:4px}
 .cl-endtag.ended{background:var(--line-2);color:var(--ink-2)}
 .cl-after{border:1px solid var(--red);background:var(--red-soft);color:var(--red);border-radius:999px;font-family:inherit;font-size:11px;font-weight:700;padding:3px 10px;cursor:pointer;white-space:nowrap}
@@ -1031,7 +1030,7 @@ body.phone .pagenav{left:0;right:0;bottom:0;transform:none;max-width:none;border
 body.phone .pnav{flex:1 1 0;min-width:0;padding:7px 0;font-size:10px;min-height:50px;justify-content:center;gap:4px}
 body.phone .pnav span{display:block}
 body.phone .pnav svg{width:22px;height:22px}
-body.phone .pnav[data-view="dashboard"],body.phone .pnav[data-view="delivery"],body.phone .pnav[data-view="settings"]{display:none!important}
+body.phone .pnav[data-view="dashboard"],body.phone .pnav[data-view="settings"]{display:none!important}
 body.phone .pnav.more{display:flex}
 body.phone .fab.fab-batch,body.phone .jarvis-orb{display:none!important}
 body.phone .fab{right:14px;bottom:calc(78px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border-radius:50%;justify-content:center}
@@ -1225,8 +1224,6 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
   <button class="pnav" data-view="list" title="List"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>List</span></button>
   <button class="pnav" data-view="calendar" title="Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Calendar</span></button>
   <button class="pnav" data-view="dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg><span>Dashboard</span></button>
-  <button class="pnav" data-view="filming" title="Footage Runs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Filming</span></button>
-  <button class="pnav" data-view="delivery" title="Delivery Panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg><span>Delivery</span></button>
   <button class="pnav more" id="moreBtn" type="button" title="More"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span>More</span></button>
   <button class="pnav" data-view="settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
 </nav>
@@ -1778,7 +1775,7 @@ async function adminRepublish(){
 function applyDeepLink(){
   let p; try{p=new URLSearchParams(location.search||"");}catch(e){return;}
   const v=(p.get("view")||"").toLowerCase();
-  if(["list","calendar","dashboard","filming","delivery","braindump","home"].indexOf(v)>=0){
+  if(["list","calendar","dashboard","braindump","home"].indexOf(v)>=0){
     state.view=v; LS.set(LK_VIEW,v);
     document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v));
   }
@@ -1802,7 +1799,7 @@ async function init(){
   wireUp(); setThemeIcon();
   const vb=$("#verBadge"); if(vb){vb.textContent="v"+APP_VERSION; vb.title="built "+APP_BUILD;}
   setInterval(()=>{const el=document.getElementById("tzNow"); if(el) el.textContent=fmtTZNow();},1000);
-  let savedView=LS.get(LK_VIEW,"home")||"home"; if(savedView==="documents"){savedView="calendar";LS.set(LK_VIEW,savedView);} state.view=savedView;
+  let savedView=LS.get(LK_VIEW,"home")||"home"; if(savedView==="documents"){savedView="calendar";LS.set(LK_VIEW,savedView);} if(savedView==="filming"||savedView==="delivery"){savedView="home";LS.set(LK_VIEW,savedView);} state.view=savedView;
   document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===savedView));
   applyDeepLink();
   try{state.admin=sessionStorage.getItem("acc_admin")==="1";}catch(e){}
@@ -1973,7 +1970,7 @@ function afterEndNote(abbr,ds){
   if(!c||!c.endDate||!ds||ds<=c.endDate)return "";
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1900);}
+function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
 const APP_VERSION="2.29.0", APP_BUILD="2026-12-13";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
@@ -2313,28 +2310,12 @@ function homeItemRow(t,opts){
     ${duePill}${t.completed?`<span class="hr-done">\u2713</span>`:""}
   </div>`;
 }
-function homeMiniCal(runs){
-  const today=todayStr(), WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  let cells="";
-  for(let i=0;i<7;i++){
-    const ds=addDaysStr(today,i), d=new Date(ds+"T00:00:00");
-    const dayRuns=(runs||[]).filter(r=>r.dueDate===ds);
-    cells+=`<div class="mc-cell ${dayRuns.length?"has":""} ${i===0?"today":""}" ${dayRuns.length?`data-id="${esc(dayRuns[0].id)}"`:""}>
-      <div class="mc-wd">${WD[d.getDay()]}</div>
-      <div class="mc-day">${d.getDate()}</div>
-      <div class="mc-runs">${dayRuns.map(r=>{const c=clientByAbbr(r.clientAbbr)||{abbr:r.clientAbbr,name:r.clientAbbr};return `<span class="mc-run" title="${esc(c.name||c.abbr)}">${esc(c.abbr)}</span>`;}).join("")}</div>
-    </div>`;
-  }
-  const none=(runs||[]).length?"":`<div class="mc-none">No shoots scheduled this week.</div>`;
-  return `<div class="mc">${cells}</div>${none}`;
-}
 function homeHTML(){
   autoIdentify();
   const today=todayStr(), wk=addDaysStr(today,7), soon=addDaysStr(today,3);
   const byDue=(a,b)=>((a.dueDate||"")<(b.dueDate||"")?-1:1);
   const todayItems=state.tasks.filter(t=>t.dueDate===today&&t.type!=="braindump").sort((a,b)=>(!!a.completed!==!!b.completed)?(a.completed?1:-1):(a.assignee||"").localeCompare(b.assignee||""));
   const myToday=ME?state.tasks.filter(t=>t.assignee===ME&&!t.completed&&t.dueDate===today&&t.type!=="filming"&&t.type!=="braindump").sort(byDue):[];
-  const myFilm=ME?state.tasks.filter(t=>t.type==="filming"&&t.assignee===ME&&!t.completed&&t.dueDate&&t.dueDate>=today&&t.dueDate<=wk).sort(byDue):[];
   const myStick=ME?state.tasks.filter(t=>t.type==="braindump"&&t.assignee===ME&&!t.completed&&t.dueDate&&t.dueDate<=soon).sort(byDue):[];
   let dstr=today; try{dstr=new Date(today+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});}catch(e){}
   const realToday=state.tasks.filter(t=>t.dueDate===today&&t.type!=="filming"&&t.type!=="braindump");
@@ -2354,21 +2335,14 @@ function homeHTML(){
     </div>`;
   const idPick=!ME?`<div class="card home-card home-idcard">
       <div class="home-h">Which editor are you?</div>
-      <p class="home-idsub">Pick your name so your personal to-dos, footage runs, and sticky notes show up here. (We couldn't match it to your login automatically.)</p>
+      <p class="home-idsub">Pick your name so your personal to-dos and sticky notes show up here. (We couldn't match it to your login automatically.)</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><select class="inp" id="homePick" style="flex:1 1 200px"><option value="">\u2014 choose your name \u2014</option>${(editorNames()||[]).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("")}</select><button class="btn primary" id="homeGo">Set</button></div>
     </div>`:"";
-  const filmCard=`<div class="card home-card">
-      <div class="home-h">Footage runs \u00b7 next 7 days${ME?` <span class="home-count">${myFilm.length}</span>`:""}</div>
-      ${ME?homeMiniCal(myFilm):empty("Set your name above to see your shoots.")}
-    </div>`;
   return `<div class="home-wrap">
     <div class="home-greet"><h1>${ME?("Welcome back, "+esc(ME)):"Welcome"}</h1><div class="home-date">${esc(dstr)}</div></div>
     ${idPick}
     ${sec("Sticky notes \u00b7 due & overdue",ME?myStick.length:null,myStick,{showDue:true,hideAssignee:true,emptyMsg:ME?"No sticky notes due right now.":"Set your name above."})}
-    <div class="home-grid">
-      ${sec("Your editing today",ME?myToday.length:null,myToday,{hideAssignee:true,emptyMsg:ME?"You're all clear for today.":"Set your name above to see your to-dos."})}
-      ${filmCard}
-    </div>
+    ${sec("Your editing today",ME?myToday.length:null,myToday,{hideAssignee:true,emptyMsg:ME?"You're all clear for today.":"Set your name above to see your to-dos."})}
     <div class="card home-card home-today-min">
       <div class="home-h">Today at Anomaly <span class="home-count">${realToday.length+ghostToday}</span></div>
       ${bar||`<div class="home-empty">Nothing scheduled across the team today.</div>`}
@@ -2383,6 +2357,9 @@ function bindHome(scope){
   scope.querySelectorAll(".home-row .home-cb").forEach(cb=>{cb.onclick=e=>{e.stopPropagation();const row=cb.closest(".home-row");if(row)toggleDone(row.dataset.id);};});
 }
 function render(){
+  // The Filming (Footage Runs) and Delivery panels were removed in v2.29.0.
+  // An old bookmark, link or saved view that still names one lands on Home.
+  if(state.view==="filming"||state.view==="delivery")setView("home");
   if(state.view!=="settings")CLI_FILTER="";
   updateCounts();
   const fbtn=$("#filtersBtn");
@@ -2403,8 +2380,6 @@ function render(){
   if(compSec)compSec.style.display=(state.view==="list"&&state.quick!=="completed")?"":"none";
   if(state.view==="home"){board.innerHTML=homeHTML();bindHome(board);}
   else if(state.view==="settings"){const _keep=settingsKeep();board.innerHTML=settingsHTML();bindSettings(board);settingsRestore(_keep);}
-  else if(state.view==="filming"){board.innerHTML=filmingHTML();bindFilming(board);}
-  else if(state.view==="delivery"){board.innerHTML=deliveryHTML();}
   else if(state.view==="braindump"){
     // Sticky notes moved to the Studio Hub as Reminders (v2.14.0). Anyone
     // landing here from a bookmark gets pointed at the new home.
@@ -3442,7 +3417,7 @@ async function delTask(id){
 /* ============ add/edit ============ */
 let curType="daily";   // New Entry starts as a Daily unless a type tab is open (Daniel, 2026-10-21)
 function buildTypePick(){
-  $("#typePick").innerHTML=TYPES.filter(t=>t.id!=="braindump").map(t=>`<button class="tp${t.id===curType?" sel":""}" data-tp="${t.id}">${t.label}</button>`).join("");
+  $("#typePick").innerHTML=TYPES.filter(t=>t.id!=="braindump"&&(t.id!=="filming"||curType==="filming")).map(t=>`<button class="tp${t.id===curType?" sel":""}" data-tp="${t.id}">${t.label}</button>`).join("");
   $("#typePick").querySelectorAll(".tp").forEach(b=>b.onclick=()=>{curType=b.dataset.tp;buildTypePick();syncDueRow();});
 }
 function syncDueRow(){
@@ -3485,14 +3460,6 @@ function openAdd(prefillDate,prefillClient){
   $("#addScrim").classList.add("open");
 }
 const RECUR_LABEL={none:"One-off",weekly:"Weekly",biweekly:"Every 2 weeks",monthly:"Monthly",bimonthly:"Every 2 months",quarterly:"Quarterly"};
-function openAddFilming(){openAdd();if(state.locked)return;curType="filming";buildTypePick();syncDueRow();$("#addTitle").textContent="New footage run";}
-async function dupFilming(id){
-  if(state.locked)return;
-  const t=state.tasks.find(x=>x.id===id);if(!t)return;
-  const copy={...t,id:"t"+Date.now()+Math.random().toString(36).slice(2,6),completed:false,completedAt:null,recurred:false,footageUrl:"",footageUrl2:"",delivered:false,createdAt:Date.now()};
-  delete copy.createdBy;delete copy.createdByName;delete copy.createdVia; // the copy is the duplicator's
-  await backend.upsertTask(copy);refreshUI();toast("Footage run duplicated");
-}
 function bizDaysUntil(ds){
   const today=new Date(todayStr()+"T00:00:00"),due=new Date(ds+"T00:00:00");
   if(due<=today)return 0;
@@ -3501,7 +3468,7 @@ function bizDaysUntil(ds){
   return n;
 }
 function syncAsgSelect(){const sel=document.querySelector("#asgFilter");if(sel)sel.value=state.assignee;}
-function myOpenTasks(){if(!ME)return [];return state.tasks.filter(t=>t.assignee===ME&&!t.completed);}
+function myOpenTasks(){if(!ME)return [];return state.tasks.filter(t=>t.assignee===ME&&!t.completed&&t.type!=="filming");}
 function bellActionCount(){if(!ME)return 0;const today=todayStr();return myOpenTasks().filter(t=>{const tp=TYPE_MAP[t.type];return ((tp&&tp.due)||t.type==="braindump")&&t.dueDate&&t.dueDate<=today;}).length;}
 function updateBell(){
   const btn=document.querySelector("#bellBtn"); if(btn)btn.classList.toggle("signed",!!ME);
@@ -3630,14 +3597,6 @@ function bindDocuments(scope){
   if(fi)fi.onchange=()=>{const lbl=scope.querySelector(".doc-pick span");if(lbl)lbl.textContent=(fi.files&&fi.files[0])?fi.files[0].name:"Choose file";};
   scope.querySelectorAll(".doc-card").forEach(c=>{const id=c.dataset.id;c.querySelector('[data-act="del"]')?.addEventListener("click",()=>deleteDoc(id));});
 }
-function deliveryHTML(){
-  return `<div class="soon-wrap"><div class="soon-card">
-    <div class="soon-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg></div>
-    <h2>Delivery Panel</h2>
-    <div class="soon-tag">Coming soon</div>
-    <p>A dedicated space to track final exports, client hand-offs, and delivery status across every project. We're building this next.</p>
-  </div></div>`;
-}
 function bdEdOpts(name){return `<option value="">\u2014 unassigned \u2014</option>`+EDITORS_LIST.map(e=>`<option value="${esc(e.name)}" ${e.name===name?"selected":""}>${esc(e.name)}</option>`).join("");}
 function braindumpHTML(){
   const dis=state.locked?"disabled":"";
@@ -3709,42 +3668,6 @@ function convertSticky(id){
   const de=$("#dupEntry");if(de)de.style.display="none";
   setSubmitterNote(t);
   $("#addScrim").classList.add("open");
-}
-function filmingHTML(){
-  const runs=state.tasks.filter(t=>t.type==="filming");
-  const byDate=(a,b)=>{if(!a.dueDate)return 1;if(!b.dueDate)return -1;return a.dueDate<b.dueDate?-1:1;};
-  const isUrg=t=>t.dueDate&&bizDaysUntil(t.dueDate)<=5;
-  const activeAll=runs.filter(t=>!t.completed);
-  const urgent=activeAll.filter(isUrg).sort(byDate);
-  const upcoming=activeAll.filter(t=>!isUrg(t)).sort(byDate);
-  const done=runs.filter(t=>t.completed).sort((a,b)=>(b.completedAt||0)-(a.completedAt||0)).slice(0,12);
-  const head=`<div class="film-head"><div><h2 class="film-title">Footage Runs</h2><div class="film-sub">Recurring shoots to capture footage for future videos. Complete one and the next is scheduled automatically — so they never slip.</div></div>${state.locked?"":'<button class="btn primary" id="filmAdd">+ Add footage run</button>'}</div>`;
-  if(!activeAll.length&&!done.length) return head+`<div class="empty"><div>No footage runs yet.</div><div class="film-sub">Add a client, a date, and a recurring cadence to get started.</div></div>`;
-  const row=t=>{
-    const c=clientByAbbr(t.clientAbbr)||{name:t.clientAbbr,abbr:t.clientAbbr};
-    const di=t.dueDate?dueInfo(t.dueDate):null;
-    const pill=di?`<span class="due-pill ${di.cls}">${esc(di.label)}</span>`:`<span class="due-pill nodate">No date</span>`;
-    const cad=(t.recur&&t.recur!=="none")?`<span class="film-cad">↻ ${RECUR_LABEL[t.recur]||t.recur}</span>`:`<span class="film-cad oneoff">One-off</span>`;
-    const star=((t.footageUrl&&String(t.footageUrl).trim())||(t.footageUrl2&&String(t.footageUrl2).trim()))?`<span class="film-star" title="Footage uploaded — ready to edit">★</span>`:"";
-    return `<div class="film-row ${t.completed?"done":""} ${(!t.completed&&isUrg(t))?"urgent":""}" data-id="${t.id}">
-      <label class="film-chk"><input type="checkbox" class="rowdone" data-done="${t.id}" ${t.completed?"checked":""} ${state.locked?"disabled":""}></label>
-      <div class="film-main">
-        <div class="film-client">${esc(c.name)} <span class="film-abbr">${esc(c.abbr)}</span> ${star}</div>
-        <div class="film-meta">${t.projectName?esc(t.projectName)+" · ":""}${pill} ${cad}</div>
-      </div>
-      <div class="film-acts">${state.locked?"":`<button class="ra" data-dup="${t.id}" title="Duplicate">⧉</button><button class="ra" data-edit="${t.id}" title="Edit">✎</button><button class="ra" data-del="${t.id}" title="Delete">✕</button>`}</div>
-    </div>`;
-  };
-  const sec=(label,items,kind)=>items.length?`<div class="film-sec ${kind}">${label} <span class="film-sec-n">${items.length}</span></div><div class="film-list ${kind==="done"?"dim":""}">${items.map(row).join("")}</div>`:"";
-  return head+sec("Urgent",urgent,"urg")+sec("Upcoming",upcoming,"up")+sec("Completed",done,"done");
-}
-function bindFilming(board){
-  const a=board.querySelector("#filmAdd");if(a)a.onclick=openAddFilming;
-  if(state.locked)return;
-  board.querySelectorAll("[data-done]").forEach(c=>c.onchange=()=>toggleDone(c.dataset.done));
-  board.querySelectorAll("[data-dup]").forEach(b=>b.onclick=()=>dupFilming(b.dataset.dup));
-  board.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
-  board.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>delTask(b.dataset.del));
 }
 function copyField(id,btn){
   const el=$("#"+id);if(!el)return;const v=(el.value||"").trim();
@@ -3833,7 +3756,7 @@ function renderClients(filter=""){
       <select data-act="cat">${CATEGORIES.map(o=>`<option value="${o.key}" ${c.cat===o.key?"selected":""}>${esc(o.label)}</option>`).join("")}</select>
       <select data-act="cd" class="cl-cd ${c.director?"has":""}" title="Creative director - blank means we don't post for this client"><option value="">&mdash; no CD &mdash;</option>${DIRECTORS.map(d=>`<option value="${esc(d)}" ${c.director===d?"selected":""}>${esc(d)}</option>`).join("")}</select>
       <button class="ic del" data-act="rm" title="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
-      <div class="cl-days"><span class="lbl">Posts on</span>${["S","M","T","W","T","F","S"].map((d,i)=>`<button type="button" class="dchip ${(SCHEDULE[c.abbr]||[]).includes(i)?"on":""}" data-day="${i}" title="${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][i]}">${d}</button>`).join("")}<span class="lbl clStarted">Start date</span><input type="date" class="cl-start" data-act="start" value="${esc(c.startDate||"")}" title="Nothing before this date counts — no missed slots, no stats"><span class="lbl clEnds">End date</span><input type="date" class="cl-start cl-end" data-act="end" value="${esc(c.endDate||"")}" title="The client's last day with us. Nothing is scheduled after it: no posting slots, no missed flags, no stats. Everything on or before it stays."><button type="button" class="cl-endclr" data-act="endclr" title="Remove the end date, so the client goes back to an open-ended schedule"${c.endDate?"":" hidden"}>Clear</button>${c.endDate?`<span class="cl-endtag${_ended?" ended":""}">${_ended?"Ended":"Ends"} ${dayLabel(c.endDate)}</span>`:""}${_after?`<button type="button" class="cl-after" data-act="after" title="See them, then keep or delete them">${_after} entr${_after===1?"y":"ies"} dated after the end date</button>`:""}</div>
+      <div class="cl-days"><span class="lbl">Posts on</span>${["S","M","T","W","T","F","S"].map((d,i)=>`<button type="button" class="dchip ${(SCHEDULE[c.abbr]||[]).includes(i)?"on":""}" data-day="${i}" title="${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][i]}">${d}</button>`).join("")}<span class="lbl clStarted">Start date</span><input type="date" class="cl-start" data-act="start" value="${esc(c.startDate||"")}" title="Nothing before this date counts — no missed slots, no stats"><span class="lbl clEnds">End date</span><select class="cl-endsel" data-act="endmode" title="Not set means the client keeps posting with no cut-off. Choose a date to stop scheduling after the client's last day."><option value="none"${c.endDate?"":" selected"}>Not set</option><option value="date"${c.endDate?" selected":""}>${c.endDate?"Ends on":"Set a date\u2026"}</option></select><input type="date" class="cl-start cl-end" data-act="end" value="${esc(c.endDate||"")}" title="The client's last day with us. Nothing is scheduled after it: no posting slots, no missed flags, no stats. Everything on or before it stays."${c.endDate?"":" hidden"}>${c.endDate?`<span class="cl-endtag${_ended?" ended":""}">${_ended?"Ended":"Ends"} ${dayLabel(c.endDate)}</span>`:""}${_after?`<button type="button" class="cl-after" data-act="after" title="See them, then keep or delete them">${_after} entr${_after===1?"y":"ies"} dated after the end date</button>`:""}</div>
       <div class="cl-social">${SOCIAL_KEYS.map(([k,ph])=>`<input class="cl-soc" data-act="social-${k}" data-key="${k}" value="${esc((c.social||{})[k]||"")}" placeholder="${ph}" spellcheck="false" autocomplete="off" title="${SOCIAL_LABEL[k]} — feeds the hub's weekly Social Stats">`).join("")}</div>
     </div>`;}).join("")||`<div class="empty">No matches.</div>`;
   const _sv=()=>($("#cliSearch")&&$("#cliSearch").value)||"";
@@ -3845,24 +3768,34 @@ function renderClients(filter=""){
     const cdSel=it.querySelector('[data-act="cd"]');
     const stIn=it.querySelector('[data-act="start"]');
     if(stIn) stIn.onchange=async e=>{const c=clientByAbbr(abbr);if(c){await backend.upsertClient({...c,startDate:e.target.value||""});render();}};
-    const enIn=it.querySelector('[data-act="end"]');
-    if(enIn){
+    const enIn=it.querySelector('[data-act="end"]'), enSel=it.querySelector('[data-act="endmode"]');
+    if(enIn&&enSel){
       // Chrome fires "change" on every keystroke that forms a valid date
       // (typing 2026 passes through the years 0002, 0020 and 0202), so a typed
       // date is saved only once the field is left. A date picked from the
-      // popup calendar saves at once; on a phone it saves when the picker closes.
-      let typed=false;
+      // popup calendar saves at once. On a touch screen the picker can report
+      // every wheel stop, so it saves a moment after the last change, or when
+      // the field is left, whichever comes first.
+      let typed=false, tm=null;
+      const coarse=()=>{try{return matchMedia("(pointer:coarse)").matches;}catch(e){return false;}};
       const commit=()=>{
-        if(!enIn.isConnected)return;
-        if(!enIn.value&&enIn.validity&&enIn.validity.badInput){toast("Enter the full date, or use Clear");return;}
+        clearTimeout(tm);
+        if(!enIn.isConnected||enIn.hidden)return;
+        if(!enIn.value&&enIn.validity&&enIn.validity.badInput){toast("Enter the full date, or choose Not set");return;}
         setClientEnd(abbr,enIn.value||"");
       };
+      // "Not set" removes the end date. "Set a date" only reveals the date box:
+      // nothing is saved until a date is actually chosen.
+      enSel.onchange=()=>{
+        clearTimeout(tm);
+        if(enSel.value==="none"){enIn.value="";enIn.hidden=true;setClientEnd(abbr,"");return;}
+        enIn.hidden=false;
+        try{enIn.focus();if(enIn.showPicker)enIn.showPicker();}catch(e){}
+      };
       enIn.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();enIn.blur();}else if(e.key!=="Tab"&&e.key!=="Shift")typed=true;};
-      enIn.onchange=()=>{if(!typed&&!matchMedia("(pointer:coarse)").matches)commit();};
+      enIn.onchange=()=>{if(typed)return;if(coarse()){clearTimeout(tm);tm=setTimeout(commit,1200);}else commit();};
       enIn.onblur=()=>{typed=false;commit();};
     }
-    const enClr=it.querySelector('[data-act="endclr"]');
-    if(enClr) enClr.onclick=()=>setClientEnd(abbr,"");
     const enAft=it.querySelector('[data-act="after"]');
     if(enAft) enAft.onclick=()=>openEndReview(abbr);
     // onchange, not oninput, and no re-render: typing a URL must not lose focus
@@ -3888,9 +3821,33 @@ function renderClients(filter=""){
     };
   });
 }
-/* Setting a last day never deletes anything. If entries are already dated
-   after it, the review list opens and says how many; removing them is a
-   separate, confirmed click. */
+/* Setting an end date (v2.29.0). Schedule slots after it simply stop being
+   drawn. Real entries dated after it are handled in two ways, as Daniel asked
+   (2026-12-13: "auto delete entries after end date that dont have something
+   already scheduled on them"):
+     - an entry with nothing scheduled on it (entryIsBlank) is removed
+       automatically, as one undo step;
+     - an entry that has work on it is never removed automatically. The review
+       list opens and says how many there are; deleting them is a separate,
+       confirmed click.
+   Everything on or before the end date is never touched. */
+function entryIsBlank(t){
+  if(!t||t.completed||t.delivered||t.revision||t.priority||t.captions||t.music)return false;
+  if(t.type==="filming"||t.type==="braindump")return false;
+  const has=v=>!!(v&&String(v).trim());
+  return !(has(t.projectName)||has(t.assignee)||has(t.footageUrl)||has(t.footageUrl2)||has(t.projectUrl)||has(t.audioUrl)||has(t.notes)||has(t.screenTitle));
+}
+// Remove a set of entries as ONE history entry, so a single Undo restores the
+// lot (same reason aiCommit bypasses the per-row history).
+async function removeEntriesOneUndo(rows){
+  const done=[]; let err=null;
+  histOn=false;
+  try{ for(const t of rows){ await _rawRemove(t.id); done.push(t); } }
+  catch(e){ err=e; }
+  finally{ histOn=true; }
+  if(done.length){ _histLast=0; histRecord({undo:done.map(t=>({k:"u",t:{...t}})),redo:done.map(t=>({k:"r",id:t.id}))}); }
+  return {done,err};
+}
 async function setClientEnd(abbr,val){
   if(state.locked||!canEdit()){toast("Managers and admins only");return;}
   const c=clientByAbbr(abbr); if(!c)return;
@@ -3905,25 +3862,30 @@ async function setClientEnd(abbr,val){
   catch(e){
     // upsertClient updates memory before the write, so put the old record back
     const i=state.clients.findIndex(x=>x.abbr===abbr); if(i>=0)state.clients[i]=c;
-    redraw(); toast("Couldn't save the end date ("+(e.code||e.message||"error")+")"); return;
+    redraw(); toast("Couldn't save the end date ("+(e.code||e.message||"error")+")",5000); return;
   }
   touchActivity(); render();
-  if(!end){toast("End date cleared for "+abbr);return;}
-  const n=entriesAfterEnd(next).length;
-  if(n) openEndReview(abbr);
-  else toast("End date set to "+dayLabel(end)+". Nothing is dated after it.");
+  if(!end){toast("End date removed for "+abbr+". It is back to Not set.",3200);return;}
+  const after=entriesAfterEnd(next), blank=after.filter(entryIsBlank), kept=after.length-blank.length;
+  let removed=0, stopped=null;
+  if(blank.length){const r=await removeEntriesOneUndo(blank);removed=r.done.length;stopped=r.err;touchActivity();refreshUI();}
+  if(stopped) toast("End date set, but removing the empty entries stopped ("+(stopped.code||stopped.message||stopped)+")",6000);
+  if(kept||stopped){openEndReview(abbr,removed);return;}
+  toast("End date set to "+dayLabel(end)+". "+(removed?("Removed "+removed+" empty entr"+(removed===1?"y":"ies")+" after it. Undo brings "+(removed===1?"it":"them")+" back."):"Nothing is dated after it."),removed?6500:3200);
 }
 let END_REVIEW="";
-function openEndReview(abbr){
+function openEndReview(abbr,autoRemoved){
   const c=clientByAbbr(abbr); if(!c||!c.endDate)return;
-  const rows=entriesAfterEnd(c), n=rows.length;
+  const rows=entriesAfterEnd(c), n=rows.length, allBusy=!rows.some(entryIsBlank);
   END_REVIEW=abbr;
+  const it=n===1?"it":"them";
+  const auto=autoRemoved?` ${autoRemoved} empty entr${autoRemoved===1?"y":"ies"} after the end date ${autoRemoved===1?"was":"were"} removed automatically; Undo brings ${autoRemoved===1?"it":"them"} back.`:"";
   $("#endTitle").textContent=c.name+": after the end date";
   $("#endSummary").innerHTML=n
-    ?`<b>${n} entr${n===1?"y":"ies"}</b> for ${esc(c.name)} ${n===1?"is":"are"} dated after the end date, <b>${dayLabel(c.endDate)}</b>. Nothing has been removed. You can keep ${n===1?"it":"them"}, or delete ${n===1?"it":"them"} here. Everything on or before the end date is left alone.`
-    :`Nothing for ${esc(c.name)} is dated after the end date, <b>${dayLabel(c.endDate)}</b>.`;
+    ?`<b>${n} entr${n===1?"y":"ies"}</b> for ${esc(c.name)} ${n===1?"is":"are"} dated after the end date, <b>${dayLabel(c.endDate)}</b>.${allBusy?` ${n===1?"It has":"They have"} something scheduled on ${it}, so ${n===1?"it was":"they were"} not removed.`:""} You can keep ${it}, or delete ${it} here.${auto} Everything on or before the end date is left alone.`
+    :`Nothing for ${esc(c.name)} is dated after the end date, <b>${dayLabel(c.endDate)}</b>.${auto}`;
   const nice=ds=>new Date(ds+"T12:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"});
-  $("#endList").innerHTML=n?`<table><thead><tr><th>Due</th><th>Type</th><th>Entry</th><th>Editor</th><th>Status</th></tr></thead><tbody>${rows.map(t=>`<tr><td class="d">${nice(t.dueDate)}</td><td>${esc((TYPE_MAP[t.type]&&TYPE_MAP[t.type].label)||t.type||"")}</td><td>${esc(t.projectName||"")||"&mdash;"}</td><td>${esc(t.assignee||"")||"&mdash;"}</td><td>${t.completed?"Done":"Open"}</td></tr>`).join("")}</tbody></table>`:"";
+  $("#endList").innerHTML=n?`<table><thead><tr><th>Due</th><th>Type</th><th>Entry</th><th>Editor</th><th>Status</th></tr></thead><tbody>${rows.map(t=>`<tr><td class="d">${nice(t.dueDate)}</td><td>${esc((TYPE_MAP[t.type]&&TYPE_MAP[t.type].label)||t.type||"")}</td><td>${esc(t.projectName||"")||"&mdash;"}</td><td>${esc(t.assignee||"")||"&mdash;"}</td><td>${t.completed?"Done":entryIsBlank(t)?"Empty":"Open"}</td></tr>`).join("")}</tbody></table>`:"";
   const btn=$("#endDelete"), keep=$("#endKeep");
   btn.style.display=(n&&canEdit()&&!state.locked)?"":"none"; btn.disabled=false;
   btn.textContent=`Delete ${n} entr${n===1?"y":"ies"}`;
@@ -3938,19 +3900,12 @@ async function deleteAfterEnd(){
   if(!n){closeEndReview();return;}
   if(!confirm(`Delete ${n} ${c.name} entr${n===1?"y":"ies"} dated after ${dayLabel(c.endDate)}?\n\nThis removes ${n===1?"it":"them"} for the whole team. Entries on or before the end date are not touched.`))return;
   const btn=$("#endDelete"); btn.disabled=true;
-  // One history entry for the lot, so a single Undo brings every one back
-  // (same reason aiCommit bypasses the per-row history).
-  const done=[]; let err=null;
-  histOn=false;
-  try{ for(const t of rows){ await _rawRemove(t.id); done.push(t); } }
-  catch(e){ err=e; }
-  finally{ histOn=true; }
-  if(done.length){ _histLast=0; histRecord({undo:done.map(t=>({k:"u",t:{...t}})),redo:done.map(t=>({k:"r",id:t.id}))}); }
+  const {done,err}=await removeEntriesOneUndo(rows);
   btn.disabled=false;
   touchActivity(); refreshUI();
-  if(err){ toast("Deleted "+done.length+" of "+n+", then stopped ("+(err.code||err.message||err)+")"); if(END_REVIEW)openEndReview(END_REVIEW); return; }
+  if(err){ toast("Deleted "+done.length+" of "+n+", then stopped ("+(err.code||err.message||err)+")",6000); if(END_REVIEW)openEndReview(END_REVIEW); return; }
   closeEndReview();
-  toast("Deleted "+done.length+" entr"+(done.length===1?"y":"ies")+". Undo brings "+(done.length===1?"it":"them")+" back.");
+  toast("Deleted "+done.length+" entr"+(done.length===1?"y":"ies")+". Undo brings "+(done.length===1?"it":"them")+" back.",5000);
 }
 function suggestAbbr(name){
   const clean=name.replace(/[^a-zA-Z ]/g,"").trim();
@@ -4398,7 +4353,7 @@ function buildMoreMenu(){
   const menu=$("#moreMenu");if(!menu)return;
   const items=[];
   const svgOf=el=>{const g=el.querySelector("svg");return g?g.outerHTML:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>';};
-  [["dashboard","Dashboard"],["delivery","Delivery"],["settings","Settings"]].forEach(([v,l])=>{const n=document.querySelector('.pnav[data-view="'+v+'"]');if(n&&n.style.display!=="none")items.push({l,ic:svgOf(n),go:()=>n.click()});});
+  [["dashboard","Dashboard"],["settings","Settings"]].forEach(([v,l])=>{const n=document.querySelector('.pnav[data-view="'+v+'"]');if(n&&n.style.display!=="none")items.push({l,ic:svgOf(n),go:()=>n.click()});});
   [["openBatch","Batch schedule"],["jarvisOrb","Ask Jarvis"],["undoBtn","Undo"],["redoBtn","Redo"],["themeBtn","Light / dark"],["signOutBtn","Sign out"]].forEach(([id,l])=>{const b=document.getElementById(id);if(b&&b.style.display!=="none")items.push({l,ic:svgOf(b),go:()=>b.click()});});
   menu.innerHTML=items.map((it,i)=>`<button type="button" role="menuitem" data-mi="${i}">${it.ic}<span>${esc(it.l)}</span></button>`).join("");
   menu.querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>{toggleMoreMenu(false);items[+b.dataset.mi].go();});
@@ -4551,14 +4506,14 @@ function jListen(){
 
 /* ---- context for the AI layer ---- */
 function jContext(){
-  const active=state.tasks.filter(t=>!t.completed);
+  const active=state.tasks.filter(t=>!t.completed&&t.type!=="filming");
   return {
     today:todayStr(),
     counts:{active:active.length,dueToday:active.filter(t=>t.dueDate===todayStr()).length},
     weekday:new Date(todayStr()+"T00:00:00").getDay(),
     clients:state.clients.map(c=>({abbr:c.abbr,name:c.name,cat:c.cat,...(c.endDate?{lastDay:c.endDate}:{})})),
     editors:(EDITORS_LIST||[]).map(e=>e.name),
-    types:(TYPES||[]).filter(t=>t.id!=="braindump").map(t=>t.id),
+    types:(TYPES||[]).filter(t=>t.id!=="braindump"&&t.id!=="filming").map(t=>t.id),
     schedule:SCHEDULE,
     tasks:active.slice(0,150).map(t=>({id:t.id,client:t.clientAbbr,type:t.type,name:t.projectName||"",due:t.dueDate||null,assignee:t.assignee||null,delivered:!!t.delivered}))
   };
@@ -4585,7 +4540,7 @@ function aiClaimSlot(abbr,fromDate,claimed){
 function aiResolveOps(ops){
   const rows=[], claimed=new Set();
   const editors=(EDITORS_LIST||[]).map(e=>e.name);
-  const typeIds=(TYPES||[]).map(t=>t.id);
+  const typeIds=(TYPES||[]).filter(t=>t.id!=="braindump"&&t.id!=="filming").map(t=>t.id);
   (ops||[]).forEach(o=>{
     const push=r=>rows.push(Object.assign({op:o.op,removed:false,error:""},r));
     if(o.op==="create"){
@@ -4787,7 +4742,7 @@ function jLabel(t){return `${t.clientAbbr} · ${t.projectName||(TYPE_MAP[t.type]
 
 function jBrain(text){
   const lc=text.toLowerCase().trim();const today=todayStr();
-  const active=state.tasks.filter(t=>!t.completed);
+  const active=state.tasks.filter(t=>!t.completed&&t.type!=="filming");
   const dueToday=active.filter(t=>TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.dueDate===today);
   const overdue=active.filter(t=>TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.dueDate&&t.dueDate<today);
   const dailiesToday=dueToday.filter(t=>t.type==="daily");
@@ -4834,7 +4789,7 @@ async function jApplyStage(t,to){
 }
 function jReport(){
   const today=new Date(),tds=todayStr();
-  const active=state.tasks.filter(t=>!t.completed);
+  const active=state.tasks.filter(t=>!t.completed&&t.type!=="filming");
   const overdue=active.filter(t=>TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.dueDate&&t.dueDate<tds).sort((a,b)=>a.dueDate<b.dueDate?-1:1);
   const awaiting=active.filter(t=>t.delivered&&(t.type==="daily"||t.type==="longform"));
   const dowi=(today.getDay()+6)%7,mon=new Date(today.getFullYear(),today.getMonth(),today.getDate()-dowi);
