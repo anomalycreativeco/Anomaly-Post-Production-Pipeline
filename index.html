@@ -634,6 +634,9 @@ textarea.inp{resize:vertical;min-height:64px}
 .cl-tag button{border:none;background:transparent;color:inherit;cursor:pointer;font-size:13px;line-height:1;padding:0 4px;opacity:.6}
 .cl-tag button:hover{opacity:1}
 .cl-tagin{border:1px dashed var(--line-2);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:11.5px;padding:2px 9px;width:130px}
+body.phone .cl-tag{font-size:13px;padding:0 0 0 12px;min-height:34px}
+body.phone .cl-tag button{font-size:20px;min-width:36px;min-height:34px;padding:0 8px}
+body.phone .cl-tagin{flex:1 1 180px;width:auto;min-height:34px;padding:4px 12px}
 .cal-daylabel b{color:var(--ink);font-size:15px}
 .cal-cell.drag-over{background:var(--sage-soft);outline:2px dashed var(--sage);outline-offset:-3px}
 .cchip[draggable="true"]{cursor:grab}
@@ -1980,7 +1983,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="2.30.0", APP_BUILD="2026-12-20";
+const APP_VERSION="2.30.1", APP_BUILD="2026-12-20";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
