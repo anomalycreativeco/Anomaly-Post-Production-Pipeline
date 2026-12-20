@@ -637,6 +637,22 @@ textarea.inp{resize:vertical;min-height:64px}
 body.phone .cl-tag{font-size:13px;padding:0 0 0 12px;min-height:34px}
 body.phone .cl-tag button{font-size:20px;min-width:36px;min-height:34px;padding:0 8px}
 body.phone .cl-tagin{flex:1 1 180px;width:auto;min-height:34px;padding:4px 12px}
+body.phone .head-row{display:none}
+body.phone .row{grid-template-columns:30px minmax(0,1fr) auto !important;gap:6px 10px;align-items:start;padding:14px}
+body.phone .row>.cb{grid-column:1;grid-row:1;width:24px;height:24px}
+body.phone .row>.cli{grid-column:2;grid-row:1;min-height:24px}
+body.phone .row>.due{grid-column:3;grid-row:1;display:block}
+body.phone .row>.cat-cell{display:none}
+body.phone .row>.type-cell{grid-column:2/-1;grid-row:2;display:block}
+body.phone .row>div:not(.cli):not(.rowacts){grid-column:2/-1;grid-row:3}
+body.phone .row>.rowacts{grid-column:2/-1;grid-row:4;justify-content:flex-start;gap:8px;margin-top:4px}
+body.phone .row .ic,body.phone .row .lk{width:40px;height:40px}
+body.phone .row .ic{border-color:var(--line-2)}
+body.phone .row .ic svg,body.phone .row .lk svg{width:18px;height:18px}
+body.phone .row .cli-name,body.phone .row .ptitle{font-size:15px}
+body.phone .row .notes{font-size:14px}
+body.phone .row .noteswrap{min-height:0;height:auto;display:block;padding:0}
+body.phone .row .notes.empty{display:none}
 .cal-daylabel b{color:var(--ink);font-size:15px}
 .cal-cell.drag-over{background:var(--sage-soft);outline:2px dashed var(--sage);outline-offset:-3px}
 .cchip[draggable="true"]{cursor:grab}
@@ -1983,7 +1999,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="2.30.1", APP_BUILD="2026-12-20";
+const APP_VERSION="2.30.2", APP_BUILD="2026-12-20";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
