@@ -884,55 +884,6 @@ body.locked .ghost-x,body.locked .ghost-check{display:none}
 .dchip{width:24px;height:24px;border-radius:7px;border:1px solid var(--line-2);background:var(--paper);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;padding:0}
 .dchip.on{background:var(--sage);border-color:var(--sage);color:#10201d}
 .dchip:hover{border-color:var(--sage)}
-.jarvis-orb{position:fixed;left:24px;bottom:26px;z-index:55;width:54px;height:54px;border:none;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 45%, #cfe8e3 0%, #8fc7be 40%, #4f8f86 100%);box-shadow:0 6px 22px rgba(40,90,82,.45), 0 0 0 1px rgba(255,255,255,.3) inset;display:grid;place-items:center;transition:transform .16s ease, box-shadow .16s ease}
-.jarvis-orb:hover{transform:scale(1.07);box-shadow:0 10px 30px rgba(40,90,82,.55)}
-.jarvis-orb .orb-core{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(255,255,255,.9), 0 0 22px 6px rgba(143,199,190,.8);animation:orbpulse 2.6s ease-in-out infinite}
-.jarvis-orb .orb-ring{position:absolute;inset:8px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:orbspin 7s linear infinite}
-.jarvis-orb .orb-ring.r2{inset:4px;border-style:dashed;border-color:rgba(255,255,255,.35);animation-duration:11s;animation-direction:reverse}
-.jarvis-orb.listening{box-shadow:0 0 0 4px rgba(143,199,190,.45), 0 10px 30px rgba(40,90,82,.6)}
-.jarvis-orb.listening .orb-core{animation:orbpulse .8s ease-in-out infinite;background:#eafff9}
-.jarvis-orb.thinking .orb-ring{animation-duration:1.4s}
-@keyframes orbpulse{0%,100%{transform:scale(.9);opacity:.85}50%{transform:scale(1.15);opacity:1}}
-@keyframes orbspin{to{transform:rotate(360deg)}}
-.jarvis-panel{position:fixed;left:24px;bottom:92px;z-index:56;width:370px;max-width:calc(100vw - 32px);max-height:min(68vh,560px);display:flex;flex-direction:column;background:rgba(18,28,26,.96);backdrop-filter:blur(10px);border:1px solid rgba(143,199,190,.35);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);color:#dfeae7;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .18s ease, transform .18s ease;overflow:hidden}
-.jarvis-panel.open{opacity:1;transform:none}
-/* The panel carries `hidden` when closed, but the rule above sets display:flex
-   and an author style beats the browser's [hidden] rule — so it stayed in the
-   page: invisible, but still swallowing every click across a 370x560 area over
-   the lower-left. Two belts: honour [hidden], and refuse pointer events until
-   it is actually open. */
-.jarvis-panel[hidden]{display:none}
-.jarvis-panel:not(.open){pointer-events:none}
-.jarvis-panel.open{pointer-events:auto}
-.jp-head{display:flex;align-items:center;gap:9px;padding:13px 14px;border-bottom:1px solid rgba(143,199,190,.18)}
-.jp-dot{width:9px;height:9px;border-radius:50%;background:#8fc7be;box-shadow:0 0 10px 2px rgba(143,199,190,.9);flex:0 0 auto}
-.jp-title{font-family:"Outfit";font-weight:700;letter-spacing:.18em;font-size:13px;color:#fff}
-.jp-sub{font-size:11px;color:#8fc7be;margin-left:2px}
-.jp-mode{font-size:10px;color:#6f8a85;margin-left:auto}
-.jp-x{background:none;border:none;color:#9fb4b0;font-size:22px;line-height:1;cursor:pointer;padding:0 2px;margin-left:8px}
-.jp-x:hover{color:#fff}
-.jp-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:120px}
-.jl{display:flex;flex-direction:column;gap:2px;max-width:92%}
-.jl.you{align-self:flex-end;align-items:flex-end}
-.jl-who{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6f8a85}
-.jl-txt{font-size:13.5px;line-height:1.45;padding:8px 11px;border-radius:11px;background:rgba(143,199,190,.12);color:#e7f1ee}
-.jl.you .jl-txt{background:rgba(255,255,255,.1);color:#fff}
-.jp-input{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid rgba(143,199,190,.18)}
-.jp-input input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(143,199,190,.25);border-radius:10px;color:#fff;padding:9px 11px;font-size:13.5px;font-family:"DM Sans"}
-.jp-input input::placeholder{color:#7f948f}
-.jp-input input:focus{outline:none;border-color:#8fc7be}
-.jp-mic,.jp-send{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:1px solid rgba(143,199,190,.25);background:rgba(255,255,255,.06);color:#cfe2de;cursor:pointer;display:grid;place-items:center}
-.jp-mic svg,.jp-send svg{width:18px;height:18px}
-.jp-mic:hover,.jp-send:hover{border-color:#8fc7be;color:#fff}
-.jp-send{background:#5f9a8f;border-color:#5f9a8f;color:#0e1c19}
-.jp-mic.on{background:#8fc7be;color:#0e1c19;border-color:#8fc7be;animation:orbpulse 1s ease-in-out infinite}
-.jp-foot{padding:8px 14px 12px;display:flex;align-items:center}
-.jp-voice{display:flex;align-items:center;gap:7px;font-size:12px;color:#9fb4b0;cursor:pointer}
-.jp-voice input{width:14px;height:14px;cursor:pointer}
-@media(max-width:640px){.jarvis-orb{left:16px;bottom:84px;width:48px;height:48px}.jarvis-panel{left:16px;bottom:142px}}
-.jarvis-orb.badge::after{content:"";position:absolute;top:-2px;right:-2px;width:13px;height:13px;border-radius:50%;background:#c8893c;border:2px solid #fff;box-shadow:0 0 8px rgba(200,137,60,.8)}
-.jl-btn{align-self:flex-start;margin-top:-2px;background:#5f9a8f;color:#0e1c19;border:none;border-radius:9px;padding:8px 13px;font-weight:700;font-size:12.5px;font-family:"Outfit";cursor:pointer}
-.jl-btn:hover{background:#6fb0a4}
 .cchip-ready{flex:0 0 auto;color:#e0a23c;font-size:11px;line-height:1;text-shadow:0 0 2px rgba(224,162,60,.4)}
 .cchip-recur{flex:0 0 auto;color:#c2607a;font-size:11px;line-height:1;font-weight:700}
 .cchip.done .cchip-ready{opacity:.5}
@@ -1059,13 +1010,12 @@ body.phone .pnav span{display:block}
 body.phone .pnav svg{width:22px;height:22px}
 body.phone .pnav[data-view="dashboard"],body.phone .pnav[data-view="settings"]{display:none!important}
 body.phone .pnav.more{display:flex}
-body.phone .fab.fab-batch,body.phone .jarvis-orb{display:none!important}
+body.phone .fab.fab-batch{display:none!important}
 body.phone .fab{right:14px;bottom:calc(78px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border-radius:50%;justify-content:center}
 body.phone .fab .fab-label{display:none}
 body.phone .fab svg{width:26px;height:26px}
 body.phone .wrap{padding:12px 12px calc(150px + env(safe-area-inset-bottom))}
 body.phone .toast{bottom:calc(88px + env(safe-area-inset-bottom));max-width:calc(100% - 24px)}
-body.phone .jarvis-panel{bottom:calc(82px + env(safe-area-inset-bottom))}
 .more-scrim{position:fixed;inset:0;z-index:57}
 .more-scrim.open{display:block}
 .more-menu{position:fixed;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:58;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:6px;grid-template-columns:1fr 1fr;gap:4px}
@@ -1283,13 +1233,6 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
     <div class="mf"><span style="flex:1"></span><button class="btn" data-bclose>Cancel</button><button class="btn" id="bPreviewBtn">Preview</button><button class="btn primary" id="bCreate" disabled>Create tasks</button></div>
   </div>
 </div>
-<div class="scrim" id="aiScrim">
-  <div class="modal">
-    <div class="mh"><h2>Jarvis proposal</h2><button class="x" data-aiclose><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-    <div class="mb"><div class="sum" id="aiSummary"></div><div id="aiPreview"></div></div>
-    <div class="mf"><span style="flex:1"></span><button class="btn" data-aiclose>Reject all</button><button class="btn primary" id="aiAccept" disabled>Accept</button></div>
-  </div>
-</div>
 <div class="scrim" id="endScrim">
   <div class="modal">
     <div class="mh"><h2 id="endTitle">After the end date</h2><button class="x" data-endclose><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1336,18 +1279,6 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
     </div>
     <div class="mf"><span class="mf-sub" id="subByNote"></span><button class="btn del-entry" id="delEntry" type="button" style="display:none" title="Delete this entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><span id="delLabel">Delete</span></button><button class="btn" id="dupEntry" type="button" style="display:none">Duplicate</button><span style="flex:1"></span><button class="btn" data-close>Cancel</button><button class="btn primary" id="saveEntry">Save Entry</button></div>
   </div>
-</div>
-
-<button class="jarvis-orb" id="jarvisOrb" aria-label="Open assistant" title="Ask Jarvis"><span class="orb-core"></span><span class="orb-ring"></span><span class="orb-ring r2"></span></button>
-<div class="jarvis-panel" id="jarvisPanel" hidden>
-  <div class="jp-head"><span class="jp-dot"></span><div class="jp-title">JARVIS</div><div class="jp-sub" id="jpStatus">Standing by</div><span class="jp-mode" id="jpMode"></span><button class="jp-x" id="jarvisClose" aria-label="Close">&times;</button></div>
-  <div class="jp-log" id="jarvisLog"></div>
-  <div class="jp-input">
-    <button class="jp-mic" id="jarvisMic" title="Speak" aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-    <input type="text" id="jarvisInput" placeholder="Ask Jarvis — e.g. what's due today?" autocomplete="off">
-    <button class="jp-send" id="jarvisSend" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
-  </div>
-  <div class="jp-foot"><label class="jp-voice"><input type="checkbox" id="jarvisVoice" checked> Voice replies</label></div>
 </div>
 
 <div class="scrim" id="lockScrim">
@@ -1549,8 +1480,6 @@ const backend={
   async saveSchedule(){const arr=Object.keys(SCHEDULE).filter(a=>SCHEDULE[a]&&SCHEDULE[a].length).map(a=>({abbr:a,days:SCHEDULE[a]}));if(fb())await FBSDK.setDoc(FBSDK.doc(db,"config","schedule"),{list:arr});else LS.set(LK_SCHED,arr);},
   async saveSkips(){if(fb())await FBSDK.setDoc(FBSDK.doc(db,"config","skips"),{list:[...SKIPS]});else LS.set(LK_SKIPS,[...SKIPS]);},
   async saveDocuments(){if(fb())await FBSDK.setDoc(FBSDK.doc(db,"config","documents"),{list:DOCS});else LS.set("acc_docs",DOCS);},
-  async saveReport(){if(fb())await FBSDK.setDoc(FBSDK.doc(db,"config","report"),{list:REPORT_RECIP});else LS.set(LK_REPORT,REPORT_RECIP);},
-  async saveJarvis(){if(fb())await FBSDK.setDoc(FBSDK.doc(db,"config","jarvis"),{list:JARVIS_ENDPOINT?[JARVIS_ENDPOINT]:[]});else LS.set(LK_JARVIS,JARVIS_ENDPOINT||"");},
   async saveTimezone(){if(fb())await FBSDK.setDoc(FBSDK.doc(db,"config","timezone"),{list:PROJECT_TZ?[PROJECT_TZ]:[]});else LS.set(LK_TZ,PROJECT_TZ||"");},
   async savePublish(v,nonce){if(fb())await FBSDK.setDoc(FBSDK.doc(db,"config","appversion"),{list:[String(v),nonce!=null?String(nonce):""]});},
   async saveAdmin(){if(fb())await FBSDK.setDoc(FBSDK.doc(db,"config","admin"),{list:ADMIN_HASH?[ADMIN_HASH]:[]});else LS.set("acc_admin_hash",ADMIN_HASH||"");},
@@ -1653,8 +1582,8 @@ phoneMQ.addEventListener("change",()=>{document.body.classList.toggle("phone",is
 function weekStart(d){const x=new Date(d);x.setDate(x.getDate()-x.getDay());x.setHours(0,0,0,0);return x;}
 function workingMonth(){const d=new Date();d.setDate(d.getDate()+3);return new Date(d.getFullYear(),d.getMonth(),1);}
 let state={clients:[],tasks:[],tab:"master",cat:"all",assignee:"all",sort:"urgency",search:"",view:"list",quick:null,locked:false,admin:false,calMode:"month",calDay:null,calLegendOpen:false,chipColor:"type",theme:"light",clientFilter:"",calMonth:workingMonth(),calWeek:weekStart(new Date())};
-const LK_SEC="acc_sec_hash", LK_UNLOCK="acc_unlock_at", LK_SCHED="acc_schedule", LK_REPORT="acc_report_recip", LK_JARVIS="acc_jarvis_api", LK_TZ="acc_project_tz", LK_VIEW="acc_view", LK_SKIPS="acc_skips", SALT="acc::";
-let SCHEDULE={}, REPORT_RECIP=[], JARVIS_ENDPOINT="";
+const LK_SEC="acc_sec_hash", LK_UNLOCK="acc_unlock_at", LK_SCHED="acc_schedule", LK_TZ="acc_project_tz", LK_VIEW="acc_view", LK_SKIPS="acc_skips", SALT="acc::";
+let SCHEDULE={};
 let SKIPS=new Set(); let pendingMiss=null;
 let DOCS=[]; let STSDK=null, storage=null;
 let dashClientSort="behind"; const dashExpanded=new Set(); const STATS_SINCE="2026-06-22";
@@ -1696,7 +1625,7 @@ function isAdmin(){return MYROLE==="admin";}
    is — Daniel's call (2026-11-13): the Google ID, not a display name. It is
    stamped in the one place every task write passes through (the raw
    backend.upsertTask), so the New Entry form, the calendar quick-adds, batch
-   create, CSV import, Jarvis proposals and undo/redo all get it without each
+   create, CSV import and undo/redo all get it without each
    having to remember. Editing keeps the original stamp; duplicating gives the
    copy the duplicator's. Tasks from before this version carry no stamp and
    read "not recorded" — never guessed. Tasks made by the Slack bridge arrive
@@ -1744,35 +1673,6 @@ function setSubmitterNote(t){
     el.innerHTML=me?`Will be recorded as submitted by <b>${esc(me)}</b>`:"";
     el.title=me;
   }
-}
-async function setRole(email,role){email=(email||"").trim().toLowerCase();if(!email||!/.+@.+\..+/.test(email)){toast("Enter a valid email");return;}if(OWNERS.includes(email)){toast("That address is a permanent owner");return;}if(!isAdmin()){toast("Admins only");return;}await backend.setRole(email,role);toast(roleLabel(role)+" access set for "+email);}
-async function removeRoleFor(email){if(!isAdmin())return;if(OWNERS.includes(email)){toast("Owners can't be removed");return;}await backend.removeRole(email);toast("Access removed for "+email);}
-async function renameRole(oldEmail,newEmail){
-  oldEmail=(oldEmail||"").trim().toLowerCase(); newEmail=(newEmail||"").trim().toLowerCase();
-  if(!isAdmin())return;
-  if(!newEmail||oldEmail===newEmail){refreshUI();return;}
-  if(!/.+@.+\..+/.test(newEmail)){toast("Enter a valid email");refreshUI();return;}
-  if(OWNERS.includes(newEmail)){toast("That address is a permanent owner");refreshUI();return;}
-  if(ROLES[newEmail]){toast("That email is already on the list");refreshUI();return;}
-  const role=ROLES[oldEmail]||"contractor";
-  await backend.setRole(newEmail,role);
-  await backend.removeRole(oldEmail);
-  toast("Updated to "+newEmail);
-}
-function filterPerms(q){
-  q=(q||"").trim().toLowerCase();
-  document.querySelectorAll(".ac-box .tier").forEach(tier=>{
-    let vis=0;
-    tier.querySelectorAll(".perm-row").forEach(row=>{
-      let email=row.dataset.perm||"";
-      if(!email){const pe=row.querySelector(".perm-email");email=pe?pe.textContent:"";}
-      const show=!q||email.toLowerCase().includes(q);
-      row.style.display=show?"":"none";
-      if(show)vis++;
-    });
-    tier.style.display=vis?"":"none";
-    const c=tier.querySelector(".tier-count");if(c)c.textContent=vis;
-  });
 }
 async function doSignOut(){if(!USE_FB){showAuthGate("signin");return;}try{if(auth&&AUTHSDK)await AUTHSDK.signOut(auth);}catch(e){}}
 async function adminForceReloadAll(){
@@ -1856,8 +1756,6 @@ function initLocal(){
   SCHEDULE=Object.fromEntries((LS.get(LK_SCHED,[])||[]).map(e=>[e.abbr,e.days||[]]));
   SKIPS=new Set(LS.get(LK_SKIPS,[])||[]);
   DOCS=LS.get("acc_docs",[])||[];
-  REPORT_RECIP=LS.get(LK_REPORT,[])||[];
-  JARVIS_ENDPOINT=LS.get(LK_JARVIS,"")||"";
   PROJECT_TZ=LS.get(LK_TZ,"")||"";
   rebuildConfigUI(); ensureDailyDue(); ensureFilmingType();ensureBraindumpType(); setSyncStatus("local"); refreshUI(); refreshLock(); if(!PREVIEW_MODE) showAuthGate("signin");
 }
@@ -1904,8 +1802,8 @@ async function startData(){
   }catch(e){console.warn("seed skipped (rules or perms)",e);} }
   if(!isGuest()) onSnapshot(collection(db,"roles"),s=>{ROLES={};s.docs.forEach(d=>{ROLES[d.id.toLowerCase()]=(d.data()||{}).role||"contractor";});const nr=resolveRole(MYEMAIL);if(nr!==MYROLE){MYROLE=nr;applyRole();}refreshUI();},()=>{});
   onSnapshot(collection(db,"config"),s=>{
-    s.docs.forEach(d=>{const list=(d.data()||{}).list;if(!list)return;if(d.id==="editors")applyConfig({editors:list});else if(d.id==="categories")applyConfig({categories:list});else if(d.id==="types")applyConfig({types:list});else if(d.id==="security")SEC_HASH=list[0]||null;else if(d.id==="schedule")SCHEDULE=Object.fromEntries((list||[]).map(e=>[e.abbr,e.days||[]]));else if(d.id==="skips")SKIPS=new Set(list||[]);else if(d.id==="documents")DOCS=list||[];else if(d.id==="report")REPORT_RECIP=list||[];else if(d.id==="directors")DIRECTORS=(list&&list.length)?list:DEFAULT_DIRECTORS.slice();else if(d.id==="jarvis")JARVIS_ENDPOINT=(list&&list[0])||"";else if(d.id==="timezone")PROJECT_TZ=(list&&list[0])||"";else if(d.id==="admin")ADMIN_HASH=list[0]||null;else if(d.id==="appversion")handleVersionDoc(list);});
-    rebuildConfigUI();ensureDailyDue();ensureFilmingType();ensureBraindumpType();setSyncStatus("ok");refreshUI();refreshLock();if(typeof jMaybeWeekly==="function")jMaybeWeekly();
+    s.docs.forEach(d=>{const list=(d.data()||{}).list;if(!list)return;if(d.id==="editors")applyConfig({editors:list});else if(d.id==="categories")applyConfig({categories:list});else if(d.id==="types")applyConfig({types:list});else if(d.id==="security")SEC_HASH=list[0]||null;else if(d.id==="schedule")SCHEDULE=Object.fromEntries((list||[]).map(e=>[e.abbr,e.days||[]]));else if(d.id==="skips")SKIPS=new Set(list||[]);else if(d.id==="documents")DOCS=list||[];else if(d.id==="directors")DIRECTORS=(list&&list.length)?list:DEFAULT_DIRECTORS.slice();else if(d.id==="timezone")PROJECT_TZ=(list&&list[0])||"";else if(d.id==="admin")ADMIN_HASH=list[0]||null;else if(d.id==="appversion")handleVersionDoc(list);});
+    rebuildConfigUI();ensureDailyDue();ensureFilmingType();ensureBraindumpType();setSyncStatus("ok");refreshUI();refreshLock();
   },()=>setSyncStatus("err"));
   onSnapshot(collection(db,"clients"),s=>{state.clients=s.docs.map(d=>d.data());setSyncStatus("ok");refreshUI();},()=>setSyncStatus("err"));
   onSnapshot(collection(db,"tasks"),s=>{state.tasks=s.docs.map(d=>d.data());setSyncStatus("ok");refreshUI();},()=>setSyncStatus("err"));
@@ -1999,7 +1897,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="2.30.2", APP_BUILD="2026-12-20";
+const APP_VERSION="2.31.0", APP_BUILD="2026-12-20";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -3896,7 +3794,7 @@ function entryIsBlank(t){
   return !(has(t.projectName)||has(t.assignee)||has(t.footageUrl)||has(t.footageUrl2)||has(t.projectUrl)||has(t.audioUrl)||has(t.notes)||has(t.screenTitle));
 }
 // Remove a set of entries as ONE history entry, so a single Undo restores the
-// lot (same reason aiCommit bypasses the per-row history).
+// lot, bypassing the per-row history.
 async function removeEntriesOneUndo(rows){
   const done=[]; let err=null;
   histOn=false;
@@ -4127,26 +4025,7 @@ function settingsHTML(){
       ${isAdmin() ? `<div class="card set-card set-wide">
         <div class="card-h">Admin console</div>
         <div class="ac-wrap">
-          <div class="ac-box ${LS.get('acc_ac_team',false)?'open':''}">
-            <button type="button" class="ac-head" data-acc="team"><span>Team access</span><svg class="ac-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="ac-body">
-              <div class="perm-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input class="inp" id="permSearch" type="text" placeholder="Search emails\u2026" autocomplete="off"></div>
-              <div class="tier">
-                <div class="tier-h">Owners <span class="tier-count">${OWNERS.length}</span></div>
-                <div class="perm-list">
-                  ${OWNERS.map(o=>`<div class="perm-row owner"><span class="perm-email">${esc(o)}</span><span class="owner-tag">Permanent</span></div>`).join("")}
-                </div>
-              </div>
-              ${[["admin","Admins"],["manager","Managers"],["contractor","Contractors"]].map(g=>{const tier=g[0],label=g[1];const ppl=Object.keys(ROLES).filter(em=>ROLES[em]===tier).sort();if(!ppl.length)return "";return `<div class="tier"><div class="tier-h">${label} <span class="tier-count">${ppl.length}</span></div><div class="perm-list">${ppl.map(em=>`<div class="perm-row" data-perm="${esc(em)}"><input class="inp perm-email-inp" data-email="${esc(em)}" type="email" value="${esc(em)}"><select class="inp perm-sel" data-role="${esc(em)}"><option value="contractor"${ROLES[em]==="contractor"?" selected":""}>Contractor</option><option value="manager"${ROLES[em]==="manager"?" selected":""}>Manager</option><option value="admin"${ROLES[em]==="admin"?" selected":""}>Admin</option></select><button class="ic del perm-del" data-permdel="${esc(em)}" title="Remove access">${TRASH}</button></div>`).join("")}</div></div>`;}).join("")}
-              ${Object.keys(ROLES).length?"":`<div class="perm-empty">No one added beyond owners yet — add a teammate below.</div>`}
-              <div class="perm-add">
-                <input class="inp" id="permEmail" type="email" placeholder="teammate@email.com" style="flex:2 1 200px">
-                <select class="inp" id="permRole" style="flex:1 1 130px"><option value="contractor">Contractor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
-                <button class="btn primary" id="permAdd">Add</button>
-              </div>
-              <span class="set-hint">Contractors view &amp; copy links only. Managers do everything except this console. Admins get this console too. Owners are permanent admins. Edit an email inline to correct or change it.</span>
-            </div>
-          </div>
+          <div class="set-hint" id="teamMoved">Team access moved to the Studio Hub. Owners open the gear on the <a href="https://anomalycreativeco.github.io/" target="_blank" rel="noopener">hub home page</a>, then Settings, then Team.</div>
           <div class="ac-box ${LS.get('acc_ac_tz',false)?'open':''}">
             <button type="button" class="ac-head" data-acc="tz"><span>Project time zone</span><svg class="ac-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
             <div class="ac-body">
@@ -4155,27 +4034,6 @@ function settingsHTML(){
                 <div class="tz-now" id="tzNow">${esc(fmtTZNow())}</div>
               </div>
               <span class="set-hint">Everyone shares this zone for “today”, due dates, and missed-post logic — independent of each device’s clock.</span>
-            </div>
-          </div>
-          <div class="ac-box ${LS.get('acc_ac_jarvis',false)?'open':''}">
-            <button type="button" class="ac-head" data-acc="jarvis"><span>Jarvis AI &amp; email automation</span><svg class="ac-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="ac-body">
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <input class="inp" id="jarUrl" type="url" placeholder="https://your-worker.workers.dev" value="${esc(JARVIS_ENDPOINT||"")}" style="flex:1 1 280px">
-                <button class="btn primary" id="jarSave">Save endpoint</button>
-              </div>
-              <span class="set-hint">Paste your Cloudflare Worker URL to switch Jarvis to the full Claude AI brain and enable automatic report emails. Leave blank to use the built-in offline brain.</span>
-            </div>
-          </div>
-          <div class="ac-box ${LS.get('acc_ac_standup',false)?'open':''}">
-            <button type="button" class="ac-head" data-acc="standup"><span>Weekly standup report</span><svg class="ac-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="ac-body">
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <input class="inp" id="repTo" type="email" placeholder="To — Tyler's email" value="${esc(REPORT_RECIP[0]||"")}" style="flex:1 1 200px">
-                <input class="inp" id="repCc" type="email" placeholder="CC — your email" value="${esc(REPORT_RECIP[1]||"")}" style="flex:1 1 200px">
-                <button class="btn primary" id="repSave">Save recipients</button>
-              </div>
-              <span class="set-hint">At the start of each week Jarvis prepares a standup report and opens a pre-filled email to these recipients (also copied to your clipboard). Hands-off auto-send needs the worker add-on.</span>
             </div>
           </div>
           <div class="ac-box ${LS.get('acc_ac_backup',false)?'open':''}">
@@ -4297,17 +4155,10 @@ function bindSettings(scope){
   const im=$("#importCsv");if(im)im.onchange=e=>{importCSV(e.target.files[0]);e.target.value="";};
   const cc=$("#cliCollapse");if(cc)cc.onclick=()=>{const card=cc.closest(".cl-card");const open=!card.classList.contains("open");card.classList.toggle("open",open);LS.set("acc_set_clients_open",open);};
   const ssb=$("#secSet");if(ssb)ssb.onclick=setPassword;
-  const rsb=$("#repSave");if(rsb)rsb.onclick=setReportRecip;
-  const jsb=$("#jarSave");if(jsb)jsb.onclick=setJarvisEndpoint;
   const tzs=$("#tzSel");if(tzs)tzs.onchange=()=>setTimezone(tzs.value);
   const aforce=$("#admForce");if(aforce)aforce.onclick=adminForceReloadAll;
   const arep=$("#admRepub");if(arep)arep.onclick=adminRepublish;
-  const padd=$("#permAdd");if(padd)padd.onclick=async()=>{const e=$("#permEmail"),r=$("#permRole");if(!e||!r)return;const em=e.value.trim().toLowerCase();await setRole(em,r.value);e.value="";};
-  scope.querySelectorAll(".perm-sel").forEach(sel=>sel.onchange=()=>setRole(sel.dataset.role,sel.value));
-  scope.querySelectorAll(".perm-del").forEach(b=>b.onclick=()=>removeRoleFor(b.dataset.permdel));
-  scope.querySelectorAll(".perm-email-inp").forEach(inp=>{inp.onchange=()=>renameRole(inp.dataset.email,inp.value);inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();inp.blur();}};});
   scope.querySelectorAll(".ac-head").forEach(h=>h.onclick=()=>{const box=h.closest(".ac-box");const op=!box.classList.contains("open");box.classList.toggle("open",op);LS.set("acc_ac_"+h.dataset.acc,op);});
-  const pse=$("#permSearch");if(pse)pse.oninput=()=>filterPerms(pse.value);
   const pcy=$("#previewCopy");if(pcy)pcy.onclick=()=>copyField("previewLink",pcy);
   scope.querySelectorAll(".set-row[data-ed]").forEach(r=>{const nm=r.dataset.ed;
     r.querySelector('[data-act="edcolor"]').onchange=async e=>{const ed=EDITORS_LIST.find(x=>x.name===nm);if(ed){ed.color=e.target.value;await backend.saveEditors();afterConfigChange();}};
@@ -4393,13 +4244,6 @@ async function setPassword(){
   LS.set(LK_UNLOCK,String(Date.now()));state.locked=false;refreshLock();afterConfigChange();toast("Edit password set");
 }
 async function setTimezone(tz){PROJECT_TZ=tz||"";await backend.saveTimezone();render();toast("Project time zone set to "+projTZ());}
-async function setJarvisEndpoint(){
-  const u=$("#jarUrl").value.trim().replace(/\/+$/,"");JARVIS_ENDPOINT=u;await backend.saveJarvis();toast(u?"Jarvis AI endpoint saved":"Endpoint cleared");
-}
-async function setReportRecip(){
-  const to=$("#repTo").value.trim(),cc=$("#repCc").value.trim();
-  REPORT_RECIP=[to,cc];await backend.saveReport();toast("Report recipients saved");
-}
 async function removePassword(){
   if(!confirm("Remove the edit password? Anyone with the link will be able to edit."))return;
   SEC_HASH=null;await backend.saveSecurity();state.locked=false;LS.set(LK_UNLOCK,"0");refreshLock();afterConfigChange();toast("Password removed");
@@ -4412,7 +4256,7 @@ function buildMoreMenu(){
   const items=[];
   const svgOf=el=>{const g=el.querySelector("svg");return g?g.outerHTML:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>';};
   [["dashboard","Dashboard"],["settings","Settings"]].forEach(([v,l])=>{const n=document.querySelector('.pnav[data-view="'+v+'"]');if(n&&n.style.display!=="none")items.push({l,ic:svgOf(n),go:()=>n.click()});});
-  [["openBatch","Batch schedule"],["jarvisOrb","Ask Jarvis"],["undoBtn","Undo"],["redoBtn","Redo"],["themeBtn","Light / dark"],["signOutBtn","Sign out"]].forEach(([id,l])=>{const b=document.getElementById(id);if(b&&b.style.display!=="none")items.push({l,ic:svgOf(b),go:()=>b.click()});});
+  [["openBatch","Batch schedule"],["undoBtn","Undo"],["redoBtn","Redo"],["themeBtn","Light / dark"],["signOutBtn","Sign out"]].forEach(([id,l])=>{const b=document.getElementById(id);if(b&&b.style.display!=="none")items.push({l,ic:svgOf(b),go:()=>b.click()});});
   menu.innerHTML=items.map((it,i)=>`<button type="button" role="menuitem" data-mi="${i}">${it.ic}<span>${esc(it.l)}</span></button>`).join("");
   menu.querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>{toggleMoreMenu(false);items[+b.dataset.mi].go();});
 }
@@ -4525,438 +4369,5 @@ function wireUp(){
 }
 
 init();
-
-
-/* ============ JARVIS — voice + commands + personality ============ */
-const J={listening:false,reco:null,voiceOn:true,voice:null,thinking:false,greeted:false};
-
-function jStatus(s){const e=$("#jpStatus");if(e)e.textContent=s;}
-function jMode(m){const e=$("#jpMode");if(e)e.textContent=m;}
-function jLog(who,text){
-  const log=$("#jarvisLog");if(!log)return;
-  const d=document.createElement("div");d.className="jl "+who;
-  d.innerHTML=`<span class="jl-who">${who==="you"?"You":"JARVIS"}</span><span class="jl-txt"></span>`;
-  d.querySelector(".jl-txt").textContent=text;
-  log.appendChild(d);log.scrollTop=log.scrollHeight;
-}
-function jGreet(){const h=new Date().getHours();return h<12?"Good morning.":h<18?"Good afternoon.":"Good evening.";}
-
-/* ---- voice out ---- */
-function jVoices(){return ("speechSynthesis"in window)?(speechSynthesis.getVoices()||[]):[];}
-function jLoadVoice(){const vs=jVoices();if(!vs.length)return;J.voice=vs.find(v=>/google uk english male/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang)&&/male/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||vs[0]||null;}
-function jSpeak(text){
-  if(!J.voiceOn||!("speechSynthesis"in window))return;
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(J.voice)u.voice=J.voice;u.rate=.98;u.pitch=.92;speechSynthesis.speak(u);}catch(e){}
-}
-
-/* ---- voice in ---- */
-function jListen(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){toast("Voice input isn't supported in this browser");return;}
-  if(J.listening){try{J.reco&&J.reco.stop();}catch(e){}return;}
-  const r=new SR();J.reco=r;r.lang="en-US";r.interimResults=false;r.maxAlternatives=1;
-  r.onstart=()=>{J.listening=true;$("#jarvisMic").classList.add("on");$("#jarvisOrb").classList.add("listening");jStatus("Listening…");};
-  r.onend=()=>{J.listening=false;$("#jarvisMic").classList.remove("on");$("#jarvisOrb").classList.remove("listening");if(!J.thinking)jStatus("Standing by");};
-  r.onerror=()=>{};
-  r.onresult=e=>{const t=e.results[0][0].transcript;$("#jarvisInput").value=t;submitJarvis();};
-  try{r.start();}catch(e){}
-}
-
-/* ---- context for the AI layer ---- */
-function jContext(){
-  const active=state.tasks.filter(t=>!t.completed&&t.type!=="filming");
-  return {
-    today:todayStr(),
-    counts:{active:active.length,dueToday:active.filter(t=>t.dueDate===todayStr()).length},
-    weekday:new Date(todayStr()+"T00:00:00").getDay(),
-    clients:state.clients.map(c=>({abbr:c.abbr,name:c.name,cat:c.cat,...(c.endDate?{lastDay:c.endDate}:{})})),
-    editors:(EDITORS_LIST||[]).map(e=>e.name),
-    types:(TYPES||[]).filter(t=>t.id!=="braindump"&&t.id!=="filming").map(t=>t.id),
-    schedule:SCHEDULE,
-    tasks:active.slice(0,150).map(t=>({id:t.id,client:t.clientAbbr,type:t.type,name:t.projectName||"",due:t.dueDate||null,assignee:t.assignee||null,delivered:!!t.delivered}))
-  };
-}
-
-/* ---- AI scheduling proposals -------------------------------------------
-   Speak an action; Claude says WHAT to do and WHICH tasks, the app works out
-   the dates. Letting the model pick dates would ignore SCHEDULE, skips and
-   existing bookings — nextOpenSlots already knows all three, and the Batch
-   button schedules the same way. */
-const AI_STAFF_DOMAIN="@anomalycreativestudio.com";
-const aiAllowed=()=>String(MYEMAIL||"").toLowerCase().endsWith(AI_STAFF_DOMAIN);
-let AI_PROP=null;
-
-const AI_PROPOSAL_PROMPT=` When the user asks you to CHANGE the schedule, return a "proposal" key alongside "say": {"say":string,"action":null,"proposal":{"summary":string,"ops":[...]}}. Op shapes: {"op":"create","client":ABBR,"type":TYPE,"count":N,"assignee":name|null,"projectName":string,"when":{"date":"YYYY-MM-DD"}|{"slotFrom":"YYYY-MM-DD"}} | {"op":"move","id":TASKID,"when":{"date":"YYYY-MM-DD"}|{"slotFrom":"YYYY-MM-DD"}} | {"op":"reassign","id":TASKID,"assignee":name} | {"op":"stage","id":TASKID,"to":"posted|delivered|reopen"}. Use "date" ONLY when the user named a specific day; otherwise use "slotFrom" (the earliest acceptable date) and the app computes the client's open posting days itself — CONTEXT.schedule maps client abbr to allowed weekdays (0=Sunday) but do NOT compute dates from it yourself. Use exact ids, client abbrs, types and editor names from CONTEXT; never invent them. If the request is ambiguous (several tasks match), return proposal:null and ask which one. Return at most one of action or proposal.`;
-
-// nextOpenSlots only sees tasks already committed, so two ops in one proposal
-// would otherwise resolve to the same day.
-function aiClaimSlot(abbr,fromDate,claimed){
-  const cands=nextOpenSlots(abbr,12,fromDate||todayStr());
-  for(const c of cands){ if(!claimed.has(c)){ claimed.add(c); return c; } }
-  return null;
-}
-function aiResolveOps(ops){
-  const rows=[], claimed=new Set();
-  const editors=(EDITORS_LIST||[]).map(e=>e.name);
-  const typeIds=(TYPES||[]).filter(t=>t.id!=="braindump"&&t.id!=="filming").map(t=>t.id);
-  (ops||[]).forEach(o=>{
-    const push=r=>rows.push(Object.assign({op:o.op,removed:false,error:""},r));
-    if(o.op==="create"){
-      const abbr=String(o.client||"").toUpperCase();
-      const cl=state.clients.find(c=>c.abbr===abbr);
-      const type=typeIds.includes(o.type)?o.type:"daily";
-      const asg=editors.includes(o.assignee)?o.assignee:"";
-      const n=Math.min(Math.max(1,parseInt(o.count,10)||1),20);
-      for(let i=0;i<n;i++){
-        const when=o.when||{};
-        const due=when.date&&/^\d{4}-\d{2}-\d{2}$/.test(when.date)&&n===1
-          ? when.date : aiClaimSlot(abbr,when.slotFrom||when.date,claimed);
-        push({client:abbr,type,assignee:asg,due,prevDue:null,prevAssignee:null,
-          projectName:o.projectName||"",
-          error:!cl?("Unknown client "+abbr):(due?afterEndNote(abbr,due):"No open posting day")});
-      }
-      return;
-    }
-    const t=state.tasks.find(x=>x.id===o.id);
-    if(!t){ push({client:"",type:"",due:null,error:"That task no longer exists"}); return; }
-    if(o.op==="move"){
-      const when=o.when||{};
-      const due=when.date&&/^\d{4}-\d{2}-\d{2}$/.test(when.date)
-        ? when.date : aiClaimSlot(t.clientAbbr,when.slotFrom,claimed);
-      push({taskId:t.id,client:t.clientAbbr,type:t.type,projectName:t.projectName||"",
-        assignee:t.assignee||"",due,prevDue:t.dueDate||null,prevAssignee:t.assignee||"",
-        error:due?afterEndNote(t.clientAbbr,due):"No open posting day"});
-    } else if(o.op==="reassign"){
-      const asg=editors.includes(o.assignee)?o.assignee:"";
-      push({taskId:t.id,client:t.clientAbbr,type:t.type,projectName:t.projectName||"",
-        assignee:asg,due:t.dueDate||null,prevDue:t.dueDate||null,prevAssignee:t.assignee||"",
-        error:asg?"":("Unknown editor "+(o.assignee||""))});
-    } else if(o.op==="stage"){
-      const to=["posted","delivered","reopen"].includes(o.to)?o.to:"";
-      push({taskId:t.id,client:t.clientAbbr,type:t.type,projectName:t.projectName||"",
-        assignee:t.assignee||"",due:t.dueDate||null,prevDue:t.dueDate||null,stage:to,
-        error:to?"":"Unclear what to mark"});
-    } else push({client:"",type:"",due:null,error:"Unsupported action"});
-  });
-  return rows;
-}
-const AI_BADGE={create:"NEW",move:"MOVE",reassign:"ASSIGN",stage:"STAGE"};
-function renderAiPreview(){
-  const el=$("#aiPreview"),btn=$("#aiAccept"),sum=$("#aiSummary");
-  const rows=(AI_PROP&&AI_PROP.rows)||[];
-  const live=rows.filter(r=>!r.removed&&!r.error);
-  sum.textContent=(AI_PROP&&AI_PROP.summary)||"";
-  const nice=ds=>ds?new Date(ds+"T12:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}):"\u2014";
-  el.innerHTML=`<table><thead><tr><th></th><th>What</th><th>Due</th><th>Editor</th><th></th></tr></thead><tbody>
-    ${rows.map((r,i)=>`<tr data-i="${i}" style="${r.removed?"opacity:.35":""}">
-      <td class="d">${AI_BADGE[r.op]||r.op}</td>
-      <td>${esc(r.client||"")}${r.projectName?" &middot; "+esc(r.projectName):""}${r.stage?" &rarr; "+esc(r.stage):""}
-        ${r.error?`<span class="warn">${esc(r.error)}</span>`:""}</td>
-      <td class="d">${r.op==="stage"||r.op==="reassign"||r.error?nice(r.due):
-        `${r.prevDue&&r.prevDue!==r.due?`<span class="warn">${nice(r.prevDue)}</span> &rarr; `:""}
-         <input type="date" class="inp" data-aid value="${r.due||""}" style="width:150px">`}</td>
-      <td>${r.op==="create"||r.op==="reassign"?`<select class="inp" data-aia>${bdEdOpts(r.assignee||"")}</select>`:esc(r.assignee||"\u2014")}</td>
-      <td><button class="x" data-aidel title="Drop this change">&times;</button></td>
-    </tr>`).join("")}</tbody></table>`;
-  btn.disabled=!live.length;
-  btn.textContent=live.length?`Accept ${live.length} change${live.length>1?"s":""}`:"Accept";
-}
-function openAiProposal(p){
-  AI_PROP={summary:p.summary||"",rows:aiResolveOps(p.ops)};
-  renderAiPreview();
-  $("#aiScrim").classList.add("open");
-}
-function closeAiProposal(){ $("#aiScrim").classList.remove("open"); AI_PROP=null; }
-
-/* Commit through applyOps plus ONE synthetic history entry. Going through
-   backend.upsertTask would record a separate undo per row (the Firestore
-   round-trips defeat the 160ms coalescing), so reverting a five-row proposal
-   would take five presses. It should take one. */
-async function aiCommit(){
-  if(!AI_PROP)return;
-  if(state.locked||!aiAllowed()){toast("Not permitted");return;}
-  const rows=AI_PROP.rows.filter(r=>!r.removed&&!r.error);
-  if(!rows.length)return;
-  const undo=[],redo=[]; let skipped=false;
-  for(const r of rows){
-    if(r.op==="create"){
-      const t={id:"t"+Date.now()+Math.random().toString(36).slice(2,6),type:r.type,clientAbbr:r.client,
-        projectName:r.projectName||"",assignee:r.assignee||"",dueDate:r.due||null,projectUrl:"",footageUrl:"",
-        audioUrl:"",notes:"",delivered:false,deliveredAt:null,recur:"none",revision:false,priority:false,
-        completed:false,completedAt:null,createdAt:Date.now()};
-      redo.push({k:"u",t}); undo.push({k:"r",id:t.id});
-      continue;
-    }
-    const prev=state.tasks.find(x=>x.id===r.taskId); if(!prev)continue;
-    let next=null;
-    if(r.op==="move"){
-      next={...prev,dueDate:r.due};
-      // vacating a posting day would otherwise re-flag it as missed, the same
-      // reason reassignMiss adds a skip when it moves work off a day
-      if(prev.dueDate&&prev.type!=="filming"&&prev.type!=="braindump"&&!isSkipped(prev.clientAbbr,prev.dueDate)){
-        SKIPS.add(skipKey(prev.clientAbbr,prev.dueDate)); skipped=true;
-      }
-    } else if(r.op==="reassign"){ next={...prev,assignee:r.assignee||""}; }
-    else if(r.op==="stage"){
-      if(r.stage==="delivered") next={...prev,delivered:true,deliveredAt:Date.now(),completed:true,completedAt:Date.now()};
-      else if(r.stage==="posted") next={...prev,completed:true,completedAt:Date.now()};
-      else next={...prev,completed:false,completedAt:null,delivered:false,deliveredAt:null};
-    }
-    if(!next)continue;
-    redo.push({k:"u",t:next}); undo.push({k:"u",t:{...prev}});
-  }
-  if(!redo.length){closeAiProposal();return;}
-  try{
-    await applyOps(redo);
-    _histLast=0;                       // don't coalesce with whatever came before
-    histRecord({undo,redo});
-    if(skipped)await backend.saveSkips();
-    closeAiProposal(); touchActivity(); refreshUI();
-    toast(redo.length+" change"+(redo.length>1?"s":"")+" applied \u2014 \u2318Z to undo");
-  }catch(e){ toast("Couldn't apply that ("+(e.code||e.message||e)+")"); }
-}
-
-/* ---- AI understanding (works when an endpoint is reachable; falls back otherwise) ---- */
-async function apiJarvis(text){
-  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),12000);
-  const sys=`You are JARVIS, a calm, dry, lightly witty British AI butler running a video post-production & social-media pipeline app for Anomaly Creative & Co. Keep replies to 1-2 sentences, in character; address the user as "sir" occasionally. Answer questions and optionally return ONE action. Reply with ONLY minified JSON: {"say":string,"action":null|{"type":"navigate","view":"list|calendar|dashboard|settings"}|{"type":"filter","quick":"overdue|due7|completed|dailies|active"}|{"type":"stage","id":string,"to":"posted|delivered|reopen"}|{"type":"addPrefill","client":string,"date":"YYYY-MM-DD or null","kind":"daily|longform|clips|batch|listings"}}. Use real ids and client abbreviations from CONTEXT. Today is ${todayStr()}.`;
-  const body={model:"claude-sonnet-5",max_tokens:2000,system:sys+AI_PROPOSAL_PROMPT,messages:[{role:"user",content:`CONTEXT:\n${JSON.stringify(jContext())}\n\nUSER: ${text}`}]};
-  // Calling api.anthropic.com straight from the page can never work — the key
-  // would have to ship in a public file. Without the bridge, fail fast so
-  // askJarvis drops to the local engine instead of burning a round-trip on a
-  // request that always 401s.
-  if(!(typeof JARVIS_ENDPOINT!=="undefined"&&JARVIS_ENDPOINT)){clearTimeout(to);throw new Error("no-endpoint");}
-  if(!(AUTH_USER&&AUTH_USER.getIdToken)){clearTimeout(to);throw new Error("no-session");}
-  const idToken=await AUTH_USER.getIdToken();
-  const endpoint=JARVIS_ENDPOINT.replace(/\/+$/,"")+"/ai";
-  const headers={"Content-Type":"application/json",Authorization:"Bearer "+idToken};
-  const resp=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify(body),signal:ctrl.signal});
-  clearTimeout(to);
-  if(!resp.ok)throw new Error("api");
-  const data=await resp.json();
-  let txt=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("").trim();
-  txt=txt.replace(/^```json/i,"").replace(/^```/,"").replace(/```$/,"").trim();
-  const j=JSON.parse(txt);
-  jMode("· AI");
-  return j;
-}
-async function askJarvis(text){
-  const ed=jMatchEditor(text);
-  if(ed)return jEditorDay(ed);
-  try{const r=await apiJarvis(text);if(r&&r.say)return r;}catch(e){}
-  jMode("· local");
-  return jBrain(text);
-}
-function jMatchEditor(text){
-  const words=text.toLowerCase().replace(/[^a-z\s]/g," ").split(/\s+/).filter(Boolean);
-  if(!words.length)return null;
-  // ignore if the message carries a command verb (let those intents win)
-  if(/\b(add|create|mark|open|show|brief|status|report|stand|overdue|due|delete|remove|schedule|help|reschedule|move)\b/.test(words.join(" ")))return null;
-  for(const e of (typeof EDITORS_LIST!=="undefined"?EDITORS_LIST:[])){
-    const fn=(e.name||"").toLowerCase();
-    if(fn&&words.includes(fn))return e;
-  }
-  return null;
-}
-function jEditorDay(ed){
-  const today=todayStr();
-  const mine=state.tasks.filter(t=>t.assignee===ed.name&&!t.completed&&TYPE_MAP[t.type]&&TYPE_MAP[t.type].due);
-  const dueToday=mine.filter(t=>t.dueDate===today);
-  const overdue=mine.filter(t=>t.dueDate&&t.dueDate<today).sort((a,b)=>a.dueDate<b.dueDate?-1:1);
-  const lab=t=>{const c=(state.clients.find(x=>x.abbr===t.clientAbbr))||{abbr:t.clientAbbr};return `${c.abbr}${t.projectName?" – "+t.projectName:""} (${(TYPE_MAP[t.type]&&TYPE_MAP[t.type].label)||t.type})`;};
-  const act={type:"filterEditor",name:ed.name};
-  if(!dueToday.length&&!overdue.length)
-    return {say:`Good day, ${ed.name}. Nothing is due for you today, and nothing overdue — a clear runway, sir.`,action:act};
-  const parts=[`Good day, ${ed.name}.`];
-  if(overdue.length)parts.push(`${overdue.length} overdue — ${overdue.map(lab).join("; ")}.`);
-  parts.push(dueToday.length?`Due today (${dueToday.length}): ${dueToday.map(lab).join("; ")}.`:"Nothing further due today.");
-  return {say:parts.join(" "),action:act};
-}
-
-/* ---- offline command engine ---- */
-function jFindClient(text){
-  const lc=text.toLowerCase();let best=null;
-  state.clients.forEach(c=>{if(new RegExp("\\b"+c.abbr.toLowerCase()+"\\b").test(lc))best=c;});
-  if(best)return best;
-  state.clients.forEach(c=>{if(c.name&&lc.includes(c.name.toLowerCase())){if(!best||c.name.length>best.name.length)best=c;}});
-  return best;
-}
-function jFindTasks(text){
-  const lc=text.toLowerCase();const c=jFindClient(text);
-  let pool=state.tasks.filter(t=>!t.completed);
-  if(c)pool=pool.filter(t=>t.clientAbbr===c.abbr);
-  const narrowed=pool.filter(t=>t.projectName&&t.projectName.toLowerCase().split(/\W+/).some(w=>w.length>3&&lc.includes(w)));
-  return narrowed.length?narrowed:pool;
-}
-function jParseDay(lc){
-  if(/\btoday\b/.test(lc))return todayStr();
-  if(/\btomorrow\b/.test(lc)){const d=new Date();d.setDate(d.getDate()+1);return ymd(d);}
-  const days=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
-  for(let i=0;i<7;i++){if(new RegExp("\\b"+days[i]+"\\b").test(lc)||new RegExp("\\b"+days[i].slice(0,3)+"\\b").test(lc)){const now=new Date();let add=(i-now.getDay()+7)%7;if(add===0)add=7;const d=new Date();d.setDate(now.getDate()+add);return ymd(d);}}
-  return null;
-}
-function jNiceDate(ds){try{return new Date(ds+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});}catch(e){return ds;}}
-function jLabel(t){return `${t.clientAbbr} · ${t.projectName||(TYPE_MAP[t.type]&&TYPE_MAP[t.type].label)||t.type}`;}
-
-function jBrain(text){
-  const lc=text.toLowerCase().trim();const today=todayStr();
-  const active=state.tasks.filter(t=>!t.completed&&t.type!=="filming");
-  const dueToday=active.filter(t=>TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.dueDate===today);
-  const overdue=active.filter(t=>TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.dueDate&&t.dueDate<today);
-  const dailiesToday=dueToday.filter(t=>t.type==="daily");
-
-  if(/^(hi|hey|hello|yo|jarvis)\b/.test(lc)&&lc.length<16) return {say:`${jGreet()} How may I help with the pipeline, sir?`};
-  if(/\breport\b|stand.?up/.test(lc)){
-    if(!REPORT_RECIP||!REPORT_RECIP[0]) return {say:"I would be glad to, but no report recipients are set. Add them in Settings, under Weekly standup report."};
-    return {say:"Preparing the standup report and opening an email to "+REPORT_RECIP[0]+(REPORT_RECIP[1]?", cc "+REPORT_RECIP[1]:"")+". The full report is also on your clipboard.",action:{type:"report"}};
-  }
-  if(/help|what can you|commands|how do you work/.test(lc)) return {say:"Type your name and I'll tell you what you're on the hook for today. I can also give a briefing, what's due or overdue, open any view, mark items delivered or posted, add a piece for a client, or send the standup report."};
-  if(/brief|status|sitrep|report|rundown|overview|how are we|where do we stand/.test(lc))
-    return {say:`${jGreet()} ${active.length} item${active.length===1?"":"s"} in the pipeline — ${dueToday.length} due today, ${overdue.length} overdue${overdue.length?", which I'd see to first":""}. ${dailiesToday.length} dail${dailiesToday.length===1?"y":"ies"} on today's slate.`,action:{type:"navigate",view:"dashboard"}};
-
-  let mv=lc.match(/\b(calendar|dashboard|list|settings)\b/);
-  if(/(open|show|go to|bring up|pull up|take me to|switch to|display)/.test(lc)&&mv) return {say:`Opening the ${mv[1]}.`,action:{type:"navigate",view:mv[1]}};
-  if(/overdue|behind|late|past due/.test(lc)) return {say:overdue.length?`${overdue.length} item${overdue.length===1?" is":"s are"} overdue. Bringing them up.`:"Nothing overdue — impeccable timing, sir.",action:overdue.length?{type:"filter",quick:"overdue"}:null};
-  if(/due today|today.?s (tasks|posts|slate|list|items)|what.?s (due )?today|on (the )?slate|on today/.test(lc)) return {say:`${dueToday.length} due today. Here's the calendar.`,action:{type:"navigate",view:"calendar"}};
-  if(/this week|next 7|next seven|coming up|upcoming|due (this )?week/.test(lc)) return {say:"Here's what's due within seven days.",action:{type:"filter",quick:"due7"}};
-  if(/how many dail|dailies (left|today|remaining)/.test(lc)) return {say:`${dailiesToday.length} dail${dailiesToday.length===1?"y":"ies"} due today, sir.`};
-
-  if(/\bmark\b|\bset\b|\bflag\b|posted|delivered|reopen|mark.*done/.test(lc)){
-    const to=/reopen|undo|not done|back to production/.test(lc)?"reopen":/deliver/.test(lc)?"delivered":/posted|post it|live|published|done|complete|finish/.test(lc)?"posted":null;
-    const tasks=jFindTasks(text);
-    if(!tasks.length) return {say:"I couldn't find a matching item in the pipeline, sir."};
-    if(tasks.length>1) return {say:`I found ${tasks.length} possible matches — could you name the project specifically?`};
-    const stage=to||"posted";
-    return {say:`${stage==="reopen"?"Reopening":"Marking"} ${jLabel(tasks[0])}${stage==="reopen"?"":" as "+stage}.`,action:{type:"stage",id:tasks[0].id,to:stage}};
-  }
-  if(/\b(add|create|new|schedule|set up|draft)\b/.test(lc)){
-    const c=jFindClient(text);
-    const kind=/long.?form/.test(lc)?"longform":/clip/.test(lc)?"clips":/batch/.test(lc)?"batch":/listing/.test(lc)?"listings":"daily";
-    const date=jParseDay(lc);
-    if(!c) return {say:"Which client is this for, sir?"};
-    return {say:`Opening a new ${(TYPE_MAP[kind]&&TYPE_MAP[kind].label)||kind} for ${c.name}${date?" on "+jNiceDate(date):""}.`,action:{type:"addPrefill",client:c.abbr,date,kind}};
-  }
-  return {say:"I'm afraid I didn't catch that. Try “briefing”, “what's overdue”, “mark COLE posted”, or “open the calendar”."};
-}
-
-/* ---- execute actions ---- */
-async function jApplyStage(t,to){
-  const patch=to==="posted"?{completed:true,completedAt:Date.now()}:to==="delivered"?{delivered:true,deliveredAt:t.deliveredAt||Date.now()}:{completed:false,completedAt:null,delivered:false,deliveredAt:null};
-  await backend.upsertTask({...t,...patch});refreshUI();
-  if(patch.completed&&t.type==="filming"&&typeof maybeRecur==="function")maybeRecur({...t,...patch});
-}
-function jReport(){
-  const today=new Date(),tds=todayStr();
-  const active=state.tasks.filter(t=>!t.completed&&t.type!=="filming");
-  const overdue=active.filter(t=>TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.dueDate&&t.dueDate<tds).sort((a,b)=>a.dueDate<b.dueDate?-1:1);
-  const awaiting=active.filter(t=>t.delivered&&(t.type==="daily"||t.type==="longform"));
-  const dowi=(today.getDay()+6)%7,mon=new Date(today.getFullYear(),today.getMonth(),today.getDate()-dowi);
-  const lab=t=>`${t.clientAbbr} \u00b7 ${t.projectName||(TYPE_MAP[t.type]&&TYPE_MAP[t.type].label)||t.type}`;
-  const L=[];
-  L.push("ANOMALY \u2014 WEEKLY STANDUP REPORT");
-  L.push("Week of "+mon.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}));
-  L.push("");
-  L.push(`Snapshot: ${active.length} active \u00b7 ${overdue.length} overdue \u00b7 ${awaiting.length} delivered, awaiting posting`);
-  L.push("");
-  if(overdue.length){L.push(`OVERDUE (${overdue.length}):`);overdue.forEach(t=>L.push(`  - ${lab(t)} (due ${t.dueDate})`));L.push("");}
-  if(awaiting.length){L.push(`DELIVERED, NOT YET POSTED (${awaiting.length}):`);awaiting.forEach(t=>L.push(`  - ${lab(t)}`));L.push("");}
-  L.push("DUE THIS WEEK:");
-  const dn=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];let any=false;
-  for(let i=0;i<7;i++){const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),ds=ymd(d);const items=active.filter(t=>TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.dueDate===ds);if(items.length){any=true;L.push(`  ${dn[i]} ${d.getDate()}:`);items.forEach(t=>L.push(`    - ${lab(t)} [${(TYPE_MAP[t.type]&&TYPE_MAP[t.type].label)||t.type}]`));}}
-  if(!any)L.push("  (nothing dated this week yet)");
-  L.push("");
-  L.push("Prepared by JARVIS for the 9:00 AM standup.");
-  return L.join("\n");
-}
-function jEmailReport(){
-  const to=(REPORT_RECIP[0]||"").trim(),cc=(REPORT_RECIP[1]||"").trim();
-  const body=jReport();
-  const subj="Anomaly \u2014 Weekly Standup Report ("+new Date().toLocaleDateString()+")";
-  try{navigator.clipboard&&navigator.clipboard.writeText(body);}catch(e){}
-  if(!to)return false;
-  let b=body,url="mailto:"+encodeURIComponent(to)+"?cc="+encodeURIComponent(cc)+"&subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(b);
-  if(url.length>1800){b=body.split("\n").slice(0,46).join("\n")+"\n\n(Full report copied to your clipboard \u2014 paste to include everything.)";url="mailto:"+encodeURIComponent(to)+"?cc="+encodeURIComponent(cc)+"&subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(b);}
-  window.location.href=url;return true;
-}
-function jWeekKey(){const d=new Date(),dow=(d.getDay()+6)%7,mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow);return ymd(mon);}
-function jLogButton(label,fn){const log=$("#jarvisLog");if(!log)return;const b=document.createElement("button");b.className="jl-btn";b.textContent=label;b.onclick=fn;log.appendChild(b);log.scrollTop=log.scrollHeight;}
-function jMaybeWeekly(){
-  if(!REPORT_RECIP||!REPORT_RECIP[0])return;
-  const wk=jWeekKey();if(LS.get("acc_report_week","")===wk)return;
-  LS.set("acc_report_week",wk);J.weekly=true;
-  const orb=$("#jarvisOrb");if(orb)orb.classList.add("badge");
-  toast("Weekly standup report ready \u2014 open Jarvis to send");
-}
-function jarvisDo(a){
-  if(a.type==="navigate"){setView(a.view);state.quick=null;render();}
-  else if(a.type==="filter"){onStatClick(a.quick);}
-  else if(a.type==="stage"){const t=state.tasks.find(x=>x.id===a.id);if(t)jApplyStage(t,a.to);}
-  else if(a.type==="addPrefill"){setView("list");render();openAdd(a.date||undefined,a.client);}
-  else if(a.type==="report"){jEmailReport();}
-  else if(a.type==="filterEditor"){state.assignee=a.name;state.tab="master";state.quick=null;setView("list");const sel=document.querySelector("#asgFilter");if(sel)sel.value=a.name;render();}
-}
-
-/* ---- submit / panel ---- */
-async function submitJarvis(){
-  const inp=$("#jarvisInput");const text=(inp.value||"").trim();if(!text)return;
-  inp.value="";jLog("you",text);J.thinking=true;jStatus("Thinking…");$("#jarvisOrb").classList.add("thinking");
-  let res;try{res=await askJarvis(text);}catch(e){res={say:"Apologies — something went amiss processing that."};}
-  J.thinking=false;$("#jarvisOrb").classList.remove("thinking");jStatus("Standing by");
-  if(res.action&&(res.action.type==="stage"||res.action.type==="addPrefill")&&state.locked)
-    res={say:"The pipeline is locked for editing. Unlock it and I'll see to it at once."};
-  if(res.proposal&&res.proposal.ops&&res.proposal.ops.length){
-    if(state.locked) res={say:"The pipeline is locked for editing. Unlock it and I'll see to it at once."};
-    else if(!aiAllowed()) res={say:"Scheduling proposals are for Anomaly staff accounts, I'm afraid."};
-  }
-  jLog("jarvis",res.say);jSpeak(res.say);
-  if(res.proposal&&res.proposal.ops&&res.proposal.ops.length&&!state.locked&&aiAllowed()){
-    try{openAiProposal(res.proposal);}catch(e){}
-  }
-  if(res.action){try{jarvisDo(res.action);}catch(e){}}
-}
-function openJarvis(){
-  const p=$("#jarvisPanel");p.hidden=false;requestAnimationFrame(()=>p.classList.add("open"));
-  setTimeout(()=>{const i=$("#jarvisInput");if(i)i.focus();},120);
-  if(!J.greeted){J.greeted=true;const b=jBrain("briefing");jLog("jarvis",b.say);jSpeak(b.say);}
-  if(J.weekly){J.weekly=false;const orb=$("#jarvisOrb");if(orb)orb.classList.remove("badge");jLog("jarvis","It is the start of a new week — your standup report is ready for the 9 AM.");jLogButton("Email standup report",()=>jEmailReport());}
-}
-function closeJarvis(){const p=$("#jarvisPanel");p.classList.remove("open");setTimeout(()=>{p.hidden=true;},200);if("speechSynthesis"in window)speechSynthesis.cancel();}
-function toggleJarvis(){const p=$("#jarvisPanel");if(p.classList.contains("open"))closeJarvis();else openJarvis();}
-
-function initAiProposal(){
-  const soc=$("#socScrim");
-  if(soc){soc.addEventListener("click",e=>{if(e.target.closest("[data-socclose]")||e.target===soc)closeSocialPaste();});
-    $("#socList").addEventListener("input",previewSocialPaste);$("#socApply").onclick=applySocialPaste;}
-  const endS=$("#endScrim");
-  if(endS){endS.addEventListener("click",e=>{if(e.target.closest("[data-endclose]")||e.target===endS)closeEndReview();});
-    $("#endDelete").onclick=deleteAfterEnd;}
-  const scrim=$("#aiScrim"); if(!scrim)return;
-  scrim.addEventListener("click",e=>{ if(e.target.closest("[data-aiclose]")||e.target===scrim) closeAiProposal(); });
-  $("#aiAccept").addEventListener("click",aiCommit);
-  $("#aiPreview").addEventListener("change",e=>{
-    const tr=e.target.closest("tr[data-i]"); if(!tr||!AI_PROP)return;
-    const r=AI_PROP.rows[+tr.dataset.i]; if(!r)return;
-    if(e.target.hasAttribute("data-aid")) r.due=e.target.value||null;
-    else if(e.target.hasAttribute("data-aia")) r.assignee=e.target.value;
-  });
-  $("#aiPreview").addEventListener("click",e=>{
-    const btn=e.target.closest("[data-aidel]"); if(!btn||!AI_PROP)return;
-    const r=AI_PROP.rows[+btn.closest("tr[data-i]").dataset.i]; if(!r)return;
-    r.removed=!r.removed; renderAiPreview();
-  });
-}
-function initJarvis(){
-  initAiProposal();
-  if("speechSynthesis"in window){jLoadVoice();speechSynthesis.onvoiceschanged=jLoadVoice;}
-  const orb=$("#jarvisOrb");if(!orb)return;
-  orb.onclick=toggleJarvis;
-  $("#jarvisClose").onclick=closeJarvis;
-  $("#jarvisSend").onclick=submitJarvis;
-  $("#jarvisMic").onclick=jListen;
-  $("#jarvisVoice").onchange=e=>{J.voiceOn=e.target.checked;if(!J.voiceOn&&"speechSynthesis"in window)speechSynthesis.cancel();};
-  $("#jarvisInput").onkeydown=e=>{if(e.key==="Enter")submitJarvis();};
-}
-initJarvis();
-setTimeout(()=>{if(typeof jMaybeWeekly==="function")jMaybeWeekly();},2600);
 
 </script>
