@@ -1897,7 +1897,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="2.31.0", APP_BUILD="2026-12-20";
+const APP_VERSION="2.31.1", APP_BUILD="2026-12-21";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -2410,6 +2410,9 @@ function missStatus(t,today){
   return "delivered";
  }catch(e){return null;}
 }
+/* The star (v2.31.1): a task is "ready to edit" only when footage is linked AND an editor is assigned. */
+function hasFootage(t){return !!((t.footageUrl&&String(t.footageUrl).trim())||(t.footageUrl2&&String(t.footageUrl2).trim()));}
+function isReadyToEdit(t){return hasFootage(t)&&!!(t.assignee&&String(t.assignee).trim());}
 function missCause(t){return ((t.footageUrl&&String(t.footageUrl).trim())||(t.footageUrl2&&String(t.footageUrl2).trim()))?"edit":"footage";}
 function urgClass(t){const di=TYPE_MAP[t.type]?.due?dueInfo(t.dueDate):null;if(!di)return"u-none";if(di.days<0)return"u-over";if(di.days<=3)return"u-soon";if(di.days<=6)return"u-week";return"u-later";}
 function calChip(t){
@@ -2426,10 +2429,10 @@ function calChip(t){
   if(isDeliv){colorCls="ctype delivered";style=`style="background:linear-gradient(90deg, ${hexToRgba(typeColor(t.type),.28)} 0 50%, var(--canvas) 50% 100%);${prio?"":`border-left:3px solid ${typeColor(t.type)}`}"`;}
   else{colorCls=byUrg?urgClass(t):"ctype";style=byUrg?"":`style="background:${hexToRgba(typeColor(t.type),.16)};${prio?"":`border-left:3px solid ${typeColor(t.type)}`}"`;}
   const drag=(!t.completed&&TYPE_MAP[t.type]&&TYPE_MAP[t.type].due)?'draggable="true"':"";
-  const ready=((t.footageUrl&&String(t.footageUrl).trim())||(t.footageUrl2&&String(t.footageUrl2).trim()))?`<span class="cchip-ready" title="Footage uploaded — ready to edit">★</span>`:"";
+  const ready=isReadyToEdit(t)?`<span class="cchip-ready" title="Footage added and editor assigned — ready to edit">★</span>`:"";
   const recur=(t.type==="filming"&&t.recur&&t.recur!=="none")?`<span class="cchip-recur" title="Recurring footage run">↻</span>`:"";
   const _ms=missStatus(t);
-  return `<span class="cchip ${colorCls} ${prio?"prio":""} ${over&&!t.completed?"over":""} ${_ms==="missed"&&!t.completed?"missedchip":""} ${t.completed?"done":""} ${t.revision?"revision":""}" ${style} ${drag} data-id="${t.id}" title="${esc((prio?"HIGH PRIORITY — ":"")+(t.footageUrl?"★ ready to edit — ":"")+label+(t.captions?" — CC dynamic captions":"")+(t.music?" — stock music":"")+(t.screenTitle?" — title: "+t.screenTitle:""))}"><span class="cchip-tick ${t.completed?"on":isDeliv?"half":""}" data-stage="${t.id}" title="${esc(t.completed?"Posted — click to reopen":isDeliv?"Delivered — click to mark posted":(t.type==="daily"||t.type==="longform")?"In production — click to mark delivered":"Click to mark posted")}"></span>${recur}${ready}<span class="cchip-lbl">${esc(label)}</span><button class="cchip-rev ${t.revision?"on":""}" data-rev="${t.id}" title="${t.revision?"Clear revision":"Mark needs revision"}">⟲</button></span>`;
+  return `<span class="cchip ${colorCls} ${prio?"prio":""} ${over&&!t.completed?"over":""} ${_ms==="missed"&&!t.completed?"missedchip":""} ${t.completed?"done":""} ${t.revision?"revision":""}" ${style} ${drag} data-id="${t.id}" title="${esc((prio?"HIGH PRIORITY — ":"")+(isReadyToEdit(t)?"★ ready to edit — ":"")+label+(t.captions?" — CC dynamic captions":"")+(t.music?" — stock music":"")+(t.screenTitle?" — title: "+t.screenTitle:""))}"><span class="cchip-tick ${t.completed?"on":isDeliv?"half":""}" data-stage="${t.id}" title="${esc(t.completed?"Posted — click to reopen":isDeliv?"Delivered — click to mark posted":(t.type==="daily"||t.type==="longform")?"In production — click to mark delivered":"Click to mark posted")}"></span>${recur}${ready}<span class="cchip-lbl">${esc(label)}</span><button class="cchip-rev ${t.revision?"on":""}" data-rev="${t.id}" title="${t.revision?"Clear revision":"Mark needs revision"}">⟲</button></span>`;
 }
 function calHeader(title){
   return `<div class="cal-head">
