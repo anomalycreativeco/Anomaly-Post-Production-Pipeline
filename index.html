@@ -1013,6 +1013,8 @@ body.phone .pnav.more{display:flex}
 body.phone .fab.fab-batch{display:none!important}
 body.phone .fab{right:14px;bottom:calc(78px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border-radius:50%;justify-content:center}
 body.phone .fab .fab-label{display:none}
+/* v2.31.2: in Settings on a phone the + button floated over the boxes; New Entry is not needed there. */
+body.phone[data-view="settings"] .fab{display:none!important}
 body.phone .fab svg{width:26px;height:26px}
 body.phone .wrap{padding:12px 12px calc(150px + env(safe-area-inset-bottom))}
 body.phone .toast{bottom:calc(88px + env(safe-area-inset-bottom));max-width:calc(100% - 24px)}
@@ -1897,7 +1899,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="2.31.1", APP_BUILD="2026-12-21";
+const APP_VERSION="2.31.2", APP_BUILD="2026-12-21";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -2300,7 +2302,7 @@ function bindHome(scope){
   scope.querySelectorAll(".mc-cell[data-id]").forEach(c=>{c.onclick=()=>openEdit(c.dataset.id);});
   scope.querySelectorAll(".home-row .home-cb").forEach(cb=>{cb.onclick=e=>{e.stopPropagation();const row=cb.closest(".home-row");if(row)toggleDone(row.dataset.id);};});
 }
-function render(){
+function render(){document.body.dataset.view=state.view||"";
   // The Filming (Footage Runs) and Delivery panels were removed in v2.29.0.
   // An old bookmark, link or saved view that still names one lands on Home.
   if(state.view==="filming"||state.view==="delivery")setView("home");
