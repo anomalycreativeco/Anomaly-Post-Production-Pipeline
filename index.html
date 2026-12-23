@@ -847,6 +847,12 @@ body.locked .cchip[draggable="true"]{cursor:pointer}
 .chk{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--ink-2);cursor:pointer}
 .chk input{width:16px;height:16px;cursor:pointer}
 .cchip.ghost{background:transparent;border:1px dashed var(--line-2);color:var(--muted);font-weight:600}
+/* Edit by vs Post on: the chip sits on its edit-by day; a dashed marker sits on the day it posts */
+.cchip-post{flex:0 0 auto;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:999px;background:var(--canvas);border:1px solid var(--line-2);color:var(--ink);white-space:nowrap;opacity:.85}
+.cchip.postmark{background:transparent;border:1px dashed currentColor;font-weight:600}
+.cchip.postmark .pm-tag{flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.06em;padding:1px 5px;border-radius:4px;color:#fff}
+.cchip.postmark.done{opacity:.5}
+.due .postday{display:block;font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap}
 .cchip.plan{background:transparent;border:1px dashed var(--sage-800);color:var(--sage-800);font-weight:600;cursor:grab;
   display:inline-flex;align-items:center;gap:5px;touch-action:none}
 .cchip.plan:hover{background:var(--sage-tint)}
@@ -1265,6 +1271,7 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
       <div class="frow"><label>On-screen Text Title <span class="opt">— optional</span></label><input type="text" class="inp" id="fScreenTitle" maxlength="120" placeholder="Exact title text to burn into the video"></div>
       <div class="frow"><label id="asgLbl">Editor <span class="opt">— optional</span></label><select class="inp" id="fAssignee"></select></div>
       <div class="frow" id="dueRow"><label id="dueLbl">Due Date</label><input type="date" class="inp" id="fDue"><button type="button" class="btn" id="fNextSched" style="margin-top:7px;font-size:12.5px" title="Jump the due date to the client's next posting day that has nothing scheduled yet">&rarr; Move to next open posting date</button><div class="hint" id="dueHint">Dailies don't use due dates.</div></div>
+      <div class="frow" id="postRow"><label>Post on <span class="opt">— leave blank if it posts the day it is edited</span></label><input type="date" class="inp" id="fPost"></div>
       <div class="frow" id="deliverRow"><label>Delivery</label><label class="chk"><input type="checkbox" id="fDelivered"> Delivered to Slack — production done, not yet posted</label></div>
       <div class="frow" id="revRow"><label>Revision</label><label class="chk"><input type="checkbox" id="fRevision"> Needs revision — flagged for rework</label></div>
       <div class="frow" id="prioRow"><label>Priority</label><label class="chk"><input type="checkbox" id="fPriority"> High priority — gold bar on the calendar</label></div>
@@ -1899,7 +1906,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="2.31.2", APP_BUILD="2026-12-21";
+const APP_VERSION="2.32.0", APP_BUILD="2026-12-23";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -1999,7 +2006,7 @@ function nextOpenSlots(abbr,count,fromDate){
   const start=(fromDate&&/^\d{4}-\d{2}-\d{2}$/.test(fromDate))?fromDate:todayStr();
   const d=new Date(start+"T00:00:00");
   if(isNaN(d))return out;
-  const booked=cand=>state.tasks.some(t=>t.clientAbbr===abbr&&t.dueDate===cand&&t.type!=="filming"&&t.type!=="braindump");
+  const booked=cand=>state.tasks.some(t=>t.clientAbbr===abbr&&postDay(t)===cand&&t.type!=="filming"&&t.type!=="braindump");
   const _cl=clientByAbbr(abbr), _end=(_cl&&_cl.endDate)||"";   // never past the client's last day
   for(let i=0;i<400&&out.length<count;i++,d.setDate(d.getDate()+1)){
     const cand=ymd(d);
@@ -2395,7 +2402,7 @@ function missStatus(t,today){
   today=today||todayStr();
   if(!TYPE_MAP[t.type]||!TYPE_MAP[t.type].due||t.type==="filming"||t.type==="braindump"||!t.dueDate)return null;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(t.dueDate)))return null;
-  const grace=nextBizDay(t.dueDate), postBy=addDaysStr(t.dueDate,2);
+  const grace=nextBizDay(t.dueDate), postBy=addDaysStr(postDay(t)||t.dueDate,2);
   const two=(t.type==="daily"||t.type==="longform");
   const deliveredFlag=two?(t.delivered||t.completed):t.completed;
   const dAt=two?(t.deliveredAt||(t.delivered?null:t.completedAt)):t.completedAt; // legacy delivered w/o stamp -> null -> due-date benefit of the doubt
@@ -2417,6 +2424,18 @@ function hasFootage(t){return !!((t.footageUrl&&String(t.footageUrl).trim())||(t
 function isReadyToEdit(t){return hasFootage(t)&&!!(t.assignee&&String(t.assignee).trim());}
 function missCause(t){return ((t.footageUrl&&String(t.footageUrl).trim())||(t.footageUrl2&&String(t.footageUrl2).trim()))?"edit":"footage";}
 function urgClass(t){const di=TYPE_MAP[t.type]?.due?dueInfo(t.dueDate):null;if(!di)return"u-none";if(di.days<0)return"u-over";if(di.days<=3)return"u-soon";if(di.days<=6)return"u-week";return"u-later";}
+/* Edit by vs Post on: dueDate is the day the edit is due; postDate is the day it goes out (blank = same day). */
+function usesPostDate(t){return !!(t&&TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.type!=="filming"&&t.type!=="braindump");}
+function hasSplitDays(t){return usesPostDate(t)&&!!t.postDate&&!!t.dueDate&&/^\d{4}-\d{2}-\d{2}$/.test(String(t.postDate))&&t.postDate>t.dueDate;}
+function postDay(t){return hasSplitDays(t)?t.postDate:(t.dueDate||null);}
+function shortDay(ds){const d=new Date(ds+"T00:00:00");return isNaN(d)?String(ds):d.toLocaleDateString("en-US",{weekday:"short"})+" "+d.getDate();}
+function postTagDay(t){const a=new Date(t.dueDate+"T00:00:00"),b=new Date(t.postDate+"T00:00:00");if(isNaN(a)||isNaN(b))return String(t.postDate);return (b-a)/864e5<6.5?b.toLocaleDateString("en-US",{weekday:"short"}):b.toLocaleDateString("en-US",{month:"short",day:"numeric"});}
+function postMarkChip(t){
+  const c=clientByAbbr(t.clientAbbr)||{abbr:t.clientAbbr};
+  const label=t.projectName?`${c.abbr} · ${t.projectName}`:`${c.abbr} · ${TYPE_MAP[t.type]?.label||t.type}`;
+  const col=typeColor(t.type);
+  return `<span class="cchip postmark ${t.completed?"done":""}" style="color:${col}" data-pid="${t.id}" ${t.completed?"":'data-pmove="1"'} title="${esc(label+" posts this day. Edit by "+shortDay(t.dueDate)+". Drag to change the posting day.")}"><span class="pm-tag" style="background:${col}">POSTS</span><span class="cchip-lbl" style="color:var(--ink)">${esc(label)}</span></span>`;
+}
 function calChip(t){
   const c=clientByAbbr(t.clientAbbr)||{abbr:t.clientAbbr};
   const label=t.projectName?`${c.abbr} · ${t.projectName}`:`${c.abbr} · ${TYPE_MAP[t.type]?.label||t.type}`;
@@ -2434,7 +2453,7 @@ function calChip(t){
   const ready=isReadyToEdit(t)?`<span class="cchip-ready" title="Footage added and editor assigned — ready to edit">★</span>`:"";
   const recur=(t.type==="filming"&&t.recur&&t.recur!=="none")?`<span class="cchip-recur" title="Recurring footage run">↻</span>`:"";
   const _ms=missStatus(t);
-  return `<span class="cchip ${colorCls} ${prio?"prio":""} ${over&&!t.completed?"over":""} ${_ms==="missed"&&!t.completed?"missedchip":""} ${t.completed?"done":""} ${t.revision?"revision":""}" ${style} ${drag} data-id="${t.id}" title="${esc((prio?"HIGH PRIORITY — ":"")+(isReadyToEdit(t)?"★ ready to edit — ":"")+label+(t.captions?" — CC dynamic captions":"")+(t.music?" — stock music":"")+(t.screenTitle?" — title: "+t.screenTitle:""))}"><span class="cchip-tick ${t.completed?"on":isDeliv?"half":""}" data-stage="${t.id}" title="${esc(t.completed?"Posted — click to reopen":isDeliv?"Delivered — click to mark posted":(t.type==="daily"||t.type==="longform")?"In production — click to mark delivered":"Click to mark posted")}"></span>${recur}${ready}<span class="cchip-lbl">${esc(label)}</span><button class="cchip-rev ${t.revision?"on":""}" data-rev="${t.id}" title="${t.revision?"Clear revision":"Mark needs revision"}">⟲</button></span>`;
+  return `<span class="cchip ${colorCls} ${prio?"prio":""} ${over&&!t.completed?"over":""} ${_ms==="missed"&&!t.completed?"missedchip":""} ${t.completed?"done":""} ${t.revision?"revision":""}" ${style} ${drag} data-id="${t.id}" title="${esc((prio?"HIGH PRIORITY — ":"")+(isReadyToEdit(t)?"★ ready to edit — ":"")+label+(t.captions?" — CC dynamic captions":"")+(t.music?" — stock music":"")+(t.screenTitle?" — title: "+t.screenTitle:""))}"><span class="cchip-tick ${t.completed?"on":isDeliv?"half":""}" data-stage="${t.id}" title="${esc(t.completed?"Posted — click to reopen":isDeliv?"Delivered — click to mark posted":(t.type==="daily"||t.type==="longform")?"In production — click to mark delivered":"Click to mark posted")}"></span>${recur}${ready}<span class="cchip-lbl">${esc(label)}</span>${hasSplitDays(t)?`<span class="cchip-post" title="Edit by ${esc(shortDay(t.dueDate))}, posts ${esc(shortDay(t.postDate))}">posts ${esc(postTagDay(t))}</span>`:""}<button class="cchip-rev ${t.revision?"on":""}" data-rev="${t.id}" title="${t.revision?"Clear revision":"Mark needs revision"}">⟲</button></span>`;
 }
 function calHeader(title){
   return `<div class="cal-head">
@@ -2667,17 +2686,19 @@ function calendarHTML(tasks){
   const dated={}, nodate=[];
   tasks.forEach(t=>{const tp=TYPE_MAP[t.type];if(tp&&tp.due&&t.dueDate)(dated[t.dueDate]=dated[t.dueDate]||[]).push(t);else nodate.push(t);});
   const todayLocal=ymd(new Date());
+  const postMarks={};tasks.forEach(t=>{if(hasSplitDays(t))(postMarks[t.postDate]=postMarks[t.postDate]||[]).push(t);});
+  const marksFor=ds=>(postMarks[ds]||[]).map(postMarkChip).join("");
   const hzD=new Date();hzD.setDate(hzD.getDate()+60);const horizon=ymd(hzD); // ghost slots are drawn this far ahead
   const showGhosts=(state.tab==="master"||state.tab==="daily"); // a search narrows the open slots to the clients it matches, it no longer hides them
   const ghostsFor=(ds)=>{
     if(!showGhosts||ds>horizon)return"";
     const wd=new Date(ds+"T00:00:00").getDay();
-    const due=state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&clientActiveOn(c,ds)&&clientMatchesSearch(c)&&(state.cat==="all"||c.cat===state.cat)&&(!state.clientFilter||c.abbr===state.clientFilter)&&!state.tasks.some(t=>t.clientAbbr===c.abbr&&t.dueDate===ds&&t.type!=="filming"&&t.type!=="braindump")&&!isSkipped(c.abbr,ds));
+    const due=state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&clientActiveOn(c,ds)&&clientMatchesSearch(c)&&(state.cat==="all"||c.cat===state.cat)&&(!state.clientFilter||c.abbr===state.clientFilter)&&!state.tasks.some(t=>t.clientAbbr===c.abbr&&postDay(t)===ds&&t.type!=="filming"&&t.type!=="braindump")&&!isSkipped(c.abbr,ds));
     if(ds<todayLocal) return ds<STATS_SINCE?"":due.map(c=>`<button class="cchip ghost missed" data-mclient="${esc(c.abbr)}" data-mdate="${ds}" title="Missed scheduled post for ${esc(c.name)} — check to mark done, drag to reschedule, or × to dismiss"><span class="ghost-check" data-mdone="1" title="Mark completed"></span><span class="ghost-mlbl">${esc(c.abbr)} · missed</span><span class="ghost-x" data-mx="1" title="Dismiss">×</span></button>`).join("");
     return due.map(c=>`<button class="cchip ghost" data-gdate="${ds}" data-gclient="${esc(c.abbr)}" title="Scheduled post for ${esc(c.name)} — click to add">${esc(c.abbr)} · +</button>`).join("");
   };
   const dow=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  if(isPhone())return calendarPhoneHTML({dated,nodate,todayLocal,ghostsFor,dow});
+  if(isPhone())return calendarPhoneHTML({dated,nodate,todayLocal,ghostsFor:ds=>marksFor(ds)+ghostsFor(ds),dow});
   if(state.calMode==="week"){
     const ws=state.calWeek;
     const end=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+6);
@@ -2686,7 +2707,7 @@ function calendarHTML(tasks){
     for(let i=0;i<7;i++){
       const d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i);
       const ds=ymd(d), isToday=ds===todayLocal;
-      const chips=groupedChips(dated[ds])+ghostsFor(ds)+rchPlanFor(ds);
+      const chips=groupedChips(dated[ds])+marksFor(ds)+ghostsFor(ds)+rchPlanFor(ds);
       cells+=`<div class="cal-cell week ${isToday?"today":""}" data-date="${ds}"><span class="cal-daylabel">${dow[d.getDay()]} <b>${d.getDate()}</b></span>${holidayChips(ds)}${chips}</div>`;
     }
     return `<div class="cal cal-week">${calHeader(title)}${calLegend()}${holidayStrip()}<div class="cal-grid week">${cells}</div>${nodateStrip(nodate)}</div>`;
@@ -2702,7 +2723,7 @@ function calendarHTML(tasks){
     // ghosts render on adjacent-month days too — the leading/trailing week of a
     // month view is still a real working week, and hiding its unscheduled slots
     // made this week look fully booked whenever you were viewing next month.
-    const chips=groupedChips(dated[ds])+ghostsFor(ds)+rchPlanFor(ds);
+    const chips=groupedChips(dated[ds])+marksFor(ds)+ghostsFor(ds)+rchPlanFor(ds);
     cells+=`<div class="cal-cell ${other?"other":""} ${isToday?"today":""}" data-date="${ds}"><span class="cal-num">${d.getDate()}</span>${holidayChips(ds)}${chips}</div>`;
   }
   const dowHTML=`<div class="cal-dow">${dow.map(d=>`<span>${d}</span>`).join("")}</div>`;
@@ -2764,6 +2785,12 @@ function calDragStart(b,e){
   if(!t||!(TYPE_MAP[t.type]&&TYPE_MAP[t.type].due)||t.completed)return;
   calDrag={id:b.dataset.id,x0:e.clientX,y0:e.clientY,el:b,ghost:null,active:false,over:null};
 }
+function calDragStartPost(b,e){
+  if(state.locked)return;
+  const t=state.tasks.find(x=>x.id===b.dataset.pid);
+  if(!t||t.completed)return;
+  calDrag={post:b.dataset.pid,x0:e.clientX,y0:e.clientY,el:b,ghost:null,active:false,over:null};
+}
 function calDragStartMiss(b,e){
   if(state.locked)return;
   calDrag={miss:{abbr:b.dataset.mclient,fromDate:b.dataset.mdate},x0:e.clientX,y0:e.clientY,el:b,ghost:null,active:false,over:null};
@@ -2814,10 +2841,28 @@ function initCalDnD(){
       await rchPlanMove(d.plan.mk,d.plan.id,cell.dataset.date);
       return;
     }
+    if(d.post){
+      // dragging the POSTS marker changes the posting day; the edit-by day stays unless it would land after it
+      const npd=cell.dataset.date,pt=state.tasks.find(x=>x.id===d.post);
+      if(!pt||postDay(pt)===npd)return;
+      if(pt.dueDate&&npd<pt.dueDate){toast("The posting day can\u2019t be before the edit-by day ("+shortDay(pt.dueDate)+"). Move the edit-by day first.",4200);return;}
+      const nt={...pt,postDate:npd};if(nt.postDate===nt.dueDate)nt.postDate="";
+      try{await backend.upsertTask(nt);toast(nt.postDate?"Posting day moved to "+shortDay(npd)+". Edit by "+shortDay(nt.dueDate)+".":"Edit by and posts "+shortDay(npd));}catch(err){toast("Couldn\u2019t save \u2014 check connection");}
+      refreshUI();
+      return;
+    }
     const nd=cell.dataset.date,t=state.tasks.find(x=>x.id===d.id);
     if(!t||t.dueDate===nd)return;
     const _want=nd,_tid=t.id;
-    try{await backend.upsertTask({...t,dueDate:nd});toast("Rescheduled to "+nd);}catch(err){toast("Couldn\u2019t save reschedule \u2014 check connection");}
+    let _nt={...t,dueDate:nd},_msg="Rescheduled to "+nd;
+    if(usesPostDate(t)&&t.dueDate){
+      // only the edit-by day moves; the posting day stays where it was
+      const pd=t.postDate||t.dueDate;
+      if(hasSplitDays(t)&&nd>pd){toast("The edit-by day can\u2019t be after the posting day ("+shortDay(pd)+"). Move the POSTS marker first.",4200);return;}
+      if(nd>pd){_nt.postDate="";_msg="Rescheduled to "+shortDay(nd);}
+      else{_nt.postDate=(pd===nd)?"":pd;_msg=pd===nd?"Edit by "+shortDay(nd)+", posts the same day":"Edit by "+shortDay(nd)+". Still posts "+shortDay(pd)+".";}
+    }
+    try{await backend.upsertTask(_nt);toast(_msg);}catch(err){toast("Couldn\u2019t save reschedule \u2014 check connection");}
     refreshUI();
     setTimeout(()=>{const cur=state.tasks.find(x=>x.id===_tid);if(cur&&cur.dueDate!==_want&&!LS.get("acc_hide_conflict",false))toast("Reschedule was reverted \u2014 an OLD version is still open in another tab or device. Refresh every tab to v"+APP_VERSION+".");},1700);
   });
@@ -2852,6 +2897,10 @@ function bindCalendar(scope){
     rv.addEventListener("click",e=>{e.stopPropagation();toggleRevision(rv.dataset.rev);});
   });
   initCalDnD();
+  scope.querySelectorAll(".cchip.postmark[data-pid]").forEach(b=>{
+    b.onclick=e=>{e.stopPropagation();if(calDragged){calDragged=false;return;}openEdit(b.dataset.pid);};
+    if(b.dataset.pmove){b.classList.add("movable");b.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;if(e.pointerType==="mouse"&&e.button!==0)return;calDragStartPost(b,e);});}
+  });
   scope.querySelectorAll(".cchip[data-id]").forEach(b=>{
     b.onclick=e=>{if(calDragged){calDragged=false;e.preventDefault();e.stopPropagation();return;}if(e.target.closest(".cchip-tick")||e.target.closest(".cchip-rev"))return;openEdit(b.dataset.id);};
     const movable=b.getAttribute("draggable")==="true";
@@ -2900,7 +2949,7 @@ function perClientStats(){
     const open=posts.filter(t=>!t.completed).length;
     const sched=SCHEDULE[c.abbr]||[];
     let scheduled30=0,delivered30=0;const missedDates=[];
-    if(sched.length)days.forEach(({ds,wd})=>{if(!clientActiveOn(c,ds))return;if(sched.includes(wd)){scheduled30++;if(posts.some(t=>t.dueDate===ds&&t.completed))delivered30++;else missedDates.push(ds);}});
+    if(sched.length)days.forEach(({ds,wd})=>{if(!clientActiveOn(c,ds))return;if(sched.includes(wd)){scheduled30++;if(posts.some(t=>postDay(t)===ds&&t.completed))delivered30++;else missedDates.push(ds);}});
     const missed30=scheduled30-delivered30;
     const missRate=scheduled30?missed30/scheduled30:null;
     const tc={};posts.forEach(t=>{tc[t.type]=(tc[t.type]||0)+1;});const typeData=Object.keys(tc).map(t=>({label:(TYPE_MAP[t]||{}).label||t,value:tc[t],color:(TYPE_MAP[t]||{}).color||"#c4c9c7"}));
@@ -3111,7 +3160,7 @@ function onTimeRateRange(fromYmd){
   const today=todayStr();
   const isPost=t=>TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.type!=="filming"&&t.dueDate;
   const byKey={};
-  state.tasks.forEach(t=>{if(isPost(t)&&t.dueDate>=fromYmd&&t.dueDate<today){const k=t.clientAbbr+"|"+t.dueDate;(byKey[k]=byKey[k]||[]).push(t);}});
+  state.tasks.forEach(t=>{const pd=postDay(t);if(isPost(t)&&pd>=fromYmd&&pd<today){const k=t.clientAbbr+"|"+pd;(byKey[k]=byKey[k]||[]).push(t);}});
   const keys=Object.keys(byKey);
   if(!keys.length)return {pct:null,onTime:0,total:0,missed:0};
   let onTime=0;
@@ -3219,7 +3268,7 @@ function rowHTML(t){
   const c=clientByAbbr(t.clientAbbr)||{name:t.clientAbbr,abbr:t.clientAbbr,cat:"misc"};
   const tp=TYPE_MAP[t.type]||{label:t.type};
   const di=tp.due?dueInfo(t.dueDate):null;
-  const dueCell=!tp.due?`<span class="due none">—</span>`:(di?`<span class="due ${di.cls}"><span class="pill">${esc(di.label)}</span></span>`:`<span class="due none">no date</span>`);
+  const dueCell=!tp.due?`<span class="due none">—</span>`:(di?`<span class="due ${di.cls}"><span class="pill">${esc(di.label)}</span>${hasSplitDays(t)?`<span class="postday">posts ${esc(shortDay(t.postDate))}</span>`:""}</span>`:`<span class="due none">no date</span>`);
   const link=(url,kind,svg)=>`<a class="lk ${url?"":"off"}" ${url?`href="${esc(url)}" target="_blank" rel="noopener"`:""} title="${kind}">${svg}</a>`;
   return `<div class="row ${t.completed?"done":""} ${t.revision?"rev":""}" data-id="${t.id}">
     <input type="checkbox" class="cb" data-act="toggle" ${t.completed?"checked":""}>
@@ -3278,7 +3327,7 @@ function skipKey(abbr,ds){return abbr+"|"+ds;}
 function isSkipped(abbr,ds){return SKIPS.has(skipKey(abbr,ds));}
 function unassignedTodayCount(){
   const ds=todayStr(), wd=new Date(ds+"T00:00:00").getDay();
-  const existing=state.tasks.filter(t=>t.dueDate===ds&&t.type!=="filming"&&t.type!=="braindump");
+  const existing=state.tasks.filter(t=>postDay(t)===ds&&t.type!=="filming"&&t.type!=="braindump");
   return state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&clientActiveOn(c,ds)&&!existing.some(t=>t.clientAbbr===c.abbr)&&!isSkipped(c.abbr,ds)).length;
 }
 async function reassignMiss(abbr,fromDate,toDate){
@@ -3300,7 +3349,7 @@ async function clearAllMissed(){
     const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()-i);
     const ds=ymd(d), wd=d.getDay();
     if(ds<STATS_SINCE) break;
-    const existing=state.tasks.filter(t=>t.dueDate===ds&&t.type!=="filming"&&t.type!=="braindump");
+    const existing=state.tasks.filter(t=>postDay(t)===ds&&t.type!=="filming"&&t.type!=="braindump");
     state.clients.forEach(c=>{ if((SCHEDULE[c.abbr]||[]).includes(wd)&&clientActiveOn(c,ds)&&!existing.some(t=>t.clientAbbr===c.abbr)&&!isSkipped(c.abbr,ds)) keys.push(skipKey(c.abbr,ds)); });
   }
   if(!keys.length){toast("No missed markers to clear");return;}
@@ -3376,8 +3425,10 @@ function syncDueRow(){
   const fmr=$("#fmtRow");if(fmr)fmr.classList.toggle("hidden",curType!=="daily");
   const rr=$("#recurRow");if(rr)rr.classList.toggle("hidden",!film);
   const rvr=$("#revRow");if(rvr)rvr.classList.toggle("hidden",film);
-  const dl=$("#dueLbl");if(dl)dl.textContent=film?"Film Date":"Due Date";
-  const dh=$("#dueHint");if(dh)dh.style.display=film?"none":"";
+  const _pt=usesPostDate({type:curType});
+  const pr=$("#postRow");if(pr)pr.classList.toggle("hidden",!_pt);
+  const dl=$("#dueLbl");if(dl)dl.textContent=film?"Film Date":(_pt?"Edit by":"Due Date");
+  const dh=$("#dueHint");if(dh)dh.style.display=(film||_pt)?"none":"";
   const al=$("#asgLbl");if(al)al.innerHTML=(film?"Shooter":"Editor")+' <span class="opt">— optional</span>';
   const ref=$("#refRow");if(ref)ref.classList.toggle("hidden",film);
   const au=$("#audioRow");if(au)au.classList.toggle("hidden",film);
@@ -3403,7 +3454,7 @@ function openAdd(prefillDate,prefillClient){
   buildTypePick();syncDueRow();fillClientSelect($("#fClient"));
   if(prefillClient)$("#fClient").value=prefillClient;
   $("#fName").value="";$("#fAssignee").value="";$("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value="";
-  $("#fDue").value=prefillDate||"";const fd=$("#fDelivered");if(fd)fd.checked=false;const fr=$("#fRecur");if(fr)fr.value="none";const fv=$("#fRevision");if(fv)fv.checked=false;const fp=$("#fPriority");if(fp)fp.checked=false;const fcx=$("#fCaptions");if(fcx)fcx.checked=false;const ffm=$("#fFormat");if(ffm)ffm.value="";const fmu=$("#fMusic");if(fmu)fmu.checked=false;const fst=$("#fScreenTitle");if(fst)fst.value="";
+  $("#fDue").value=prefillDate||"";{const fpo=$("#fPost");if(fpo)fpo.value="";}const fd=$("#fDelivered");if(fd)fd.checked=false;const fr=$("#fRecur");if(fr)fr.value="none";const fv=$("#fRevision");if(fv)fv.checked=false;const fp=$("#fPriority");if(fp)fp.checked=false;const fcx=$("#fCaptions");if(fcx)fcx.checked=false;const ffm=$("#fFormat");if(ffm)ffm.value="";const fmu=$("#fMusic");if(fmu)fmu.checked=false;const fst=$("#fScreenTitle");if(fst)fst.value="";
   const de=$("#dupEntry");if(de)de.style.display="none";const del=$("#delEntry");if(del){del.style.display="none";del.classList.remove("armed");const dl=$("#delLabel");if(dl)dl.textContent="Delete";}
   setSubmitterNote(null);
   setModalRO(false);
@@ -3634,7 +3685,7 @@ function autoGrowNotes(){
 }
 function setModalRO(ro){
   ro=!!ro; const scrim=$("#addScrim"); if(scrim)scrim.classList.toggle("ro",ro);
-  ["fClient","fName","fScreenTitle","fAssignee","fDue","fNotes","fProject","fFootage","fFootage2","fAudio"].forEach(fid=>{const el=$("#"+fid);if(!el)return;if(el.tagName==="SELECT")el.disabled=ro;else el.readOnly=ro;});
+  ["fClient","fName","fScreenTitle","fAssignee","fDue","fPost","fNotes","fProject","fFootage","fFootage2","fAudio"].forEach(fid=>{const el=$("#"+fid);if(!el)return;if(el.tagName==="SELECT")el.disabled=ro;else el.readOnly=ro;});
   ["fDelivered","fRecur","fRevision","fPriority","fCaptions","fMusic","fFormat"].forEach(fid=>{const el=$("#"+fid);if(el)el.disabled=ro;});
   (window.requestAnimationFrame||setTimeout)(autoGrowNotes,0);
 }
@@ -3644,6 +3695,7 @@ function openEdit(id){
   $("#editId").value=id;$("#addTitle").textContent=ro?"View entry":"Edit Entry";
   curType=t.type;buildTypePick();syncDueRow();fillClientSelect($("#fClient"));
   $("#fClient").value=t.clientAbbr;$("#fName").value=t.projectName||"";$("#fAssignee").value=t.assignee||"";$("#fDue").value=t.dueDate||"";
+  {const fpo=$("#fPost");if(fpo)fpo.value=hasSplitDays(t)?t.postDate:"";}
   $("#fProject").value=t.projectUrl||"";$("#fFootage").value=t.footageUrl||"";$("#fFootage2").value=t.footageUrl2||"";$("#fAudio").value=t.audioUrl||"";$("#fNotes").value=t.notes||"";
   const fd=$("#fDelivered");if(fd)fd.checked=!!t.delivered;const fr=$("#fRecur");if(fr)fr.value=t.recur||"none";const fv=$("#fRevision");if(fv)fv.checked=!!t.revision;const fp=$("#fPriority");if(fp)fp.checked=!!t.priority;const fcx=$("#fCaptions");if(fcx)fcx.checked=!!t.captions;const ffm=$("#fFormat");if(ffm)ffm.value=t.type==="daily"?(t.format||formatFromName(t.projectName)):"";const fmu=$("#fMusic");if(fmu)fmu.checked=!!t.music;const fst=$("#fScreenTitle");if(fst)fst.value=t.screenTitle||"";
   const de=$("#dupEntry");if(de)de.style.display=ro?"none":"";const del=$("#delEntry");if(del){del.style.display=ro?"none":"";del.classList.remove("armed");const dl=$("#delLabel");if(dl)dl.textContent="Delete";}
@@ -3656,12 +3708,15 @@ async function saveEntry(){
   const id=$("#editId").value,abbr=$("#fClient").value;
   if(!abbr){toast("Pick a client");return;}
   const due=TYPE_MAP[curType].due?($("#fDue").value||null):null;
+  let postOn=(due&&usesPostDate({type:curType})&&$("#fPost"))?($("#fPost").value||""):"";
+  if(postOn&&postOn<due){toast("Post on can\u2019t be earlier than Edit by");return;}
+  if(postOn===due)postOn="";
   if(due){
     // a date past the client's last day is allowed, but never by accident
     const _why=afterEndNote(abbr,due), _ex=id?state.tasks.find(x=>x.id===id):null;
     if(_why&&!(_ex&&_ex.dueDate===due&&_ex.clientAbbr===abbr)&&!confirm(_why+". This entry is dated "+dayLabel(due)+", which is after it.\n\nSave it anyway?"))return;
   }
-  const data={type:curType,clientAbbr:abbr,projectName:$("#fName").value.trim(),assignee:$("#fAssignee").value,dueDate:due,projectUrl:curType==="filming"?"":$("#fProject").value.trim(),footageUrl:$("#fFootage").value.trim(),footageUrl2:$("#fFootage2").value.trim(),audioUrl:curType==="filming"?"":$("#fAudio").value.trim(),notes:$("#fNotes").value.trim(),delivered:(curType==="daily"||curType==="longform")?$("#fDelivered").checked:false,recur:curType==="filming"?$("#fRecur").value:"none",revision:$("#fRevision")?$("#fRevision").checked:false,priority:$("#fPriority")?$("#fPriority").checked:false,captions:$("#fCaptions")?$("#fCaptions").checked:false,music:$("#fMusic")?$("#fMusic").checked:false,screenTitle:$("#fScreenTitle")?$("#fScreenTitle").value.trim():"",format:(curType==="daily"&&$("#fFormat"))?$("#fFormat").value:""};
+  const data={type:curType,clientAbbr:abbr,projectName:$("#fName").value.trim(),assignee:$("#fAssignee").value,dueDate:due,postDate:postOn,projectUrl:curType==="filming"?"":$("#fProject").value.trim(),footageUrl:$("#fFootage").value.trim(),footageUrl2:$("#fFootage2").value.trim(),audioUrl:curType==="filming"?"":$("#fAudio").value.trim(),notes:$("#fNotes").value.trim(),delivered:(curType==="daily"||curType==="longform")?$("#fDelivered").checked:false,recur:curType==="filming"?$("#fRecur").value:"none",revision:$("#fRevision")?$("#fRevision").checked:false,priority:$("#fPriority")?$("#fPriority").checked:false,captions:$("#fCaptions")?$("#fCaptions").checked:false,music:$("#fMusic")?$("#fMusic").checked:false,screenTitle:$("#fScreenTitle")?$("#fScreenTitle").value.trim():"",format:(curType==="daily"&&$("#fFormat"))?$("#fFormat").value:""};
   let task;
   if(id){const ex=state.tasks.find(x=>x.id===id);task=ex?{...ex,...data}:{id,completed:false,completedAt:null,createdAt:Date.now(),...data};}
   else task={id:"t"+Date.now()+Math.random().toString(36).slice(2,6),completed:false,completedAt:null,createdAt:Date.now(),...data};
@@ -4303,7 +4358,7 @@ function wireUp(){
     if(isNaN(d)){toast("Due date looks invalid");return;}
     // next OPEN posting day: on the client's schedule, not skipped, and not already filled
     const selfId=($("#editId").value||"").trim();
-    const slotTaken=cand=>state.tasks.some(t=>t.id!==selfId&&t.clientAbbr===abbr&&t.dueDate===cand&&t.type!=="filming"&&t.type!=="braindump");
+    const slotTaken=cand=>state.tasks.some(t=>t.id!==selfId&&t.clientAbbr===abbr&&postDay(t)===cand&&t.type!=="filming"&&t.type!=="braindump");
     const _cl=clientByAbbr(abbr), _end=(_cl&&_cl.endDate)||"";
     let ds=null,passed=0,capped=false;
     for(let i=0;i<70;i++){d.setDate(d.getDate()+1);const cand=ymd(d);
@@ -4313,7 +4368,7 @@ function wireUp(){
       ds=cand;break;}
     if(!ds&&capped){toast("No open posting day left for "+abbr+" on or before its end date ("+dayLabel(_end)+")");return;}
     if(!ds){toast("No open posting day for "+abbr+" in the next 10 weeks — every slot is already filled");return;}
-    $("#fDue").value=ds;
+    $("#fDue").value=ds;{const fpo=$("#fPost");if(fpo)fpo.value="";}
     const nice=new Date(ds+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
     toast("Due moved to "+nice+(passed?" — skipped "+passed+" day"+(passed>1?"s":"")+" already booked":"")+" — hit Save Entry");
   };
