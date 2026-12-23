@@ -1906,7 +1906,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="2.32.0", APP_BUILD="2026-12-23";
+const APP_VERSION="2.32.1", APP_BUILD="2026-12-23";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -4163,8 +4163,8 @@ function parseCSV(text){
   return rows.filter(r=>r.length>1||(r.length===1&&r[0].trim()!==""));
 }
 function exportCSV(){
-  const headers=["ID","Type","ClientAbbr","ClientName","ProjectName","Editor","DueDate","Status","ProjectURL","FootageURL","FootageURL2","AudioURL","Notes","Captions","StockMusic","ScreenTitle","ClientIG","ClientTikTok","ClientYT","ClientFB"];
-  const rows=state.tasks.filter(t=>!t.completed).map(t=>{const c=clientByAbbr(t.clientAbbr)||{};return [t.id,(TYPE_MAP[t.type]?.label||t.type),t.clientAbbr,c.name||"",t.projectName||"",t.assignee||"",t.dueDate||"","Active",t.projectUrl||"",t.footageUrl||"",t.footageUrl2||"",t.audioUrl||"",t.notes||"",t.captions?"yes":"",t.music?"yes":"",t.screenTitle||"",(c.social||{}).ig||"",(c.social||{}).tiktok||"",(c.social||{}).yt||"",(c.social||{}).fb||""];});
+  const headers=["ID","Type","ClientAbbr","ClientName","ProjectName","Editor","DueDate","PostDate","Status","ProjectURL","FootageURL","FootageURL2","AudioURL","Notes","Captions","StockMusic","ScreenTitle","ClientIG","ClientTikTok","ClientYT","ClientFB"];
+  const rows=state.tasks.filter(t=>!t.completed).map(t=>{const c=clientByAbbr(t.clientAbbr)||{};return [t.id,(TYPE_MAP[t.type]?.label||t.type),t.clientAbbr,c.name||"",t.projectName||"",t.assignee||"",t.dueDate||"",(hasSplitDays(t)?t.postDate:""),"Active",t.projectUrl||"",t.footageUrl||"",t.footageUrl2||"",t.audioUrl||"",t.notes||"",t.captions?"yes":"",t.music?"yes":"",t.screenTitle||"",(c.social||{}).ig||"",(c.social||{}).tiktok||"",(c.social||{}).yt||"",(c.social||{}).fb||""];});
   const blob=new Blob([toCSV(headers,rows)],{type:"text/csv;charset=utf-8"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download=`anomaly-pipeline-${todayStr()}.csv`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
@@ -4176,7 +4176,7 @@ async function importCSV(file){
   let text; try{text=await file.text();}catch(e){toast("Couldn't read file");return;}
   const rows=parseCSV(text); if(rows.length<2){toast("Nothing to import");return;}
   const head=rows[0].map(h=>h.trim().toLowerCase()), idx=n=>head.indexOf(n);
-  const col={id:idx("id"),type:idx("type"),abbr:idx("clientabbr")>=0?idx("clientabbr"):idx("client"),name:idx("clientname"),proj:idx("projectname"),ed:idx("editor"),due:idx("duedate"),status:idx("status"),purl:idx("projecturl"),furl:idx("footageurl"),furl2:idx("footageurl2"),aurl:idx("audiourl"),notes:idx("notes"),caps:idx("captions"),mus:idx("stockmusic"),sti:idx("screentitle"),sig:idx("clientig"),stt:idx("clienttiktok"),syt:idx("clientyt"),sfb:idx("clientfb")};
+  const col={id:idx("id"),type:idx("type"),abbr:idx("clientabbr")>=0?idx("clientabbr"):idx("client"),name:idx("clientname"),proj:idx("projectname"),ed:idx("editor"),due:idx("duedate"),post:idx("postdate"),status:idx("status"),purl:idx("projecturl"),furl:idx("footageurl"),furl2:idx("footageurl2"),aurl:idx("audiourl"),notes:idx("notes"),caps:idx("captions"),mus:idx("stockmusic"),sti:idx("screentitle"),sig:idx("clientig"),stt:idx("clienttiktok"),syt:idx("clientyt"),sfb:idx("clientfb")};
   if(col.abbr<0){toast("CSV needs a ClientAbbr column");return;}
   let added=0,updated=0,skipped=0;const socialDone=new Set();
   for(let r=1;r<rows.length;r++){
@@ -4187,13 +4187,16 @@ async function importCSV(file){
     const typeId=found?found.id:(TYPES[0]&&TYPES[0].id); if(!typeId){skipped++;continue;}
     const usesDue=TYPE_MAP[typeId]&&TYPE_MAP[typeId].due;
     let due=g(col.due)||null; if(due&&!/^\d{4}-\d{2}-\d{2}$/.test(due)){const d=new Date(due);due=isNaN(+d)?null:ymd(d);} if(!usesDue)due=null;
+    // PostDate column: blank or not after DueDate means "posts the day it is edited"; a file with no PostDate column leaves the saved day alone
+    let post=g(col.post)||""; if(post&&!/^\d{4}-\d{2}-\d{2}$/.test(post)){const pd0=new Date(post);post=isNaN(+pd0)?"":ymd(pd0);} if(!due||!usesPostDate({type:typeId})||post<=due)post="";
     if(!clientByAbbr(abbr)){const nm=g(col.name)||abbr;const ck=(CATEGORIES.find(c=>c.key==="misc")||CATEGORIES[0]||{}).key||"misc";await backend.upsertClient({name:nm,abbr,cat:ck});}
     if(!socialDone.has(abbr)){const rowSocial={};[["ig",col.sig],["tiktok",col.stt],["yt",col.syt],["fb",col.sfb]].forEach(([k,i])=>{const v=normSocial(k,g(i));if(v)rowSocial[k]=v;});
       if(Object.keys(rowSocial).length){socialDone.add(abbr);const cc=clientByAbbr(abbr);if(cc){const merged={...(cc.social||{}),...rowSocial};if(JSON.stringify(merged)!==JSON.stringify(cc.social||{}))await backend.upsertClient({...cc,social:merged});}}}
     const completed=/complete|done/i.test(g(col.status));
     const id=g(col.id)||("t"+Date.now()+Math.random().toString(36).slice(2,6));
     const existing=state.tasks.find(x=>x.id===id);
-    await backend.upsertTask({id,type:typeId,clientAbbr:abbr,projectName:g(col.proj),assignee:g(col.ed),dueDate:due,projectUrl:g(col.purl),footageUrl:g(col.furl),footageUrl2:g(col.furl2),audioUrl:g(col.aurl),notes:g(col.notes),captions:/^(yes|true|1)$/i.test(g(col.caps)),music:/^(yes|true|1)$/i.test(g(col.mus)),screenTitle:g(col.sti),completed,completedAt:completed?((existing&&existing.completedAt)||Date.now()):null,createdAt:existing?existing.createdAt:Date.now()});
+    if(col.post<0)post=(existing&&existing.dueDate===due&&hasSplitDays(existing))?existing.postDate:"";
+    await backend.upsertTask({id,type:typeId,clientAbbr:abbr,projectName:g(col.proj),assignee:g(col.ed),dueDate:due,postDate:post,projectUrl:g(col.purl),footageUrl:g(col.furl),footageUrl2:g(col.furl2),audioUrl:g(col.aurl),notes:g(col.notes),captions:/^(yes|true|1)$/i.test(g(col.caps)),music:/^(yes|true|1)$/i.test(g(col.mus)),screenTitle:g(col.sti),completed,completedAt:completed?((existing&&existing.completedAt)||Date.now()):null,createdAt:existing?existing.createdAt:Date.now()});
     existing?updated++:added++;
   }
   if(socialDone.size)await syncSocialMirror();
