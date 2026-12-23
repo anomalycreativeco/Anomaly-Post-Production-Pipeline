@@ -885,6 +885,22 @@ body.locked .ghost-x,body.locked .ghost-check{display:none}
 .cl-social{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
 .cl-soc{border:1px solid var(--line-2);border-radius:7px;padding:4px 7px;font-size:11.5px;background:var(--paper);color:var(--ink);font-family:inherit;width:100%;min-width:0}
 .cl-soc::placeholder{color:var(--muted);opacity:.7}
+.cl-review{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.cl-rvsw{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.cl-rvsw input{position:absolute;opacity:0;width:0;height:0}
+.cl-rvsw .trk{position:relative;flex:0 0 auto;width:32px;height:18px;border-radius:10px;background:var(--line-2);transition:background .15s}
+.cl-rvsw .trk::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.cl-rvsw input:checked+.trk{background:var(--sage)}
+.cl-rvsw input:checked+.trk::after{transform:translateX(14px)}
+.cl-rvsw input:focus-visible+.trk{outline:2px solid var(--sage-deep,#3f7457);outline-offset:2px}
+.cl-rvsw input:checked~.t{color:var(--ink)}
+.cl-logo{width:30px;height:30px;border-radius:7px;border:1px solid var(--line-2);background:#fff;overflow:hidden;flex:0 0 auto}
+.cl-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.cl-logobtn{border:1px solid var(--line-2);background:var(--paper);color:var(--ink-2);border-radius:7px;height:26px;padding:0 10px;font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer}
+.cl-logobtn:hover{border-color:var(--sage)}
+body.phone .cl-rvsw{min-height:40px;font-size:13px}
+body.phone .cl-logobtn{min-height:40px;font-size:13px;padding:0 14px}
+body.phone .cl-logo{width:40px;height:40px}
 .cl-soc.bad{border-color:#c0563c}
 @media(max-width:640px){.cl-social{grid-template-columns:1fr 1fr}}
 .dchip{width:24px;height:24px;border-radius:7px;border:1px solid var(--line-2);background:var(--paper);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;padding:0}
@@ -1906,7 +1922,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="3.0.0", APP_BUILD="2026-12-23";
+const APP_VERSION="3.1.0", APP_BUILD="2026-12-23";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -3764,6 +3780,7 @@ function renderClients(filter=""){
       <button class="ic del" data-act="rm" title="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
       <div class="cl-days"><span class="lbl">Posts on</span>${["S","M","T","W","T","F","S"].map((d,i)=>`<button type="button" class="dchip ${(SCHEDULE[c.abbr]||[]).includes(i)?"on":""}" data-day="${i}" title="${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][i]}">${d}</button>`).join("")}<span class="lbl clStarted">Start date</span><input type="date" class="cl-start" data-act="start" value="${esc(c.startDate||"")}" title="Nothing before this date counts — no missed slots, no stats"><span class="lbl clEnds">End date</span><select class="cl-endsel" data-act="endmode" title="Not set means the client keeps posting with no cut-off. Choose a date to stop scheduling after the client's last day."><option value="none"${c.endDate?"":" selected"}>Not set</option><option value="date"${c.endDate?" selected":""}>${c.endDate?"Ends on":"Set a date\u2026"}</option></select><input type="date" class="cl-start cl-end" data-act="end" value="${esc(c.endDate||"")}" title="The client's last day with us. Nothing is scheduled after it: no posting slots, no missed flags, no stats. Everything on or before it stays."${c.endDate?"":" hidden"}>${c.endDate?`<span class="cl-endtag${_ended?" ended":""}">${_ended?"Ended":"Ends"} ${dayLabel(c.endDate)}</span>`:""}${_after?`<button type="button" class="cl-after" data-act="after" title="See them, then keep or delete them">${_after} entr${_after===1?"y":"ies"} dated after the end date</button>`:""}</div>
       <div class="cl-tags"><span class="lbl">Industry</span>${clientTags(c).map(g=>`<span class="cl-tag">${esc(g)}<button type="button" data-tagrm="${esc(g)}" title="Remove this industry">&times;</button></span>`).join("")}<input class="cl-tagin" list="cliTagList" maxlength="30" placeholder="Add an industry" spellcheck="false" autocomplete="off" title="Type an industry such as gym and press Enter. The main search bar finds clients by it."></div>
+      <div class="cl-review"><label class="cl-rvsw" title="Turn on for clients who approve their posts in Client Post Review. Their name, code, posting days and logo carry over from here."><input type="checkbox" data-act="review"${c.review===true?" checked":""}><span class="trk"></span><span class="t">Post review client</span></label>${c.review===true?`${c.logo?`<span class="cl-logo"><img src="${esc(c.logo)}" alt=""></span>`:""}<button type="button" class="cl-logobtn" data-act="logo">${c.logo?"Change logo":"Add logo"}</button>${c.logo?`<button type="button" class="cl-logobtn" data-act="logorm">Remove logo</button>`:""}<input type="file" accept="image/*" data-act="logofile" hidden>`:""}</div>
       <div class="cl-social">${SOCIAL_KEYS.map(([k,ph])=>`<input class="cl-soc" data-act="social-${k}" data-key="${k}" value="${esc((c.social||{})[k]||"")}" placeholder="${ph}" spellcheck="false" autocomplete="off" title="${SOCIAL_LABEL[k]} — feeds the hub's weekly Social Stats">`).join("")}</div>
     </div>`;}).join("")||`<div class="empty">No matches.</div>`)+`<datalist id="cliTagList">${_allTags.map(g=>`<option value="${esc(g)}"></option>`).join("")}</datalist>`;
   const _sv=()=>($("#cliSearch")&&$("#cliSearch").value)||"";
@@ -3812,6 +3829,16 @@ function renderClients(filter=""){
       enIn.onchange=()=>{if(typed)return;if(coarse()){clearTimeout(tm);tm=setTimeout(commit,1200);}else commit();};
       enIn.onblur=()=>{typed=false;commit();};
     }
+    const rvCb=it.querySelector('[data-act="review"]');
+    if(rvCb) rvCb.onchange=()=>saveClientReview(abbr,{review:rvCb.checked},rvCb.checked?abbr+" is now a post review client":abbr+" is no longer a post review client");
+    const lgBtn=it.querySelector('[data-act="logo"]'), lgFile=it.querySelector('[data-act="logofile"]'), lgRm=it.querySelector('[data-act="logorm"]');
+    if(lgBtn&&lgFile){
+      lgBtn.onclick=()=>lgFile.click();
+      lgFile.onchange=async()=>{const f=lgFile.files&&lgFile.files[0]; lgFile.value=""; if(!f)return;
+        let logo; try{ logo=await shrinkLogo(f); }catch(e){ toast("That file couldn't be used as a logo. Try a PNG or JPG.",4000); return; }
+        saveClientReview(abbr,{logo},"Logo saved for "+abbr);};
+    }
+    if(lgRm) lgRm.onclick=()=>saveClientReview(abbr,{logo:""},"Logo removed for "+abbr);
     const enAft=it.querySelector('[data-act="after"]');
     if(enAft) enAft.onclick=()=>openEndReview(abbr);
     // onchange, not oninput, and no re-render: typing a URL must not lose focus
@@ -3863,6 +3890,40 @@ async function removeEntriesOneUndo(rows){
   finally{ histOn=true; }
   if(done.length){ _histLast=0; histRecord({undo:done.map(t=>({k:"u",t:{...t}})),redo:done.map(t=>({k:"r",id:t.id}))}); }
   return {done,err};
+}
+/* Post review clients. `review:true` on a client record tells the hub's Client
+   Post Review app to show that client; `logo` is a small square picture saved on
+   the same record as a data URL. The review app reads both, along with the
+   name, code, posting days and Instagram handle that are already here. */
+const LOGO_MAX=40000;
+async function shrinkLogo(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("not an image"));i.src=url;});
+    const w=img.naturalWidth,h=img.naturalHeight; if(!w||!h)throw new Error("no size");
+    for(const size of [160,128,96]){
+      const cv=document.createElement("canvas"); cv.width=cv.height=size;
+      const x=cv.getContext("2d"), k=Math.min(size/w,size/h), dw=w*k, dh=h*k;
+      x.imageSmoothingQuality="high"; x.drawImage(img,(size-dw)/2,(size-dh)/2,dw,dh);
+      for(const [t,q] of [["image/png"],["image/webp",.9],["image/webp",.75],["image/webp",.6]]){
+        const d=cv.toDataURL(t,q); if(d.indexOf("data:"+t)===0&&d.length<=LOGO_MAX)return d;
+      }
+    }
+    throw new Error("too big");
+  }finally{URL.revokeObjectURL(url);}
+}
+async function saveClientReview(abbr,patch,msg){
+  const sv=($("#cliSearch")&&$("#cliSearch").value)||"";
+  const redraw=()=>{if($("#cliList"))renderClients(sv);};
+  if(state.locked||!canEdit()){toast("Managers and admins only");redraw();return;}
+  const c=clientByAbbr(abbr); if(!c){redraw();return;}
+  const next={...c,...patch}; if("logo" in patch&&!patch.logo)delete next.logo;
+  try{ await backend.upsertClient(next); }
+  catch(e){
+    const i=state.clients.findIndex(x=>x.abbr===abbr); if(i>=0)state.clients[i]=c;
+    redraw(); toast("Couldn't save ("+(e.code||e.message||"error")+")",5000); return;
+  }
+  touchActivity(); redraw(); toast(msg);
 }
 async function setClientEnd(abbr,val){
   if(state.locked||!canEdit()){toast("Managers and admins only");return;}
@@ -4117,14 +4178,6 @@ function settingsHTML(){
             </div>
           </div>
 
-          <div class="ac-box ${LS.get('acc_ac_preview',false)?'open':''}">
-            <button type="button" class="ac-head" data-acc="preview"><span>Preview / showcase link</span><svg class="ac-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="ac-body">
-              <div class="cprow"><input class="inp" id="previewLink" type="text" readonly value="${location.origin}${location.pathname}?preview=1"><button type="button" class="copybtn" id="previewCopy" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
-              <span class="set-hint">Anyone with this link can browse the List and Calendar in read-only mode — no sign-in, and nothing can be changed. Great for showing people what you've built. It shows live data, and needs Anonymous sign-in enabled in Firebase (Authentication → Sign-in method → Anonymous → Enable).</span>
-            </div>
-          </div>
-
         </div>
       </div>` : ""}
       <div class="ver-foot">Anomaly Pipeline · v${APP_VERSION} · built ${APP_BUILD}</div>
@@ -4222,7 +4275,6 @@ function bindSettings(scope){
   const aforce=$("#admForce");if(aforce)aforce.onclick=adminForceReloadAll;
   const arep=$("#admRepub");if(arep)arep.onclick=adminRepublish;
   scope.querySelectorAll(".ac-head").forEach(h=>h.onclick=()=>{const box=h.closest(".ac-box");const op=!box.classList.contains("open");box.classList.toggle("open",op);LS.set("acc_ac_"+h.dataset.acc,op);});
-  const pcy=$("#previewCopy");if(pcy)pcy.onclick=()=>copyField("previewLink",pcy);
   scope.querySelectorAll(".set-row[data-ed]").forEach(r=>{const nm=r.dataset.ed;
     r.querySelector('[data-act="edcolor"]').onchange=async e=>{const ed=EDITORS_LIST.find(x=>x.name===nm);if(ed){ed.color=e.target.value;await backend.saveEditors();afterConfigChange();}};
     r.querySelector('[data-act="edrm"]').onclick=async ()=>{if(!confirm(`Remove editor ${nm}?`))return;EDITORS_LIST=EDITORS_LIST.filter(x=>x.name!==nm);await backend.saveEditors();afterConfigChange();toast("Editor removed");};
