@@ -987,9 +987,9 @@ body.phone .cl-logo{width:40px;height:40px}
 #addScrim.ro .typepick{pointer-events:none;opacity:.6}
 #addScrim.ro .mb input[readonly],#addScrim.ro .mb textarea[readonly]{background:var(--canvas);cursor:text}
 #addScrim.ro .mb select[disabled]{opacity:.75}
-.cprow{display:flex;gap:8px;align-items:stretch}
+.cprow{display:flex;gap:6px;align-items:stretch}
 .cprow .inp{flex:1 1 auto;min-width:0}
-.copybtn{flex:0 0 46px;border:1px solid var(--line);background:var(--canvas);color:var(--muted);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
+.copybtn{flex:0 0 40px;border:1px solid var(--line);background:var(--canvas);color:var(--muted);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
 .copybtn svg{width:18px;height:18px}
 .copybtn:hover{color:var(--ink);border-color:var(--muted)}
 .copybtn.copied{color:#fff;background:var(--sage-deep,#3f7457);border-color:var(--sage-deep,#3f7457)}
@@ -1294,11 +1294,11 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
       <div class="frow" id="capRow"><label>Captions</label><label class="chk"><input type="checkbox" id="fCaptions"> Add Dynamic Captions?</label></div>
       <div class="frow" id="musicRow"><label>Music</label><label class="chk"><input type="checkbox" id="fMusic"> Add Stock Music?</label></div>
       <div class="frow" id="recurRow"><label>Recurring</label><select class="inp" id="fRecur"><option value="none">One-off</option><option value="weekly">Weekly</option><option value="biweekly">Every 2 weeks</option><option value="monthly">Monthly</option><option value="bimonthly">Every 2 months</option><option value="quarterly">Quarterly</option></select><div class="hint">When completed, the next run is auto-scheduled.</div></div>
-      <div class="frow" id="refRow"><label>Reference / Inspiration Video <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fProject" placeholder="https://next.frame.io/...  ·  reference or inspo link"><button type="button" class="copybtn" data-copy="fProject" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
+      <div class="frow" id="refRow"><label>Reference / Inspiration Video <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fProject" placeholder="https://next.frame.io/...  ·  reference or inspo link"><button type="button" class="copybtn" data-copy="fProject" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fProject" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
       <div class="f2">
-        <div class="frow"><label>Footage Folder <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fFootage" placeholder="Link to footage"><button type="button" class="copybtn" data-copy="fFootage" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
-        <div class="frow"><label>Additional Footage <span class="opt">— optional, second location</span></label><div class="cprow"><input type="url" class="inp" id="fFootage2" placeholder="Link to more footage (different drive, card, or folder)"><button type="button" class="copybtn" data-copy="fFootage2" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
-        <div class="frow" id="audioRow"><label>Audio File <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fAudio" placeholder="Link to audio"><button type="button" class="copybtn" data-copy="fAudio" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
+        <div class="frow"><label>Footage Folder <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fFootage" placeholder="Link to footage"><button type="button" class="copybtn" data-copy="fFootage" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fFootage" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
+        <div class="frow"><label>Additional Footage <span class="opt">— optional, second location</span></label><div class="cprow"><input type="url" class="inp" id="fFootage2" placeholder="Link to more footage (different drive, card, or folder)"><button type="button" class="copybtn" data-copy="fFootage2" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fFootage2" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
+        <div class="frow" id="audioRow"><label>Audio File <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fAudio" placeholder="Link to audio"><button type="button" class="copybtn" data-copy="fAudio" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fAudio" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
       </div>
       <div class="frow"><label>Notes <span class="opt">— optional</span></label><textarea class="inp" id="fNotes" placeholder="Anything the editor should know…"></textarea></div>
     </div>
@@ -1922,7 +1922,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="3.1.0", APP_BUILD="2026-12-23";
+const APP_VERSION="3.1.1", APP_BUILD="2026-12-28";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -3693,6 +3693,20 @@ function copyField(id,btn){
   const fb=()=>{try{const wasRO=el.readOnly;el.readOnly=false;el.focus();el.select();document.execCommand&&document.execCommand("copy");el.readOnly=wasRO;ok();}catch(e){toast("Couldn't copy — select the link manually");}};
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,fb);} else fb(); }catch(e){fb();}
 }
+/* Opens a link field in a new tab. Only web links are opened; a link typed
+   without https:// gets it added. */
+function linkToOpen(v){
+  v=String(v||"").trim(); if(!v)return "";
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(v)&&/^[^\s/]+\.[^\s/]+/.test(v)) v="https://"+v;
+  try{const u=new URL(v); return (u.protocol==="https:"||u.protocol==="http:")?u.href:null;}catch(e){return null;}
+}
+function openField(id){
+  const el=$("#"+id);if(!el)return;
+  const u=linkToOpen(el.value);
+  if(u===""){toast("No link here yet");return;}
+  if(!u){toast("That doesn't look like a web link");return;}
+  window.open(u,"_blank","noopener");
+}
 function autoGrowNotes(){
   const el=$("#fNotes"); if(!el)return;
   el.style.height="auto";
@@ -4444,7 +4458,8 @@ function wireUp(){
     if(k==="y"||(k==="z"&&e.shiftKey))doRedo();else doUndo();
   });
   updateUndoUI();
-  document.querySelectorAll(".copybtn").forEach(b=>b.onclick=()=>copyField(b.dataset.copy,b));
+  document.querySelectorAll(".copybtn[data-copy]").forEach(b=>b.onclick=()=>copyField(b.dataset.copy,b));
+  document.querySelectorAll(".copybtn[data-open]").forEach(b=>b.onclick=()=>openField(b.dataset.open));
   const fnt=$("#fNotes");if(fnt)fnt.oninput=autoGrowNotes;
   const delBtn=$("#delEntry");let delTimer=null;if(delBtn)delBtn.onclick=async()=>{
     if(state.locked)return;const id=$("#editId").value;if(!id)return;const dl=$("#delLabel");
