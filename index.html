@@ -896,6 +896,27 @@ body.locked .ghost-x,body.locked .ghost-check{display:none}
 .cl-rvsw input:checked~.t{color:var(--ink)}
 .cl-logo{width:30px;height:30px;border-radius:7px;border:1px solid var(--line-2);background:#fff;overflow:hidden;flex:0 0 auto}
 .cl-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.cl-blog{margin-top:0}
+.cl-bsum{font-size:11.5px;color:var(--muted);font-weight:600}
+.cl-item.hid .name-ed,.cl-item.hid .abbr-ed{color:var(--muted)}
+.cl-item.hid .dchip.on{opacity:.45}
+.cchip.ghost.wopen{border-style:dashed;border-width:1px;background:transparent}
+.cchip.ghost.wmiss{background:#7a1f1f;border:1px solid #7a1f1f;color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.cchip.ghost.wmiss:hover{background:#641a1a;border-color:#641a1a;color:#fff}
+.wd-mode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.wd-lbl{font-size:12.5px;color:var(--muted);font-weight:600}
+.wd-m{border:1px solid var(--line-2);background:var(--paper);color:var(--ink);border-radius:16px;height:32px;padding:0 14px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.wd-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.wd-nav .btn{min-width:40px;font-size:18px;line-height:1;padding:0 10px}
+.wd-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd-dow{margin-bottom:4px;font-size:11px;font-weight:700;color:var(--muted);text-align:center}
+.wd-d{min-height:56px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:4px;display:flex;flex-direction:column;align-items:stretch;gap:2px;font-family:inherit;cursor:pointer;text-align:left;min-width:0}
+.wd-d:hover{border-color:var(--sage)}
+.wd-d.today{border-color:var(--sage);box-shadow:inset 0 0 0 1px var(--sage)}
+.wd-n{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.wd-t{font-size:10px;font-weight:700;color:var(--ink);border-radius:3px;padding:1px 3px;line-height:1.35;overflow:hidden;white-space:nowrap}
+body.phone .wd-m{min-height:40px;font-size:13.5px}
+body.phone .wd-nav .btn{min-height:40px}
 .cl-logobtn{border:1px solid var(--line-2);background:var(--paper);color:var(--ink-2);border-radius:7px;height:26px;padding:0 10px;font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer}
 .cl-logobtn:hover{border-color:var(--sage)}
 body.phone .cl-rvsw{min-height:40px;font-size:13px}
@@ -1257,6 +1278,19 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
     <div class="mf"><span style="flex:1"></span><button class="btn" data-bclose>Cancel</button><button class="btn" id="bPreviewBtn">Preview</button><button class="btn primary" id="bCreate" disabled>Create tasks</button></div>
   </div>
 </div>
+<div class="scrim" id="wdScrim">
+  <div class="modal" style="max-width:470px">
+    <div class="mh"><h2 id="wdTitle">Blog and newsletter dates</h2><button class="x" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="mb">
+      <div class="wd-mode"><span class="wd-lbl">Clicking a day adds a</span><button type="button" class="wd-m" data-wdm="blog">Blog</button><button type="button" class="wd-m" data-wdm="newsletter">Newsletter</button></div>
+      <div class="wd-nav"><button type="button" class="btn" id="wdPrev" aria-label="Previous month">&lsaquo;</button><b id="wdMonth"></b><button type="button" class="btn" id="wdNext" aria-label="Next month">&rsaquo;</button></div>
+      <div class="wd-grid wd-dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="wd-grid" id="wdGrid"></div>
+      <div class="hint" id="wdSum" style="margin-top:10px"></div>
+    </div>
+    <div class="mf"><span style="flex:1"></span><button class="btn" data-close>Cancel</button><button class="btn primary" id="wdSave">Save dates</button></div>
+  </div>
+</div>
 <div class="scrim" id="endScrim">
   <div class="modal">
     <div class="mh"><h2 id="endTitle">After the end date</h2><button class="x" data-endclose><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1283,19 +1317,19 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
       <div class="frow"><label>Edit Type</label><div class="typepick" id="typePick"></div></div>
       <div class="frow"><label>Client</label><select class="inp" id="fClient"></select></div>
       <div class="frow" id="fmtRow"><label>Content Type</label><select class="inp" id="fFormat"><option value="">Not set</option><option value="reel">Reel</option><option value="carousel">Carousel</option><option value="static">Static</option></select></div>
-      <div class="frow"><label>Project Name <span class="opt">— optional</span></label><input type="text" class="inp" id="fName" placeholder="e.g. June Brand Film  ·  Listing — 123 Oak St"></div>
-      <div class="frow"><label>On-screen Text Title <span class="opt">— optional</span></label><input type="text" class="inp" id="fScreenTitle" maxlength="120" placeholder="Exact title text to burn into the video"></div>
+      <div class="frow"><label id="nameLbl">Project Name <span class="opt">— optional</span></label><input type="text" class="inp" id="fName" placeholder="e.g. June Brand Film  ·  Listing — 123 Oak St"></div>
+      <div class="frow" id="stRow"><label>On-screen Text Title <span class="opt">— optional</span></label><input type="text" class="inp" id="fScreenTitle" maxlength="120" placeholder="Exact title text to burn into the video"></div>
       <div class="frow"><label id="asgLbl">Editor <span class="opt">— optional</span></label><select class="inp" id="fAssignee"></select></div>
       <div class="frow" id="dueRow"><label id="dueLbl">Due Date</label><input type="date" class="inp" id="fDue"><button type="button" class="btn" id="fNextSched" style="margin-top:7px;font-size:12.5px" title="Jump the due date to the client's next posting day that has nothing scheduled yet">&rarr; Move to next open posting date</button><div class="hint" id="dueHint">Dailies don't use due dates.</div></div>
-      <div class="frow" id="postRow"><label>Post on <span class="opt">— leave blank if it posts the day it is edited</span></label><input type="date" class="inp" id="fPost"></div>
+      <div class="frow" id="postRow"><label id="postLbl">Post on <span class="opt">— leave blank if it posts the day it is edited</span></label><input type="date" class="inp" id="fPost"></div>
       <div class="frow" id="deliverRow"><label>Delivery</label><label class="chk"><input type="checkbox" id="fDelivered"> Delivered to Slack — production done, not yet posted</label></div>
       <div class="frow" id="revRow"><label>Revision</label><label class="chk"><input type="checkbox" id="fRevision"> Needs revision — flagged for rework</label></div>
       <div class="frow" id="prioRow"><label>Priority</label><label class="chk"><input type="checkbox" id="fPriority"> High priority — gold bar on the calendar</label></div>
       <div class="frow" id="capRow"><label>Captions</label><label class="chk"><input type="checkbox" id="fCaptions"> Add Dynamic Captions?</label></div>
       <div class="frow" id="musicRow"><label>Music</label><label class="chk"><input type="checkbox" id="fMusic"> Add Stock Music?</label></div>
       <div class="frow" id="recurRow"><label>Recurring</label><select class="inp" id="fRecur"><option value="none">One-off</option><option value="weekly">Weekly</option><option value="biweekly">Every 2 weeks</option><option value="monthly">Monthly</option><option value="bimonthly">Every 2 months</option><option value="quarterly">Quarterly</option></select><div class="hint">When completed, the next run is auto-scheduled.</div></div>
-      <div class="frow" id="refRow"><label>Reference / Inspiration Video <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fProject" placeholder="https://next.frame.io/...  ·  reference or inspo link"><button type="button" class="copybtn" data-copy="fProject" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fProject" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
-      <div class="f2">
+      <div class="frow" id="refRow"><label id="refLbl">Reference / Inspiration Video <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fProject" placeholder="https://next.frame.io/...  ·  reference or inspo link"><button type="button" class="copybtn" data-copy="fProject" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fProject" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
+      <div class="f2" id="footRow">
         <div class="frow"><label>Footage Folder <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fFootage" placeholder="Link to footage"><button type="button" class="copybtn" data-copy="fFootage" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fFootage" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
         <div class="frow"><label>Additional Footage <span class="opt">— optional, second location</span></label><div class="cprow"><input type="url" class="inp" id="fFootage2" placeholder="Link to more footage (different drive, card, or folder)"><button type="button" class="copybtn" data-copy="fFootage2" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fFootage2" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
         <div class="frow" id="audioRow"><label>Audio File <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fAudio" placeholder="Link to audio"><button type="button" class="copybtn" data-copy="fAudio" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fAudio" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
@@ -1355,6 +1389,8 @@ const DEFAULT_TYPES=[
   {id:"clips",label:"Clips",due:true,color:"#9a6b8a"},
   {id:"batch",label:"Batch",due:true,color:"#9a8a5f"},
   {id:"listings",label:"Listings",due:true,color:"#5f9a76"},
+  {id:"blog",label:"Blog",due:true,color:"#c8893c"},
+  {id:"newsletter",label:"Newsletter",due:true,color:"#7a6aa8"},
   {id:"filming",label:"Footage Runs",due:true,color:"#c2607a"},
   {id:"braindump",label:"Sticky Note",due:false,color:"#8b7fb0"},
 ];
@@ -1372,6 +1408,23 @@ const DEFAULT_EDITORS=[
 ];
 const PALETTE=["#6b7fa8","#6fa37f","#b97f8e","#c8893c","#7a6aa8","#4fa3a0","#b5616f","#5f9a76","#c2607a","#8a8f5f","#5f8aa8","#a86f9a"];
 let TYPES=DEFAULT_TYPES.map(t=>({...t}));
+/* Written work (v3.2.0). Blog and Newsletter are entry types of their own.
+   They never fill, and are never filled by, a client's social posting slot.
+   Their days are picked by hand per client: blogDates / newsDates on the
+   client record, shown only while the client's `blog` switch is on. */
+const WRITTEN_IDS=["blog","newsletter"];
+const WRITTEN_KINDS=[["blog","blogDates","blog"],["newsletter","newsDates","newsletter"]];
+const isWritten=t=>!!t&&WRITTEN_IDS.includes(t.type);
+// A saved type list from before v3.2.0 has no Blog or Newsletter: add them in
+// memory, ahead of Footage Runs, without writing anything.
+function withWrittenTypes(list){
+  const out=(list||[]).slice();
+  DEFAULT_TYPES.filter(d=>WRITTEN_IDS.includes(d.id)&&!out.some(t=>t.id===d.id)).forEach(d=>{const i=out.findIndex(t=>t.id==="filming");out.splice(i<0?out.length:i,0,{...d});});
+  return out;
+}
+/* Active switch (v3.2.0): `active:false` on the client hides it from the
+   client pickers and the calendar's open and missed slots. Nothing is deleted. */
+const isActiveClient=c=>!!c&&c.active!==false;
 let CATEGORIES=DEFAULT_CATS.map(c=>({...c}));
 let EDITORS_LIST=DEFAULT_EDITORS.map(e=>({...e}));
 
@@ -1764,7 +1817,7 @@ function rebuildConfigUI(){buildCatSelects();buildEditorSelects();buildTabs();}
 function applyConfig({editors,categories,types}){
   if(editors)EDITORS_LIST=editors;
   if(categories)CATEGORIES=categories;
-  if(types){TYPES=types;rebuildTypeMaps();}
+  if(types){TYPES=withWrittenTypes(types);rebuildTypeMaps();}
 }
 function initLocal(){
   applyConfig({editors:LS.get(LK_ED,null),categories:LS.get(LK_CAT,null),types:LS.get(LK_TYP,null)});
@@ -1922,7 +1975,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="3.1.1", APP_BUILD="2026-12-28";
+const APP_VERSION="3.2.0", APP_BUILD="2026-12-29";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -1946,10 +1999,10 @@ function refreshUI(){render();}
 /* Content type (v2.30.0). Dailies are a reel, a carousel or a static; every
    other edit type is "other". An entry with no saved choice is read from the
    "(REEL)" style prefix the team types at the start of the project name. */
-const FORMAT_GROUPS=[["reel","Reels"],["carousel","Carousels"],["static","Static"],["other","Other"]];
+const FORMAT_GROUPS=[["reel","Reels"],["carousel","Carousels"],["static","Static"],["blog","Blogs"],["newsletter","Newsletters"],["other","Other"]];
 const FORMAT_LABEL={reel:"Reel",carousel:"Carousel",static:"Static"};
 function formatFromName(n){const m=/^\s*[(\[]\s*(?:video\s+)?(reel|carousel|static)s?\s*[)\]]/i.exec(n||"");return m?m[1].toLowerCase():"";}
-function taskFormat(t){if(!t||t.type!=="daily")return"other";const f=t.format||formatFromName(t.projectName);return FORMAT_LABEL[f]?f:"other";}
+function taskFormat(t){if(isWritten(t))return t.type;if(!t||t.type!=="daily")return"other";const f=t.format||formatFromName(t.projectName);return FORMAT_LABEL[f]?f:"other";}
 function groupedChips(list){
   if(!list||!list.length)return"";
   const by={};list.forEach(t=>{const f=taskFormat(t);(by[f]=by[f]||[]).push(t);});
@@ -2022,7 +2075,7 @@ function nextOpenSlots(abbr,count,fromDate){
   const start=(fromDate&&/^\d{4}-\d{2}-\d{2}$/.test(fromDate))?fromDate:todayStr();
   const d=new Date(start+"T00:00:00");
   if(isNaN(d))return out;
-  const booked=cand=>state.tasks.some(t=>t.clientAbbr===abbr&&postDay(t)===cand&&t.type!=="filming"&&t.type!=="braindump");
+  const booked=cand=>state.tasks.some(t=>t.clientAbbr===abbr&&postDay(t)===cand&&t.type!=="filming"&&t.type!=="braindump"&&!isWritten(t));
   const _cl=clientByAbbr(abbr), _end=(_cl&&_cl.endDate)||"";   // never past the client's last day
   for(let i=0;i<400&&out.length<count;i++,d.setDate(d.getDate()+1)){
     const cand=ymd(d);
@@ -2189,7 +2242,7 @@ async function fetchFrameioFolders(){
 function openBatch(){
   if(state.locked||!canEdit()){toast("Managers and admins only");return;}
   fillClientSelect($("#bClient"),{activeOnly:true});
-  $("#bType").innerHTML=TYPES.filter(t=>t.id!=="filming"&&t.id!=="braindump").map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("");
+  $("#bType").innerHTML=TYPES.filter(t=>t.id!=="filming"&&t.id!=="braindump"&&!WRITTEN_IDS.includes(t.id)).map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("");
   $("#bAssignee").innerHTML=bdEdOpts("");
   $("#bStart").value=todayStr();
   $("#bList").value=""; $("#bPreview").innerHTML=""; $("#bCreate").disabled=true;
@@ -2706,13 +2759,35 @@ function calendarHTML(tasks){
   const marksFor=ds=>(postMarks[ds]||[]).map(postMarkChip).join("");
   const hzD=new Date();hzD.setDate(hzD.getDate()+60);const horizon=ymd(hzD); // ghost slots are drawn this far ahead
   const showGhosts=(state.tab==="master"||state.tab==="daily"); // a search narrows the open slots to the clients it matches, it no longer hides them
-  const ghostsFor=(ds)=>{
+  const socialGhostsFor=(ds)=>{
     if(!showGhosts||ds>horizon)return"";
     const wd=new Date(ds+"T00:00:00").getDay();
-    const due=state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&clientActiveOn(c,ds)&&clientMatchesSearch(c)&&(state.cat==="all"||c.cat===state.cat)&&(!state.clientFilter||c.abbr===state.clientFilter)&&!state.tasks.some(t=>t.clientAbbr===c.abbr&&postDay(t)===ds&&t.type!=="filming"&&t.type!=="braindump")&&!isSkipped(c.abbr,ds));
+    const due=state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&isActiveClient(c)&&clientActiveOn(c,ds)&&clientMatchesSearch(c)&&(state.cat==="all"||c.cat===state.cat)&&(!state.clientFilter||c.abbr===state.clientFilter)&&!state.tasks.some(t=>t.clientAbbr===c.abbr&&postDay(t)===ds&&t.type!=="filming"&&t.type!=="braindump"&&!isWritten(t))&&!isSkipped(c.abbr,ds));
     if(ds<todayLocal) return ds<STATS_SINCE?"":due.map(c=>`<button class="cchip ghost missed" data-mclient="${esc(c.abbr)}" data-mdate="${ds}" title="Missed scheduled post for ${esc(c.name)} — check to mark done, drag to reschedule, or × to dismiss"><span class="ghost-check" data-mdone="1" title="Mark completed"></span><span class="ghost-mlbl">${esc(c.abbr)} · missed</span><span class="ghost-x" data-mx="1" title="Dismiss">×</span></button>`).join("");
     return due.map(c=>`<button class="cchip ghost" data-gdate="${ds}" data-gclient="${esc(c.abbr)}" title="Scheduled post for ${esc(c.name)} — click to add">${esc(c.abbr)} · +</button>`).join("");
   };
+  // Blog and newsletter days picked for a client: an open slot until an entry
+  // of that type publishes that day, a missed chip once the day has passed.
+  const writtenGhostsFor=(ds)=>{
+    if(ds>horizon)return"";
+    let h="";
+    WRITTEN_KINDS.forEach(([k,field,word])=>{
+      if(!(state.tab==="master"||state.tab===k))return;
+      const col=typeColor(k);
+      state.clients.forEach(c=>{
+        if(c.blog!==true||!isActiveClient(c)||!Array.isArray(c[field])||!c[field].includes(ds))return;
+        if(!clientActiveOn(c,ds)||!clientMatchesSearch(c)||(state.cat!=="all"&&c.cat!==state.cat)||(state.clientFilter&&c.abbr!==state.clientFilter))return;
+        if(state.tasks.some(t=>t.clientAbbr===c.abbr&&t.type===k&&postDay(t)===ds))return;
+        if(isSkipped(c.abbr,ds+"~"+k))return;
+        const at=`data-wclient="${esc(c.abbr)}" data-wdate="${ds}" data-wkind="${k}"`;
+        if(ds<todayLocal){ if(ds<STATS_SINCE)return;
+          h+=`<button class="cchip ghost wmiss" ${at} title="Missed ${word} for ${esc(c.name)} — click to add it, or × to dismiss"><span class="ghost-mlbl">${esc(c.abbr)} · ${word} missed</span><span class="ghost-x" data-wx="1" title="Dismiss">×</span></button>`; }
+        else h+=`<button class="cchip ghost wopen" ${at} style="border-color:${col};color:${col}" title="Scheduled ${word} for ${esc(c.name)} — click to add">${esc(c.abbr)} · ${word} +</button>`;
+      });
+    });
+    return h;
+  };
+  const ghostsFor=ds=>socialGhostsFor(ds)+writtenGhostsFor(ds);
   const dow=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   if(isPhone())return calendarPhoneHTML({dated,nodate,todayLocal,ghostsFor:ds=>marksFor(ds)+ghostsFor(ds),dow});
   if(state.calMode==="week"){
@@ -2896,6 +2971,9 @@ function bindCalendar(scope){
   scope.querySelectorAll(".cchip.ghost[data-gdate]").forEach(g=>{
     g.addEventListener("click",e=>{e.stopPropagation();openAdd(g.dataset.gdate,g.dataset.gclient);});
   });
+  scope.querySelectorAll(".cchip.ghost[data-wkind]").forEach(b=>{
+    b.addEventListener("click",e=>{e.stopPropagation();const d=b.dataset;if(e.target.closest(".ghost-x")){dismissWritten(d.wclient,d.wkind,d.wdate);return;}openAdd(d.wdate,d.wclient,d.wkind);});
+  });
   scope.querySelectorAll(".cchip.ghost.missed").forEach(b=>{
     b.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;if(e.target.closest(".ghost-x")||e.target.closest(".ghost-check"))return;if(e.pointerType==="mouse"&&e.button!==0)return;calDragStartMiss(b,e);});
     b.addEventListener("click",e=>{e.stopPropagation();if(calDragged){calDragged=false;return;}if(e.target.closest(".ghost-x")||e.target.closest(".ghost-check"))return;clickMiss(b.dataset.mclient,b.dataset.mdate);});
@@ -2955,7 +3033,7 @@ function perClientStats(){
   const today=todayStr(), base=new Date(today+"T00:00:00"), days=[];
   for(let i=1;i<=30;i++){const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()-i);const ds=ymd(d);if(ds>=STATS_SINCE)days.push({ds,wd:d.getDay()});}
   return state.clients.map(c=>{
-    const posts=state.tasks.filter(t=>t.clientAbbr===c.abbr&&TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.type!=="filming"&&t.type!=="braindump"&&((t.dueDate&&t.dueDate>=STATS_SINCE)||(!t.dueDate&&t.completedAt&&ymd(new Date(t.completedAt))>=STATS_SINCE)));
+    const posts=state.tasks.filter(t=>t.clientAbbr===c.abbr&&TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.type!=="filming"&&t.type!=="braindump"&&!isWritten(t)&&((t.dueDate&&t.dueDate>=STATS_SINCE)||(!t.dueDate&&t.completedAt&&ymd(new Date(t.completedAt))>=STATS_SINCE)));
     const comp=posts.filter(t=>t.completed);
     const withDue=comp.filter(t=>t.dueDate);
     const onTime=withDue.filter(t=>missStatus(t)==="ontime").length;
@@ -2977,7 +3055,7 @@ function perClientStats(){
   });
 }
 function perEditorStats(){
-  const posts=state.tasks.filter(t=>TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.type!=="filming"&&t.type!=="braindump"&&t.dueDate&&t.dueDate>=STATS_SINCE);
+  const posts=state.tasks.filter(t=>TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.type!=="filming"&&t.type!=="braindump"&&!isWritten(t)&&t.dueDate&&t.dueDate>=STATS_SINCE);
   const map={};
   posts.forEach(t=>{
     const a=(t.assignee||"Unassigned");
@@ -3343,8 +3421,8 @@ function skipKey(abbr,ds){return abbr+"|"+ds;}
 function isSkipped(abbr,ds){return SKIPS.has(skipKey(abbr,ds));}
 function unassignedTodayCount(){
   const ds=todayStr(), wd=new Date(ds+"T00:00:00").getDay();
-  const existing=state.tasks.filter(t=>postDay(t)===ds&&t.type!=="filming"&&t.type!=="braindump");
-  return state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&clientActiveOn(c,ds)&&!existing.some(t=>t.clientAbbr===c.abbr)&&!isSkipped(c.abbr,ds)).length;
+  const existing=state.tasks.filter(t=>postDay(t)===ds&&t.type!=="filming"&&t.type!=="braindump"&&!isWritten(t));
+  return state.clients.filter(c=>(SCHEDULE[c.abbr]||[]).includes(wd)&&isActiveClient(c)&&clientActiveOn(c,ds)&&!existing.some(t=>t.clientAbbr===c.abbr)&&!isSkipped(c.abbr,ds)).length;
 }
 async function reassignMiss(abbr,fromDate,toDate){
   if(state.locked)return;
@@ -3358,6 +3436,10 @@ async function dismissMiss(abbr,ds){
   if(state.locked)return;
   SKIPS.add(skipKey(abbr,ds)); await backend.saveSkips(); refreshUI(); toast("Missed post dismissed");
 }
+async function dismissWritten(abbr,kind,ds){
+  if(state.locked)return;
+  SKIPS.add(skipKey(abbr,ds+"~"+kind)); await backend.saveSkips(); refreshUI(); toast("Missed "+kind+" dismissed");
+}
 async function clearAllMissed(){
   if(state.locked)return;
   const today=todayStr(), base=new Date(today+"T00:00:00"), keys=[];
@@ -3365,8 +3447,8 @@ async function clearAllMissed(){
     const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()-i);
     const ds=ymd(d), wd=d.getDay();
     if(ds<STATS_SINCE) break;
-    const existing=state.tasks.filter(t=>postDay(t)===ds&&t.type!=="filming"&&t.type!=="braindump");
-    state.clients.forEach(c=>{ if((SCHEDULE[c.abbr]||[]).includes(wd)&&clientActiveOn(c,ds)&&!existing.some(t=>t.clientAbbr===c.abbr)&&!isSkipped(c.abbr,ds)) keys.push(skipKey(c.abbr,ds)); });
+    const existing=state.tasks.filter(t=>postDay(t)===ds&&t.type!=="filming"&&t.type!=="braindump"&&!isWritten(t));
+    state.clients.forEach(c=>{ if((SCHEDULE[c.abbr]||[]).includes(wd)&&isActiveClient(c)&&clientActiveOn(c,ds)&&!existing.some(t=>t.clientAbbr===c.abbr)&&!isSkipped(c.abbr,ds)) keys.push(skipKey(c.abbr,ds)); });
   }
   if(!keys.length){toast("No missed markers to clear");return;}
   if(!confirm("Clear "+keys.length+" missed marker"+(keys.length>1?"s":"")+" from past days?\n\nThey'll be dismissed for the whole team. Newly missed scheduled posts will still appear going forward.")) return;
@@ -3443,9 +3525,16 @@ function syncDueRow(){
   const rvr=$("#revRow");if(rvr)rvr.classList.toggle("hidden",film);
   const _pt=usesPostDate({type:curType});
   const pr=$("#postRow");if(pr)pr.classList.toggle("hidden",!_pt);
-  const dl=$("#dueLbl");if(dl)dl.textContent=film?"Film Date":(_pt?"Edit by":"Due Date");
+  const wr=WRITTEN_IDS.includes(curType), OPT=' <span class="opt">\u2014 optional</span>';
+  const dl=$("#dueLbl");if(dl)dl.textContent=film?"Film Date":(wr?"Write by":(_pt?"Edit by":"Due Date"));
+  ["stRow","capRow","musicRow","footRow","prioRow","fNextSched"].forEach(id=>{const el=$("#"+id);if(el)el.classList.toggle("hidden",wr);});
+  const nl=$("#nameLbl");if(nl)nl.innerHTML=(wr?"Title":"Project Name")+OPT;
+  const fn=$("#fName");if(fn)fn.placeholder=wr?"e.g. January blog: kitchen trends":"e.g. June Brand Film  \u00b7  Listing \u2014 123 Oak St";
+  const pl=$("#postLbl");if(pl)pl.innerHTML=wr?'Publish on <span class="opt">\u2014 leave blank if it publishes the day it is written</span>':'Post on <span class="opt">\u2014 leave blank if it posts the day it is edited</span>';
+  const rl=$("#refLbl");if(rl)rl.innerHTML=(wr?"Draft link":"Reference / Inspiration Video")+OPT;
+  const fpj=$("#fProject");if(fpj)fpj.placeholder=wr?"Link to the draft":"https://next.frame.io/...  \u00b7  reference or inspo link";
   const dh=$("#dueHint");if(dh)dh.style.display=(film||_pt)?"none":"";
-  const al=$("#asgLbl");if(al)al.innerHTML=(film?"Shooter":"Editor")+' <span class="opt">— optional</span>';
+  const al=$("#asgLbl");if(al)al.innerHTML=(film?"Shooter":(wr?"Writer":"Editor"))+' <span class="opt">— optional</span>';
   const ref=$("#refRow");if(ref)ref.classList.toggle("hidden",film);
   const au=$("#audioRow");if(au)au.classList.toggle("hidden",film);
 }
@@ -3454,17 +3543,17 @@ function fillClientSelect(sel,opts){
   // the bottom of the New Entry picker: late bookkeeping stays possible, but
   // it is hard to pick by accident. Batch leaves them out, since it could not
   // place anything for them anyway.
-  const today=todayStr(), all=state.clients.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  const today=todayStr(), all=state.clients.filter(c=>isActiveClient(c)||(opts&&opts.keep===c.abbr)).sort((a,b)=>a.name.localeCompare(b.name));
   const opt=c=>`<option value="${esc(c.abbr)}">${esc(c.abbr)} — ${esc(c.name)}${clientEnded(c,today)?" (ended "+dayLabel(c.endDate)+")":""}</option>`;
   const ended=(opts&&opts.activeOnly)?[]:all.filter(c=>clientEnded(c,today));
   sel.innerHTML=all.filter(c=>!clientEnded(c,today)).map(opt).join("")+(ended.length?`<optgroup label="Ended clients">${ended.map(opt).join("")}</optgroup>`:"");
 }
-function openAdd(prefillDate,prefillClient){
+function openAdd(prefillDate,prefillClient,prefillType){
   if(state.locked)return;
   pendingMiss=null;
   $("#editId").value="";$("#addTitle").textContent="New Entry";
   const tabType=(state.tab!=="master"&&TYPE_MAP[state.tab])?state.tab:null;
-  if(prefillClient)curType="daily";
+  if(prefillClient)curType=(prefillType&&TYPE_MAP[prefillType])?prefillType:"daily";
   else if(prefillDate)curType=(tabType&&TYPE_MAP[tabType].due)?tabType:"daily";
   else curType=tabType||"daily";
   buildTypePick();syncDueRow();fillClientSelect($("#fClient"));
@@ -3678,7 +3767,7 @@ function convertSticky(id){
   const dt=TYPES.find(x=>x.id==="daily")||TYPES.find(x=>x.due&&x.id!=="filming"&&x.id!=="braindump")||TYPES.find(x=>x.id!=="filming"&&x.id!=="braindump")||TYPES[0];
   curType=dt?dt.id:"daily";
   $("#editId").value=id;$("#addTitle").textContent="Convert to deliverable";
-  buildTypePick();syncDueRow();fillClientSelect($("#fClient"));
+  buildTypePick();syncDueRow();fillClientSelect($("#fClient"),{keep:t.clientAbbr});
   $("#fClient").value=t.clientAbbr||"";$("#fName").value=t.projectName||"";$("#fAssignee").value=t.assignee||"";$("#fDue").value=t.dueDate||"";
   $("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value=t.notes||"";
   const fd=$("#fDelivered");if(fd)fd.checked=false;const fr=$("#fRecur");if(fr)fr.value="none";const fv=$("#fRevision");if(fv)fv.checked=false;const fp=$("#fPriority");if(fp)fp.checked=false;const fcx=$("#fCaptions");if(fcx)fcx.checked=false;const ffm=$("#fFormat");if(ffm)ffm.value="";const fmu=$("#fMusic");if(fmu)fmu.checked=false;const fst=$("#fScreenTitle");if(fst)fst.value="";
@@ -3723,7 +3812,7 @@ function openEdit(id){
   const t=state.tasks.find(x=>x.id===id);if(!t)return;
   const ro=state.locked;
   $("#editId").value=id;$("#addTitle").textContent=ro?"View entry":"Edit Entry";
-  curType=t.type;buildTypePick();syncDueRow();fillClientSelect($("#fClient"));
+  curType=t.type;buildTypePick();syncDueRow();fillClientSelect($("#fClient"),{keep:t.clientAbbr});
   $("#fClient").value=t.clientAbbr;$("#fName").value=t.projectName||"";$("#fAssignee").value=t.assignee||"";$("#fDue").value=t.dueDate||"";
   {const fpo=$("#fPost");if(fpo)fpo.value=hasSplitDays(t)?t.postDate:"";}
   $("#fProject").value=t.projectUrl||"";$("#fFootage").value=t.footageUrl||"";$("#fFootage2").value=t.footageUrl2||"";$("#fAudio").value=t.audioUrl||"";$("#fNotes").value=t.notes||"";
@@ -3739,7 +3828,7 @@ async function saveEntry(){
   if(!abbr){toast("Pick a client");return;}
   const due=TYPE_MAP[curType].due?($("#fDue").value||null):null;
   let postOn=(due&&usesPostDate({type:curType})&&$("#fPost"))?($("#fPost").value||""):"";
-  if(postOn&&postOn<due){toast("Post on can\u2019t be earlier than Edit by");return;}
+  if(postOn&&postOn<due){toast(WRITTEN_IDS.includes(curType)?"Publish on can\u2019t be earlier than Write by":"Post on can\u2019t be earlier than Edit by");return;}
   if(postOn===due)postOn="";
   if(due){
     // a date past the client's last day is allowed, but never by accident
@@ -3747,6 +3836,7 @@ async function saveEntry(){
     if(_why&&!(_ex&&_ex.dueDate===due&&_ex.clientAbbr===abbr)&&!confirm(_why+". This entry is dated "+dayLabel(due)+", which is after it.\n\nSave it anyway?"))return;
   }
   const data={type:curType,clientAbbr:abbr,projectName:$("#fName").value.trim(),assignee:$("#fAssignee").value,dueDate:due,postDate:postOn,projectUrl:curType==="filming"?"":$("#fProject").value.trim(),footageUrl:$("#fFootage").value.trim(),footageUrl2:$("#fFootage2").value.trim(),audioUrl:curType==="filming"?"":$("#fAudio").value.trim(),notes:$("#fNotes").value.trim(),delivered:(curType==="daily"||curType==="longform")?$("#fDelivered").checked:false,recur:curType==="filming"?$("#fRecur").value:"none",revision:$("#fRevision")?$("#fRevision").checked:false,priority:$("#fPriority")?$("#fPriority").checked:false,captions:$("#fCaptions")?$("#fCaptions").checked:false,music:$("#fMusic")?$("#fMusic").checked:false,screenTitle:$("#fScreenTitle")?$("#fScreenTitle").value.trim():"",format:(curType==="daily"&&$("#fFormat"))?$("#fFormat").value:""};
+  if(WRITTEN_IDS.includes(curType)){data.footageUrl="";data.footageUrl2="";data.audioUrl="";data.captions=false;data.music=false;data.screenTitle="";data.priority=false;}
   let task;
   if(id){const ex=state.tasks.find(x=>x.id===id);task=ex?{...ex,...data}:{id,completed:false,completedAt:null,createdAt:Date.now(),...data};}
   else task={id:"t"+Date.now()+Math.random().toString(36).slice(2,6),completed:false,completedAt:null,createdAt:Date.now(),...data};
@@ -3782,11 +3872,11 @@ async function runCdSeed(){
 function renderClients(filter=""){
   CLI_FILTER=filter||"";
   const f=CLI_FILTER.toLowerCase();
-  const list=state.clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).filter(c=>!f||c.name.toLowerCase().includes(f)||c.abbr.toLowerCase().includes(f)||clientTags(c).some(g=>g.toLowerCase().includes(f)));
+  const list=state.clients.slice().sort((a,b)=>(isActiveClient(b)-isActiveClient(a))||a.name.localeCompare(b.name)).filter(c=>!f||c.name.toLowerCase().includes(f)||c.abbr.toLowerCase().includes(f)||clientTags(c).some(g=>g.toLowerCase().includes(f)));
   const _allTags=[...new Set(state.clients.flatMap(clientTags))].sort();
   const _today=todayStr();
   $("#cliList").innerHTML=(list.map(c=>{const _ended=clientEnded(c,_today), _after=entriesAfterEnd(c).length;return `
-    <div class="cl-item${_ended?" ended":""}" data-abbr="${esc(c.abbr)}">
+    <div class="cl-item${_ended?" ended":""}${isActiveClient(c)?"":" hid"}" data-abbr="${esc(c.abbr)}">
       <input class="cl-ed abbr-ed" data-act="abbr" value="${esc(c.abbr)}" maxlength="6" spellcheck="false" title="Client code — edits move all its entries">
       <input class="cl-ed name-ed" data-act="name" value="${esc(c.name)}" spellcheck="false" title="Client name">
       <select data-act="cat">${CATEGORIES.map(o=>`<option value="${o.key}" ${c.cat===o.key?"selected":""}>${esc(o.label)}</option>`).join("")}</select>
@@ -3794,7 +3884,8 @@ function renderClients(filter=""){
       <button class="ic del" data-act="rm" title="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
       <div class="cl-days"><span class="lbl">Posts on</span>${["S","M","T","W","T","F","S"].map((d,i)=>`<button type="button" class="dchip ${(SCHEDULE[c.abbr]||[]).includes(i)?"on":""}" data-day="${i}" title="${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][i]}">${d}</button>`).join("")}<span class="lbl clStarted">Start date</span><input type="date" class="cl-start" data-act="start" value="${esc(c.startDate||"")}" title="Nothing before this date counts — no missed slots, no stats"><span class="lbl clEnds">End date</span><select class="cl-endsel" data-act="endmode" title="Not set means the client keeps posting with no cut-off. Choose a date to stop scheduling after the client's last day."><option value="none"${c.endDate?"":" selected"}>Not set</option><option value="date"${c.endDate?" selected":""}>${c.endDate?"Ends on":"Set a date\u2026"}</option></select><input type="date" class="cl-start cl-end" data-act="end" value="${esc(c.endDate||"")}" title="The client's last day with us. Nothing is scheduled after it: no posting slots, no missed flags, no stats. Everything on or before it stays."${c.endDate?"":" hidden"}>${c.endDate?`<span class="cl-endtag${_ended?" ended":""}">${_ended?"Ended":"Ends"} ${dayLabel(c.endDate)}</span>`:""}${_after?`<button type="button" class="cl-after" data-act="after" title="See them, then keep or delete them">${_after} entr${_after===1?"y":"ies"} dated after the end date</button>`:""}</div>
       <div class="cl-tags"><span class="lbl">Industry</span>${clientTags(c).map(g=>`<span class="cl-tag">${esc(g)}<button type="button" data-tagrm="${esc(g)}" title="Remove this industry">&times;</button></span>`).join("")}<input class="cl-tagin" list="cliTagList" maxlength="30" placeholder="Add an industry" spellcheck="false" autocomplete="off" title="Type an industry such as gym and press Enter. The main search bar finds clients by it."></div>
-      <div class="cl-review"><label class="cl-rvsw" title="Turn on for clients who approve their posts in Client Post Review. Their name, code, posting days and logo carry over from here."><input type="checkbox" data-act="review"${c.review===true?" checked":""}><span class="trk"></span><span class="t">Post review client</span></label>${c.review===true?`${c.logo?`<span class="cl-logo"><img src="${esc(c.logo)}" alt=""></span>`:""}<button type="button" class="cl-logobtn" data-act="logo">${c.logo?"Change logo":"Add logo"}</button>${c.logo?`<button type="button" class="cl-logobtn" data-act="logorm">Remove logo</button>`:""}<input type="file" accept="image/*" data-act="logofile" hidden>`:""}</div>
+      <div class="cl-review"><label class="cl-rvsw" title="Turn off to hide this client from the client pickers and the calendar's open slots. Nothing is deleted, and turning it back on brings the client straight back."><input type="checkbox" data-act="active"${isActiveClient(c)?" checked":""}><span class="trk"></span><span class="t">${isActiveClient(c)?"Active client":"Hidden client"}</span></label><label class="cl-rvsw" title="Turn on for clients who approve their posts in Client Post Review. Their name, code, posting days and logo carry over from here."><input type="checkbox" data-act="review"${c.review===true?" checked":""}><span class="trk"></span><span class="t">Post review client</span></label>${c.review===true?`${c.logo?`<span class="cl-logo"><img src="${esc(c.logo)}" alt=""></span>`:""}<button type="button" class="cl-logobtn" data-act="logo">${c.logo?"Change logo":"Add logo"}</button>${c.logo?`<button type="button" class="cl-logobtn" data-act="logorm">Remove logo</button>`:""}<input type="file" accept="image/*" data-act="logofile" hidden>`:""}</div>
+      <div class="cl-review cl-blog"><label class="cl-rvsw" title="Turn on for clients we write blog posts or email newsletters for, then pick their dates."><input type="checkbox" data-act="blog"${c.blog===true?" checked":""}><span class="trk"></span><span class="t">Blog / newsletter client</span></label>${c.blog===true?`<button type="button" class="cl-logobtn" data-act="blogdates">Set dates</button><span class="cl-bsum">${esc(writtenSummary(c))}</span>`:""}</div>
       <div class="cl-social">${SOCIAL_KEYS.map(([k,ph])=>`<input class="cl-soc" data-act="social-${k}" data-key="${k}" value="${esc((c.social||{})[k]||"")}" placeholder="${ph}" spellcheck="false" autocomplete="off" title="${SOCIAL_LABEL[k]} — feeds the hub's weekly Social Stats">`).join("")}</div>
     </div>`;}).join("")||`<div class="empty">No matches.</div>`)+`<datalist id="cliTagList">${_allTags.map(g=>`<option value="${esc(g)}"></option>`).join("")}</datalist>`;
   const _sv=()=>($("#cliSearch")&&$("#cliSearch").value)||"";
@@ -3845,6 +3936,12 @@ function renderClients(filter=""){
     }
     const rvCb=it.querySelector('[data-act="review"]');
     if(rvCb) rvCb.onchange=()=>saveClientReview(abbr,{review:rvCb.checked},rvCb.checked?abbr+" is now a post review client":abbr+" is no longer a post review client");
+    const acCb=it.querySelector('[data-act="active"]');
+    if(acCb) acCb.onchange=()=>saveClientReview(abbr,{active:acCb.checked},acCb.checked?abbr+" is active again":abbr+" is hidden from scheduling");
+    const blCb=it.querySelector('[data-act="blog"]');
+    if(blCb) blCb.onchange=()=>saveClientReview(abbr,{blog:blCb.checked},blCb.checked?abbr+" is now a blog / newsletter client":abbr+" is no longer a blog / newsletter client");
+    const bdBtn=it.querySelector('[data-act="blogdates"]');
+    if(bdBtn) bdBtn.onclick=()=>openWrittenDates(abbr);
     const lgBtn=it.querySelector('[data-act="logo"]'), lgFile=it.querySelector('[data-act="logofile"]'), lgRm=it.querySelector('[data-act="logorm"]');
     if(lgBtn&&lgFile){
       lgBtn.onclick=()=>lgFile.click();
@@ -3925,6 +4022,46 @@ async function shrinkLogo(file){
     }
     throw new Error("too big");
   }finally{URL.revokeObjectURL(url);}
+}
+/* Blog and newsletter dates (v3.2.0): a month grid per client. Pick Blog or
+   Newsletter, click days on and off, Save writes both lists in one go. */
+function writtenSummary(c){
+  const today=todayStr(), nx=a=>(Array.isArray(a)?a:[]).filter(d=>d>=today).sort()[0];
+  const b=nx(c.blogDates), n=nx(c.newsDates), sh=ds=>new Date(ds+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  if(!b&&!n)return "No upcoming dates picked";
+  return [b?"Next blog "+sh(b):"", n?"Next newsletter "+sh(n):""].filter(Boolean).join(" \u00b7 ");
+}
+let WD=null;
+function openWrittenDates(abbr){
+  if(state.locked||!canEdit()){toast("Managers and admins only");return;}
+  const c=clientByAbbr(abbr);if(!c)return;
+  const t=new Date();
+  WD={abbr,mode:"blog",y:t.getFullYear(),m:t.getMonth(),blog:new Set(Array.isArray(c.blogDates)?c.blogDates:[]),newsletter:new Set(Array.isArray(c.newsDates)?c.newsDates:[])};
+  $("#wdTitle").textContent="Blog and newsletter dates \u00b7 "+c.name;
+  drawWrittenDates();$("#wdScrim").classList.add("open");
+}
+function drawWrittenDates(){
+  if(!WD)return;
+  document.querySelectorAll("#wdScrim .wd-m").forEach(b=>{const on=b.dataset.wdm===WD.mode;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");b.style.borderColor=on?typeColor(b.dataset.wdm):"";b.style.background=on?hexToRgba(typeColor(b.dataset.wdm),.18):"";});
+  const first=new Date(WD.y,WD.m,1), lead=first.getDay(), n=new Date(WD.y,WD.m+1,0).getDate(), today=todayStr();
+  $("#wdMonth").textContent=first.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+  const tag=(k,l)=>`<span class="wd-t" style="background:${hexToRgba(typeColor(k),.22)};border-left:3px solid ${typeColor(k)}">${l}</span>`;
+  let h="";for(let i=0;i<lead;i++)h+="<span></span>";
+  for(let d=1;d<=n;d++){
+    const ds=ymd(new Date(WD.y,WD.m,d)), b=WD.blog.has(ds), nw=WD.newsletter.has(ds);
+    h+=`<button type="button" class="wd-d${ds===today?" today":""}" data-wd="${ds}" aria-label="${first.toLocaleDateString("en-US",{month:"long"})} ${d}${b?", blog":""}${nw?", newsletter":""}"><span class="wd-n">${d}</span>${b?tag("blog","Blog"):""}${nw?tag("newsletter","News"):""}</button>`;
+  }
+  $("#wdGrid").innerHTML=h;
+  $("#wdGrid").querySelectorAll(".wd-d").forEach(b=>b.onclick=()=>{const set=WD[WD.mode], ds=b.dataset.wd;if(set.has(ds))set.delete(ds);else set.add(ds);drawWrittenDates();});
+  const up=set=>[...set].filter(x=>x>=today).length, pl=(k,w)=>k+" "+w+(k===1?"":"s");
+  $("#wdSum").textContent=pl(up(WD.blog),"blog date")+" and "+pl(up(WD.newsletter),"newsletter date")+" coming up. Click a picked day again to remove it.";
+}
+async function saveWrittenDates(){
+  if(!WD)return;
+  const abbr=WD.abbr, blogDates=[...WD.blog].sort(), newsDates=[...WD.newsletter].sort();
+  $("#wdScrim").classList.remove("open");WD=null;
+  await saveClientReview(abbr,{blogDates,newsDates},"Dates saved for "+abbr);
+  refreshUI();
 }
 async function saveClientReview(abbr,patch,msg){
   const sv=($("#cliSearch")&&$("#cliSearch").value)||"";
@@ -4155,7 +4292,7 @@ function settingsHTML(){
     <div class="card set-card set-wide">
       <div class="card-h">Edit Types <span class="set-count">${TYPES.length}</span></div>
       <div class="set-add"><input class="inp" id="typLabel" placeholder="New edit type"><input type="color" class="swatch" id="typColor" value="#6b7fa8"><label class="set-due"><input type="checkbox" id="typDue" checked> Due date</label><button class="btn primary" id="typAdd">Add</button></div>
-      <div class="set-list">${TYPES.filter(tp=>tp.id!=="filming"&&tp.id!=="braindump").map(tp=>{const u=state.tasks.filter(t=>t.type===tp.id).length;return `<div class="set-row" data-typ="${esc(tp.id)}"><input type="color" class="swatch" data-act="tcolor" value="${tp.color}"><input class="inp set-inp" data-act="tlabel" value="${esc(tp.label)}"><label class="set-due"><input type="checkbox" data-act="tdue" ${tp.due?"checked":""}> Uses due date</label><span class="set-used">${u} entr${u===1?"y":"ies"}</span><button class="ic del" data-act="trm" title="Remove" ${(u||TYPES.length<=1)?"disabled":""}>${TRASH}</button></div>`;}).join("")}</div>
+      <div class="set-list">${TYPES.filter(tp=>tp.id!=="filming"&&tp.id!=="braindump").map(tp=>{const u=state.tasks.filter(t=>t.type===tp.id).length;return `<div class="set-row" data-typ="${esc(tp.id)}"><input type="color" class="swatch" data-act="tcolor" value="${tp.color}"><input class="inp set-inp" data-act="tlabel" value="${esc(tp.label)}"><label class="set-due"><input type="checkbox" data-act="tdue" ${tp.due?"checked":""}> Uses due date</label><span class="set-used">${u} entr${u===1?"y":"ies"}</span><button class="ic del" data-act="trm" title="Remove" ${(u||TYPES.length<=1||WRITTEN_IDS.includes(tp.id))?"disabled":""}>${TRASH}</button></div>`;}).join("")}</div>
     </div>
       ${isAdmin() ? `<div class="card set-card set-wide">
         <div class="card-h">Admin console</div>
@@ -4427,7 +4564,7 @@ function wireUp(){
     if(isNaN(d)){toast("Due date looks invalid");return;}
     // next OPEN posting day: on the client's schedule, not skipped, and not already filled
     const selfId=($("#editId").value||"").trim();
-    const slotTaken=cand=>state.tasks.some(t=>t.id!==selfId&&t.clientAbbr===abbr&&postDay(t)===cand&&t.type!=="filming"&&t.type!=="braindump");
+    const slotTaken=cand=>state.tasks.some(t=>t.id!==selfId&&t.clientAbbr===abbr&&postDay(t)===cand&&t.type!=="filming"&&t.type!=="braindump"&&!isWritten(t));
     const _cl=clientByAbbr(abbr), _end=(_cl&&_cl.endDate)||"";
     let ds=null,passed=0,capped=false;
     for(let i=0;i<70;i++){d.setDate(d.getDate()+1);const cand=ymd(d);
@@ -4493,6 +4630,9 @@ function wireUp(){
   }
   document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBell();});
   $("#compToggle").onclick=()=>{$("#compToggle").classList.toggle("open");$("#compBody").classList.toggle("open");};
+  document.querySelectorAll("#wdScrim .wd-m").forEach(b=>b.onclick=()=>{if(WD){WD.mode=b.dataset.wdm;drawWrittenDates();}});
+  {const sh=n=>()=>{if(!WD)return;const d=new Date(WD.y,WD.m+n,1);WD.y=d.getFullYear();WD.m=d.getMonth();drawWrittenDates();};
+   const pv=$("#wdPrev"),nx=$("#wdNext"),sv=$("#wdSave");if(pv)pv.onclick=sh(-1);if(nx)nx.onclick=sh(1);if(sv)sv.onclick=saveWrittenDates;}
   document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".scrim").classList.remove("open"));
   document.querySelectorAll(".scrim").forEach(s=>s.addEventListener("click",e=>{if(e.target===s)s.classList.remove("open");}));
   document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".scrim.open").forEach(s=>s.classList.remove("open"));});
