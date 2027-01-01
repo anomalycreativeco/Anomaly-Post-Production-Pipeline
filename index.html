@@ -534,6 +534,9 @@ textarea.inp{resize:vertical;min-height:64px}
 #fNotes{max-height:50vh;overflow-y:auto}
 textarea.inp.pcap{height:150px;min-height:110px;max-height:45vh;overflow-y:auto;flex:1;min-width:0;resize:vertical;white-space:pre-wrap}
 .cprow .pcap+.copybtn{align-self:flex-start;height:40px}
+.piprev{display:flex;gap:12px;align-items:flex-end;margin-top:8px}
+.piprev img{width:150px;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--line-2);background:var(--canvas);display:block}
+.piprev .btn{text-decoration:none}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .typepick{display:flex;gap:7px;flex-wrap:wrap}
 .tp{border:1px solid var(--line-2);background:var(--paper);padding:8px 13px;border-radius:9px;font-weight:600;font-size:13px;color:var(--ink-2)}
@@ -1331,6 +1334,7 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
       <div class="frow" id="musicRow"><label>Music</label><label class="chk"><input type="checkbox" id="fMusic"> Add Stock Music?</label></div>
       <div class="frow" id="recurRow"><label>Recurring</label><select class="inp" id="fRecur"><option value="none">One-off</option><option value="weekly">Weekly</option><option value="biweekly">Every 2 weeks</option><option value="monthly">Monthly</option><option value="bimonthly">Every 2 months</option><option value="quarterly">Quarterly</option></select><div class="hint">When completed, the next run is auto-scheduled.</div></div>
       <div class="frow" id="refRow"><label id="refLbl">Reference / Inspiration Video <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fProject" placeholder="https://next.frame.io/...  ·  reference or inspo link"><button type="button" class="copybtn" data-copy="fProject" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fProject" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
+      <div class="frow hidden" id="piRow"><label>Image <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fPostImg" placeholder="Link to the image file"><button type="button" class="copybtn" data-copy="fPostImg" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fPostImg" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div><div class="piprev hidden" id="piPrev"><a id="piLink" target="_blank" rel="noopener" title="Open the image"><img id="piImg" alt="The image for this post"></a><a class="btn" id="piDl" download>Download image</a></div></div>
       <div class="frow hidden" id="pcRow"><label>Caption <span class="opt">— optional</span></label><div class="cprow"><textarea class="inp pcap" id="fPostCap" placeholder="The caption to paste"></textarea><button type="button" class="copybtn" data-copy="fPostCap" title="Copy caption" aria-label="Copy caption"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
       <div class="frow hidden" id="pcRow2"><label>Second caption <span class="opt">— optional, for a second group or platform</span></label><div class="cprow"><textarea class="inp pcap" id="fPostCap2" placeholder="A different caption for the second place it posts"></textarea><button type="button" class="copybtn" data-copy="fPostCap2" title="Copy second caption" aria-label="Copy second caption"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
       <div class="f2" id="footRow">
@@ -1983,7 +1987,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="3.3.0", APP_BUILD="2027-01-01";
+const APP_VERSION="3.3.1", APP_BUILD="2027-01-01";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -3546,7 +3550,7 @@ function syncDueRow(){
   const ref=$("#refRow");if(ref)ref.classList.toggle("hidden",film);
   const au=$("#audioRow");if(au)au.classList.toggle("hidden",film||po);
   if(rvr)rvr.classList.toggle("hidden",film||po);
-  ["pcRow","pcRow2"].forEach(id=>{const el=$("#"+id);if(el)el.classList.toggle("hidden",!po);});
+  ["piRow","pcRow","pcRow2"].forEach(id=>{const el=$("#"+id);if(el)el.classList.toggle("hidden",!po);});
 }
 function fillClientSelect(sel,opts){
   // A client whose last day has passed drops into an "Ended clients" group at
@@ -3568,7 +3572,7 @@ function openAdd(prefillDate,prefillClient,prefillType){
   else curType=tabType||"daily";
   buildTypePick();syncDueRow();fillClientSelect($("#fClient"));
   if(prefillClient)$("#fClient").value=prefillClient;
-  $("#fName").value="";$("#fAssignee").value="";$("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value="";$("#fPostCap").value="";$("#fPostCap2").value="";
+  $("#fName").value="";$("#fAssignee").value="";$("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value="";$("#fPostCap").value="";$("#fPostCap2").value="";$("#fPostImg").value="";syncPostImg();
   $("#fDue").value=prefillDate||"";{const fpo=$("#fPost");if(fpo)fpo.value="";}const fd=$("#fDelivered");if(fd)fd.checked=false;const fr=$("#fRecur");if(fr)fr.value="none";const fv=$("#fRevision");if(fv)fv.checked=false;const fp=$("#fPriority");if(fp)fp.checked=false;const fcx=$("#fCaptions");if(fcx)fcx.checked=false;const ffm=$("#fFormat");if(ffm)ffm.value="";const fmu=$("#fMusic");if(fmu)fmu.checked=false;const fst=$("#fScreenTitle");if(fst)fst.value="";
   const de=$("#dupEntry");if(de)de.style.display="none";const del=$("#delEntry");if(del){del.style.display="none";del.classList.remove("armed");const dl=$("#delLabel");if(dl)dl.textContent="Delete";}
   setSubmitterNote(null);
@@ -3779,7 +3783,7 @@ function convertSticky(id){
   $("#editId").value=id;$("#addTitle").textContent="Convert to deliverable";
   buildTypePick();syncDueRow();fillClientSelect($("#fClient"),{keep:t.clientAbbr});
   $("#fClient").value=t.clientAbbr||"";$("#fName").value=t.projectName||"";$("#fAssignee").value=t.assignee||"";$("#fDue").value=t.dueDate||"";
-  $("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value=t.notes||"";$("#fPostCap").value="";$("#fPostCap2").value="";
+  $("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value=t.notes||"";$("#fPostCap").value="";$("#fPostCap2").value="";$("#fPostImg").value="";syncPostImg();
   const fd=$("#fDelivered");if(fd)fd.checked=false;const fr=$("#fRecur");if(fr)fr.value="none";const fv=$("#fRevision");if(fv)fv.checked=false;const fp=$("#fPriority");if(fp)fp.checked=false;const fcx=$("#fCaptions");if(fcx)fcx.checked=false;const ffm=$("#fFormat");if(ffm)ffm.value="";const fmu=$("#fMusic");if(fmu)fmu.checked=false;const fst=$("#fScreenTitle");if(fst)fst.value="";
   const de=$("#dupEntry");if(de)de.style.display="none";
   setSubmitterNote(t);
@@ -3807,6 +3811,18 @@ function openField(id){
   if(!u){toast("That doesn't look like a web link");return;}
   window.open(u,"_blank","noopener");
 }
+/* Post Only image: shows the picture at the Image link, with a Download button.
+   Hidden when the box is empty, the link is not a web link, or the picture won't load. */
+function syncPostImg(){
+  const inp=$("#fPostImg"),box=$("#piPrev"),img=$("#piImg");if(!inp||!box||!img)return;
+  let u=null;const v=inp.value.trim();
+  if(v){try{const x=new URL(v,location.href);if(x.protocol==="https:"||x.protocol==="http:"||x.protocol===location.protocol)u=x.href;}catch(e){}}
+  if(!u){box.classList.add("hidden");img.removeAttribute("src");return;}
+  img.onerror=()=>box.classList.add("hidden");
+  img.onload=()=>box.classList.remove("hidden");
+  $("#piLink").href=u;const dl=$("#piDl");dl.href=u;dl.setAttribute("download",decodeURIComponent(u.split("/").pop().split("?")[0])||"image");
+  if(img.getAttribute("src")!==u){box.classList.add("hidden");img.src=u;}
+}
 function autoGrowNotes(){
   const el=$("#fNotes"); if(!el)return;
   el.style.height="auto";
@@ -3815,7 +3831,7 @@ function autoGrowNotes(){
 }
 function setModalRO(ro){
   ro=!!ro; const scrim=$("#addScrim"); if(scrim)scrim.classList.toggle("ro",ro);
-  ["fClient","fName","fScreenTitle","fAssignee","fDue","fPost","fNotes","fPostCap","fPostCap2","fProject","fFootage","fFootage2","fAudio"].forEach(fid=>{const el=$("#"+fid);if(!el)return;if(el.tagName==="SELECT")el.disabled=ro;else el.readOnly=ro;});
+  ["fClient","fName","fScreenTitle","fAssignee","fDue","fPost","fNotes","fPostCap","fPostCap2","fPostImg","fProject","fFootage","fFootage2","fAudio"].forEach(fid=>{const el=$("#"+fid);if(!el)return;if(el.tagName==="SELECT")el.disabled=ro;else el.readOnly=ro;});
   ["fDelivered","fRecur","fRevision","fPriority","fCaptions","fMusic","fFormat"].forEach(fid=>{const el=$("#"+fid);if(el)el.disabled=ro;});
   (window.requestAnimationFrame||setTimeout)(autoGrowNotes,0);
 }
@@ -3826,7 +3842,7 @@ function openEdit(id){
   curType=t.type;buildTypePick();syncDueRow();fillClientSelect($("#fClient"),{keep:t.clientAbbr});
   $("#fClient").value=t.clientAbbr;$("#fName").value=t.projectName||"";$("#fAssignee").value=t.assignee||"";$("#fDue").value=t.dueDate||"";
   {const fpo=$("#fPost");if(fpo)fpo.value=hasSplitDays(t)?t.postDate:"";}
-  $("#fProject").value=t.projectUrl||"";$("#fFootage").value=t.footageUrl||"";$("#fFootage2").value=t.footageUrl2||"";$("#fAudio").value=t.audioUrl||"";$("#fNotes").value=t.notes||"";$("#fPostCap").value=t.postCaption||"";$("#fPostCap2").value=t.postCaption2||"";
+  $("#fProject").value=t.projectUrl||"";$("#fFootage").value=t.footageUrl||"";$("#fFootage2").value=t.footageUrl2||"";$("#fAudio").value=t.audioUrl||"";$("#fNotes").value=t.notes||"";$("#fPostCap").value=t.postCaption||"";$("#fPostCap2").value=t.postCaption2||"";$("#fPostImg").value=t.postImage||"";syncPostImg();
   const fd=$("#fDelivered");if(fd)fd.checked=!!t.delivered;const fr=$("#fRecur");if(fr)fr.value=t.recur||"none";const fv=$("#fRevision");if(fv)fv.checked=!!t.revision;const fp=$("#fPriority");if(fp)fp.checked=!!t.priority;const fcx=$("#fCaptions");if(fcx)fcx.checked=!!t.captions;const ffm=$("#fFormat");if(ffm)ffm.value=t.type==="daily"?(t.format||formatFromName(t.projectName)):"";const fmu=$("#fMusic");if(fmu)fmu.checked=!!t.music;const fst=$("#fScreenTitle");if(fst)fst.value=t.screenTitle||"";
   const de=$("#dupEntry");if(de)de.style.display=ro?"none":"";const del=$("#delEntry");if(del){del.style.display=ro?"none":"";del.classList.remove("armed");const dl=$("#delLabel");if(dl)dl.textContent="Delete";}
   setSubmitterNote(t);
@@ -3847,7 +3863,7 @@ async function saveEntry(){
     if(_why&&!(_ex&&_ex.dueDate===due&&_ex.clientAbbr===abbr)&&!confirm(_why+". This entry is dated "+dayLabel(due)+", which is after it.\n\nSave it anyway?"))return;
   }
   const data={type:curType,clientAbbr:abbr,projectName:$("#fName").value.trim(),assignee:$("#fAssignee").value,dueDate:due,postDate:postOn,projectUrl:curType==="filming"?"":$("#fProject").value.trim(),footageUrl:$("#fFootage").value.trim(),footageUrl2:$("#fFootage2").value.trim(),audioUrl:curType==="filming"?"":$("#fAudio").value.trim(),notes:$("#fNotes").value.trim(),delivered:(curType==="daily"||curType==="longform")?$("#fDelivered").checked:false,recur:curType==="filming"?$("#fRecur").value:"none",revision:$("#fRevision")?$("#fRevision").checked:false,priority:$("#fPriority")?$("#fPriority").checked:false,captions:$("#fCaptions")?$("#fCaptions").checked:false,music:$("#fMusic")?$("#fMusic").checked:false,screenTitle:$("#fScreenTitle")?$("#fScreenTitle").value.trim():"",format:(curType==="daily"&&$("#fFormat"))?$("#fFormat").value:""};
-  if(curType===POST_ONLY){data.postDate="";data.revision=false;data.postCaption=$("#fPostCap").value.trim();data.postCaption2=$("#fPostCap2").value.trim();}
+  if(curType===POST_ONLY){data.postDate="";data.revision=false;data.postCaption=$("#fPostCap").value.trim();data.postCaption2=$("#fPostCap2").value.trim();data.postImage=$("#fPostImg").value.trim();}
   if(BUILTIN_IDS.includes(curType)){data.footageUrl="";data.footageUrl2="";data.audioUrl="";data.captions=false;data.music=false;data.screenTitle="";data.priority=false;}
   let task;
   if(id){const ex=state.tasks.find(x=>x.id===id);task=ex?{...ex,...data}:{id,completed:false,completedAt:null,createdAt:Date.now(),...data};}
@@ -4379,8 +4395,8 @@ function parseCSV(text){
   return rows.filter(r=>r.length>1||(r.length===1&&r[0].trim()!==""));
 }
 function exportCSV(){
-  const headers=["ID","Type","ClientAbbr","ClientName","ProjectName","Editor","DueDate","PostDate","Status","ProjectURL","FootageURL","FootageURL2","AudioURL","Notes","Captions","StockMusic","ScreenTitle","ClientIG","ClientTikTok","ClientYT","ClientFB","Caption","Caption2"];
-  const rows=state.tasks.filter(t=>!t.completed).map(t=>{const c=clientByAbbr(t.clientAbbr)||{};return [t.id,(TYPE_MAP[t.type]?.label||t.type),t.clientAbbr,c.name||"",t.projectName||"",t.assignee||"",t.dueDate||"",(hasSplitDays(t)?t.postDate:""),"Active",t.projectUrl||"",t.footageUrl||"",t.footageUrl2||"",t.audioUrl||"",t.notes||"",t.captions?"yes":"",t.music?"yes":"",t.screenTitle||"",(c.social||{}).ig||"",(c.social||{}).tiktok||"",(c.social||{}).yt||"",(c.social||{}).fb||"",t.postCaption||"",t.postCaption2||""];});
+  const headers=["ID","Type","ClientAbbr","ClientName","ProjectName","Editor","DueDate","PostDate","Status","ProjectURL","FootageURL","FootageURL2","AudioURL","Notes","Captions","StockMusic","ScreenTitle","ClientIG","ClientTikTok","ClientYT","ClientFB","Caption","Caption2","Image"];
+  const rows=state.tasks.filter(t=>!t.completed).map(t=>{const c=clientByAbbr(t.clientAbbr)||{};return [t.id,(TYPE_MAP[t.type]?.label||t.type),t.clientAbbr,c.name||"",t.projectName||"",t.assignee||"",t.dueDate||"",(hasSplitDays(t)?t.postDate:""),"Active",t.projectUrl||"",t.footageUrl||"",t.footageUrl2||"",t.audioUrl||"",t.notes||"",t.captions?"yes":"",t.music?"yes":"",t.screenTitle||"",(c.social||{}).ig||"",(c.social||{}).tiktok||"",(c.social||{}).yt||"",(c.social||{}).fb||"",t.postCaption||"",t.postCaption2||"",t.postImage||""];});
   const blob=new Blob([toCSV(headers,rows)],{type:"text/csv;charset=utf-8"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download=`anomaly-pipeline-${todayStr()}.csv`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
@@ -4392,7 +4408,7 @@ async function importCSV(file){
   let text; try{text=await file.text();}catch(e){toast("Couldn't read file");return;}
   const rows=parseCSV(text); if(rows.length<2){toast("Nothing to import");return;}
   const head=rows[0].map(h=>h.trim().toLowerCase()), idx=n=>head.indexOf(n);
-  const col={id:idx("id"),type:idx("type"),abbr:idx("clientabbr")>=0?idx("clientabbr"):idx("client"),name:idx("clientname"),proj:idx("projectname"),ed:idx("editor"),due:idx("duedate"),post:idx("postdate"),status:idx("status"),purl:idx("projecturl"),furl:idx("footageurl"),furl2:idx("footageurl2"),aurl:idx("audiourl"),notes:idx("notes"),caps:idx("captions"),mus:idx("stockmusic"),sti:idx("screentitle"),sig:idx("clientig"),stt:idx("clienttiktok"),syt:idx("clientyt"),sfb:idx("clientfb"),pcap:idx("caption"),pcap2:idx("caption2")};
+  const col={id:idx("id"),type:idx("type"),abbr:idx("clientabbr")>=0?idx("clientabbr"):idx("client"),name:idx("clientname"),proj:idx("projectname"),ed:idx("editor"),due:idx("duedate"),post:idx("postdate"),status:idx("status"),purl:idx("projecturl"),furl:idx("footageurl"),furl2:idx("footageurl2"),aurl:idx("audiourl"),notes:idx("notes"),caps:idx("captions"),mus:idx("stockmusic"),sti:idx("screentitle"),sig:idx("clientig"),stt:idx("clienttiktok"),syt:idx("clientyt"),sfb:idx("clientfb"),pcap:idx("caption"),pcap2:idx("caption2"),pimg:idx("image")};
   if(col.abbr<0){toast("CSV needs a ClientAbbr column");return;}
   let added=0,updated=0,skipped=0;const socialDone=new Set();
   for(let r=1;r<rows.length;r++){
@@ -4412,7 +4428,7 @@ async function importCSV(file){
     const id=g(col.id)||("t"+Date.now()+Math.random().toString(36).slice(2,6));
     const existing=state.tasks.find(x=>x.id===id);
     if(col.post<0)post=(existing&&existing.dueDate===due&&hasSplitDays(existing))?existing.postDate:"";
-    await backend.upsertTask({id,type:typeId,clientAbbr:abbr,projectName:g(col.proj),assignee:g(col.ed),dueDate:due,postDate:post,projectUrl:g(col.purl),footageUrl:g(col.furl),footageUrl2:g(col.furl2),audioUrl:g(col.aurl),notes:g(col.notes),captions:/^(yes|true|1)$/i.test(g(col.caps)),music:/^(yes|true|1)$/i.test(g(col.mus)),screenTitle:g(col.sti),postCaption:col.pcap>=0?g(col.pcap):((existing&&existing.postCaption)||""),postCaption2:col.pcap2>=0?g(col.pcap2):((existing&&existing.postCaption2)||""),completed,completedAt:completed?((existing&&existing.completedAt)||Date.now()):null,createdAt:existing?existing.createdAt:Date.now()});
+    await backend.upsertTask({id,type:typeId,clientAbbr:abbr,projectName:g(col.proj),assignee:g(col.ed),dueDate:due,postDate:post,projectUrl:g(col.purl),footageUrl:g(col.furl),footageUrl2:g(col.furl2),audioUrl:g(col.aurl),notes:g(col.notes),captions:/^(yes|true|1)$/i.test(g(col.caps)),music:/^(yes|true|1)$/i.test(g(col.mus)),screenTitle:g(col.sti),postCaption:col.pcap>=0?g(col.pcap):((existing&&existing.postCaption)||""),postCaption2:col.pcap2>=0?g(col.pcap2):((existing&&existing.postCaption2)||""),postImage:col.pimg>=0?g(col.pimg):((existing&&existing.postImage)||""),completed,completedAt:completed?((existing&&existing.completedAt)||Date.now()):null,createdAt:existing?existing.createdAt:Date.now()});
     existing?updated++:added++;
   }
   if(socialDone.size)await syncSocialMirror();
@@ -4608,6 +4624,7 @@ function wireUp(){
   });
   updateUndoUI();
   document.querySelectorAll(".copybtn[data-copy]").forEach(b=>b.onclick=()=>copyField(b.dataset.copy,b));
+  {const pi=$("#fPostImg");if(pi)pi.addEventListener("input",syncPostImg);}
   document.querySelectorAll(".copybtn[data-open]").forEach(b=>b.onclick=()=>openField(b.dataset.open));
   const fnt=$("#fNotes");if(fnt)fnt.oninput=autoGrowNotes;
   const delBtn=$("#delEntry");let delTimer=null;if(delBtn)delBtn.onclick=async()=>{
