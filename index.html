@@ -532,6 +532,8 @@ select.sel:hover{border-color:var(--sage)}
 .inp:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px var(--sage-soft)}
 textarea.inp{resize:vertical;min-height:64px}
 #fNotes{max-height:50vh;overflow-y:auto}
+textarea.inp.pcap{height:150px;min-height:110px;max-height:45vh;overflow-y:auto;flex:1;min-width:0;resize:vertical;white-space:pre-wrap}
+.cprow .pcap+.copybtn{align-self:flex-start;height:40px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .typepick{display:flex;gap:7px;flex-wrap:wrap}
 .tp{border:1px solid var(--line-2);background:var(--paper);padding:8px 13px;border-radius:9px;font-weight:600;font-size:13px;color:var(--ink-2)}
@@ -1329,6 +1331,8 @@ body.phone .cal-nodate .cchip{width:100%;min-height:44px;font-size:14px}
       <div class="frow" id="musicRow"><label>Music</label><label class="chk"><input type="checkbox" id="fMusic"> Add Stock Music?</label></div>
       <div class="frow" id="recurRow"><label>Recurring</label><select class="inp" id="fRecur"><option value="none">One-off</option><option value="weekly">Weekly</option><option value="biweekly">Every 2 weeks</option><option value="monthly">Monthly</option><option value="bimonthly">Every 2 months</option><option value="quarterly">Quarterly</option></select><div class="hint">When completed, the next run is auto-scheduled.</div></div>
       <div class="frow" id="refRow"><label id="refLbl">Reference / Inspiration Video <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fProject" placeholder="https://next.frame.io/...  ·  reference or inspo link"><button type="button" class="copybtn" data-copy="fProject" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fProject" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
+      <div class="frow hidden" id="pcRow"><label>Caption <span class="opt">— optional</span></label><div class="cprow"><textarea class="inp pcap" id="fPostCap" placeholder="The caption to paste"></textarea><button type="button" class="copybtn" data-copy="fPostCap" title="Copy caption" aria-label="Copy caption"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
+      <div class="frow hidden" id="pcRow2"><label>Second caption <span class="opt">— optional, for a second group or platform</span></label><div class="cprow"><textarea class="inp pcap" id="fPostCap2" placeholder="A different caption for the second place it posts"></textarea><button type="button" class="copybtn" data-copy="fPostCap2" title="Copy second caption" aria-label="Copy second caption"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div></div>
       <div class="f2" id="footRow">
         <div class="frow"><label>Footage Folder <span class="opt">— optional</span></label><div class="cprow"><input type="url" class="inp" id="fFootage" placeholder="Link to footage"><button type="button" class="copybtn" data-copy="fFootage" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fFootage" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
         <div class="frow"><label>Additional Footage <span class="opt">— optional, second location</span></label><div class="cprow"><input type="url" class="inp" id="fFootage2" placeholder="Link to more footage (different drive, card, or folder)"><button type="button" class="copybtn" data-copy="fFootage2" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="copybtn" data-open="fFootage2" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button></div></div>
@@ -1391,6 +1395,7 @@ const DEFAULT_TYPES=[
   {id:"listings",label:"Listings",due:true,color:"#5f9a76"},
   {id:"blog",label:"Blog",due:true,color:"#c8893c"},
   {id:"newsletter",label:"Newsletter",due:true,color:"#7a6aa8"},
+  {id:"posting",label:"Post Only",due:true,color:"#3f8fb5"},
   {id:"filming",label:"Footage Runs",due:true,color:"#c2607a"},
   {id:"braindump",label:"Sticky Note",due:false,color:"#8b7fb0"},
 ];
@@ -1415,11 +1420,14 @@ let TYPES=DEFAULT_TYPES.map(t=>({...t}));
 const WRITTEN_IDS=["blog","newsletter"];
 const WRITTEN_KINDS=[["blog","blogDates","blog"],["newsletter","newsDates","newsletter"]];
 const isWritten=t=>!!t&&WRITTEN_IDS.includes(t.type);
+// Post Only (v3.3.0): the content arrives finished, so the entry is one date and one tick.
+const POST_ONLY="posting";
+const BUILTIN_IDS=WRITTEN_IDS.concat([POST_ONLY]);
 // A saved type list from before v3.2.0 has no Blog or Newsletter: add them in
 // memory, ahead of Footage Runs, without writing anything.
 function withWrittenTypes(list){
   const out=(list||[]).slice();
-  DEFAULT_TYPES.filter(d=>WRITTEN_IDS.includes(d.id)&&!out.some(t=>t.id===d.id)).forEach(d=>{const i=out.findIndex(t=>t.id==="filming");out.splice(i<0?out.length:i,0,{...d});});
+  DEFAULT_TYPES.filter(d=>BUILTIN_IDS.includes(d.id)&&!out.some(t=>t.id===d.id)).forEach(d=>{const i=out.findIndex(t=>t.id==="filming");out.splice(i<0?out.length:i,0,{...d});});
   return out;
 }
 /* Active switch (v3.2.0): `active:false` on the client hides it from the
@@ -1975,7 +1983,7 @@ function afterEndNote(abbr,ds){
   return `${c.name}'s end date ${clientEnded(c)?"was":"is"} ${dayLabel(c.endDate)}`;
 }
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),ms||1900);}
-const APP_VERSION="3.2.0", APP_BUILD="2026-12-29";
+const APP_VERSION="3.3.0", APP_BUILD="2027-01-01";
 const DEFAULT_TZ="America/New_York";
 let PROJECT_TZ="";
 function projTZ(){return PROJECT_TZ||DEFAULT_TZ;}
@@ -1999,10 +2007,10 @@ function refreshUI(){render();}
 /* Content type (v2.30.0). Dailies are a reel, a carousel or a static; every
    other edit type is "other". An entry with no saved choice is read from the
    "(REEL)" style prefix the team types at the start of the project name. */
-const FORMAT_GROUPS=[["reel","Reels"],["carousel","Carousels"],["static","Static"],["blog","Blogs"],["newsletter","Newsletters"],["other","Other"]];
+const FORMAT_GROUPS=[["reel","Reels"],["carousel","Carousels"],["static","Static"],["blog","Blogs"],["newsletter","Newsletters"],["posting","Post only"],["other","Other"]];
 const FORMAT_LABEL={reel:"Reel",carousel:"Carousel",static:"Static"};
 function formatFromName(n){const m=/^\s*[(\[]\s*(?:video\s+)?(reel|carousel|static)s?\s*[)\]]/i.exec(n||"");return m?m[1].toLowerCase():"";}
-function taskFormat(t){if(isWritten(t))return t.type;if(!t||t.type!=="daily")return"other";const f=t.format||formatFromName(t.projectName);return FORMAT_LABEL[f]?f:"other";}
+function taskFormat(t){if(isWritten(t)||(t&&t.type===POST_ONLY))return t.type;if(!t||t.type!=="daily")return"other";const f=t.format||formatFromName(t.projectName);return FORMAT_LABEL[f]?f:"other";}
 function groupedChips(list){
   if(!list||!list.length)return"";
   const by={};list.forEach(t=>{const f=taskFormat(t);(by[f]=by[f]||[]).push(t);});
@@ -2242,7 +2250,7 @@ async function fetchFrameioFolders(){
 function openBatch(){
   if(state.locked||!canEdit()){toast("Managers and admins only");return;}
   fillClientSelect($("#bClient"),{activeOnly:true});
-  $("#bType").innerHTML=TYPES.filter(t=>t.id!=="filming"&&t.id!=="braindump"&&!WRITTEN_IDS.includes(t.id)).map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("");
+  $("#bType").innerHTML=TYPES.filter(t=>t.id!=="filming"&&t.id!=="braindump"&&!BUILTIN_IDS.includes(t.id)).map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("");
   $("#bAssignee").innerHTML=bdEdOpts("");
   $("#bStart").value=todayStr();
   $("#bList").value=""; $("#bPreview").innerHTML=""; $("#bCreate").disabled=true;
@@ -2494,7 +2502,7 @@ function isReadyToEdit(t){return hasFootage(t)&&!!(t.assignee&&String(t.assignee
 function missCause(t){return ((t.footageUrl&&String(t.footageUrl).trim())||(t.footageUrl2&&String(t.footageUrl2).trim()))?"edit":"footage";}
 function urgClass(t){const di=TYPE_MAP[t.type]?.due?dueInfo(t.dueDate):null;if(!di)return"u-none";if(di.days<0)return"u-over";if(di.days<=3)return"u-soon";if(di.days<=6)return"u-week";return"u-later";}
 /* Edit by vs Post on: dueDate is the day the edit is due; postDate is the day it goes out (blank = same day). */
-function usesPostDate(t){return !!(t&&TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.type!=="filming"&&t.type!=="braindump");}
+function usesPostDate(t){return !!(t&&TYPE_MAP[t.type]&&TYPE_MAP[t.type].due&&t.type!=="filming"&&t.type!=="braindump"&&t.type!==POST_ONLY);}
 function hasSplitDays(t){return usesPostDate(t)&&!!t.postDate&&!!t.dueDate&&/^\d{4}-\d{2}-\d{2}$/.test(String(t.postDate))&&t.postDate>t.dueDate;}
 function postDay(t){return hasSplitDays(t)?t.postDate:(t.dueDate||null);}
 function shortDay(ds){const d=new Date(ds+"T00:00:00");return isNaN(d)?String(ds):d.toLocaleDateString("en-US",{weekday:"short"})+" "+d.getDate();}
@@ -3525,18 +3533,20 @@ function syncDueRow(){
   const rvr=$("#revRow");if(rvr)rvr.classList.toggle("hidden",film);
   const _pt=usesPostDate({type:curType});
   const pr=$("#postRow");if(pr)pr.classList.toggle("hidden",!_pt);
-  const wr=WRITTEN_IDS.includes(curType), OPT=' <span class="opt">\u2014 optional</span>';
-  const dl=$("#dueLbl");if(dl)dl.textContent=film?"Film Date":(wr?"Write by":(_pt?"Edit by":"Due Date"));
-  ["stRow","capRow","musicRow","footRow","prioRow","fNextSched"].forEach(id=>{const el=$("#"+id);if(el)el.classList.toggle("hidden",wr);});
-  const nl=$("#nameLbl");if(nl)nl.innerHTML=(wr?"Title":"Project Name")+OPT;
-  const fn=$("#fName");if(fn)fn.placeholder=wr?"e.g. January blog: kitchen trends":"e.g. June Brand Film  \u00b7  Listing \u2014 123 Oak St";
+  const wr=WRITTEN_IDS.includes(curType), po=curType===POST_ONLY, OPT=' <span class="opt">\u2014 optional</span>';
+  const dl=$("#dueLbl");if(dl)dl.textContent=film?"Film Date":(wr?"Write by":(po?"Post on":(_pt?"Edit by":"Due Date")));
+  ["stRow","capRow","musicRow","footRow","prioRow","fNextSched"].forEach(id=>{const el=$("#"+id);if(el)el.classList.toggle("hidden",wr||po);});
+  const nl=$("#nameLbl");if(nl)nl.innerHTML=(wr?"Title":(po?"Post":"Project Name"))+OPT;
+  const fn=$("#fName");if(fn)fn.placeholder=wr?"e.g. January blog: kitchen trends":(po?"e.g. 5% Back \u00b7 9 AM":"e.g. June Brand Film  \u00b7  Listing \u2014 123 Oak St");
   const pl=$("#postLbl");if(pl)pl.innerHTML=wr?'Publish on <span class="opt">\u2014 leave blank if it publishes the day it is written</span>':'Post on <span class="opt">\u2014 leave blank if it posts the day it is edited</span>';
-  const rl=$("#refLbl");if(rl)rl.innerHTML=(wr?"Draft link":"Reference / Inspiration Video")+OPT;
-  const fpj=$("#fProject");if(fpj)fpj.placeholder=wr?"Link to the draft":"https://next.frame.io/...  \u00b7  reference or inspo link";
-  const dh=$("#dueHint");if(dh)dh.style.display=(film||_pt)?"none":"";
-  const al=$("#asgLbl");if(al)al.innerHTML=(film?"Shooter":(wr?"Writer":"Editor"))+' <span class="opt">— optional</span>';
+  const rl=$("#refLbl");if(rl)rl.innerHTML=(wr?"Draft link":(po?"Content link":"Reference / Inspiration Video"))+OPT;
+  const fpj=$("#fProject");if(fpj)fpj.placeholder=wr?"Link to the draft":(po?"Link to the caption and visual":"https://next.frame.io/...  \u00b7  reference or inspo link");
+  const dh=$("#dueHint");if(dh)dh.style.display=(film||_pt||po)?"none":"";
+  const al=$("#asgLbl");if(al)al.innerHTML=(film?"Shooter":(wr?"Writer":(po?"Posted by":"Editor")))+' <span class="opt">— optional</span>';
   const ref=$("#refRow");if(ref)ref.classList.toggle("hidden",film);
-  const au=$("#audioRow");if(au)au.classList.toggle("hidden",film);
+  const au=$("#audioRow");if(au)au.classList.toggle("hidden",film||po);
+  if(rvr)rvr.classList.toggle("hidden",film||po);
+  ["pcRow","pcRow2"].forEach(id=>{const el=$("#"+id);if(el)el.classList.toggle("hidden",!po);});
 }
 function fillClientSelect(sel,opts){
   // A client whose last day has passed drops into an "Ended clients" group at
@@ -3558,7 +3568,7 @@ function openAdd(prefillDate,prefillClient,prefillType){
   else curType=tabType||"daily";
   buildTypePick();syncDueRow();fillClientSelect($("#fClient"));
   if(prefillClient)$("#fClient").value=prefillClient;
-  $("#fName").value="";$("#fAssignee").value="";$("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value="";
+  $("#fName").value="";$("#fAssignee").value="";$("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value="";$("#fPostCap").value="";$("#fPostCap2").value="";
   $("#fDue").value=prefillDate||"";{const fpo=$("#fPost");if(fpo)fpo.value="";}const fd=$("#fDelivered");if(fd)fd.checked=false;const fr=$("#fRecur");if(fr)fr.value="none";const fv=$("#fRevision");if(fv)fv.checked=false;const fp=$("#fPriority");if(fp)fp.checked=false;const fcx=$("#fCaptions");if(fcx)fcx.checked=false;const ffm=$("#fFormat");if(ffm)ffm.value="";const fmu=$("#fMusic");if(fmu)fmu.checked=false;const fst=$("#fScreenTitle");if(fst)fst.value="";
   const de=$("#dupEntry");if(de)de.style.display="none";const del=$("#delEntry");if(del){del.style.display="none";del.classList.remove("armed");const dl=$("#delLabel");if(dl)dl.textContent="Delete";}
   setSubmitterNote(null);
@@ -3769,7 +3779,7 @@ function convertSticky(id){
   $("#editId").value=id;$("#addTitle").textContent="Convert to deliverable";
   buildTypePick();syncDueRow();fillClientSelect($("#fClient"),{keep:t.clientAbbr});
   $("#fClient").value=t.clientAbbr||"";$("#fName").value=t.projectName||"";$("#fAssignee").value=t.assignee||"";$("#fDue").value=t.dueDate||"";
-  $("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value=t.notes||"";
+  $("#fProject").value="";$("#fFootage").value="";$("#fFootage2").value="";$("#fAudio").value="";$("#fNotes").value=t.notes||"";$("#fPostCap").value="";$("#fPostCap2").value="";
   const fd=$("#fDelivered");if(fd)fd.checked=false;const fr=$("#fRecur");if(fr)fr.value="none";const fv=$("#fRevision");if(fv)fv.checked=false;const fp=$("#fPriority");if(fp)fp.checked=false;const fcx=$("#fCaptions");if(fcx)fcx.checked=false;const ffm=$("#fFormat");if(ffm)ffm.value="";const fmu=$("#fMusic");if(fmu)fmu.checked=false;const fst=$("#fScreenTitle");if(fst)fst.value="";
   const de=$("#dupEntry");if(de)de.style.display="none";
   setSubmitterNote(t);
@@ -3777,9 +3787,10 @@ function convertSticky(id){
 }
 function copyField(id,btn){
   const el=$("#"+id);if(!el)return;const v=(el.value||"").trim();
-  if(!v){toast("No link here yet");return;}
-  const ok=()=>{if(btn){btn.classList.add("copied");setTimeout(()=>btn.classList.remove("copied"),1200);}toast("Link copied");};
-  const fb=()=>{try{const wasRO=el.readOnly;el.readOnly=false;el.focus();el.select();document.execCommand&&document.execCommand("copy");el.readOnly=wasRO;ok();}catch(e){toast("Couldn't copy — select the link manually");}};
+  const cap=el.tagName==="TEXTAREA";
+  if(!v){toast(cap?"No caption here yet":"No link here yet");return;}
+  const ok=()=>{if(btn){btn.classList.add("copied");setTimeout(()=>btn.classList.remove("copied"),1200);}toast(cap?"Caption copied":"Link copied");};
+  const fb=()=>{try{const wasRO=el.readOnly;el.readOnly=false;el.focus();el.select();document.execCommand&&document.execCommand("copy");el.readOnly=wasRO;ok();}catch(e){toast(cap?"Couldn't copy — select the caption by hand":"Couldn't copy — select the link manually");}};
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,fb);} else fb(); }catch(e){fb();}
 }
 /* Opens a link field in a new tab. Only web links are opened; a link typed
@@ -3804,7 +3815,7 @@ function autoGrowNotes(){
 }
 function setModalRO(ro){
   ro=!!ro; const scrim=$("#addScrim"); if(scrim)scrim.classList.toggle("ro",ro);
-  ["fClient","fName","fScreenTitle","fAssignee","fDue","fPost","fNotes","fProject","fFootage","fFootage2","fAudio"].forEach(fid=>{const el=$("#"+fid);if(!el)return;if(el.tagName==="SELECT")el.disabled=ro;else el.readOnly=ro;});
+  ["fClient","fName","fScreenTitle","fAssignee","fDue","fPost","fNotes","fPostCap","fPostCap2","fProject","fFootage","fFootage2","fAudio"].forEach(fid=>{const el=$("#"+fid);if(!el)return;if(el.tagName==="SELECT")el.disabled=ro;else el.readOnly=ro;});
   ["fDelivered","fRecur","fRevision","fPriority","fCaptions","fMusic","fFormat"].forEach(fid=>{const el=$("#"+fid);if(el)el.disabled=ro;});
   (window.requestAnimationFrame||setTimeout)(autoGrowNotes,0);
 }
@@ -3815,7 +3826,7 @@ function openEdit(id){
   curType=t.type;buildTypePick();syncDueRow();fillClientSelect($("#fClient"),{keep:t.clientAbbr});
   $("#fClient").value=t.clientAbbr;$("#fName").value=t.projectName||"";$("#fAssignee").value=t.assignee||"";$("#fDue").value=t.dueDate||"";
   {const fpo=$("#fPost");if(fpo)fpo.value=hasSplitDays(t)?t.postDate:"";}
-  $("#fProject").value=t.projectUrl||"";$("#fFootage").value=t.footageUrl||"";$("#fFootage2").value=t.footageUrl2||"";$("#fAudio").value=t.audioUrl||"";$("#fNotes").value=t.notes||"";
+  $("#fProject").value=t.projectUrl||"";$("#fFootage").value=t.footageUrl||"";$("#fFootage2").value=t.footageUrl2||"";$("#fAudio").value=t.audioUrl||"";$("#fNotes").value=t.notes||"";$("#fPostCap").value=t.postCaption||"";$("#fPostCap2").value=t.postCaption2||"";
   const fd=$("#fDelivered");if(fd)fd.checked=!!t.delivered;const fr=$("#fRecur");if(fr)fr.value=t.recur||"none";const fv=$("#fRevision");if(fv)fv.checked=!!t.revision;const fp=$("#fPriority");if(fp)fp.checked=!!t.priority;const fcx=$("#fCaptions");if(fcx)fcx.checked=!!t.captions;const ffm=$("#fFormat");if(ffm)ffm.value=t.type==="daily"?(t.format||formatFromName(t.projectName)):"";const fmu=$("#fMusic");if(fmu)fmu.checked=!!t.music;const fst=$("#fScreenTitle");if(fst)fst.value=t.screenTitle||"";
   const de=$("#dupEntry");if(de)de.style.display=ro?"none":"";const del=$("#delEntry");if(del){del.style.display=ro?"none":"";del.classList.remove("armed");const dl=$("#delLabel");if(dl)dl.textContent="Delete";}
   setSubmitterNote(t);
@@ -3836,7 +3847,8 @@ async function saveEntry(){
     if(_why&&!(_ex&&_ex.dueDate===due&&_ex.clientAbbr===abbr)&&!confirm(_why+". This entry is dated "+dayLabel(due)+", which is after it.\n\nSave it anyway?"))return;
   }
   const data={type:curType,clientAbbr:abbr,projectName:$("#fName").value.trim(),assignee:$("#fAssignee").value,dueDate:due,postDate:postOn,projectUrl:curType==="filming"?"":$("#fProject").value.trim(),footageUrl:$("#fFootage").value.trim(),footageUrl2:$("#fFootage2").value.trim(),audioUrl:curType==="filming"?"":$("#fAudio").value.trim(),notes:$("#fNotes").value.trim(),delivered:(curType==="daily"||curType==="longform")?$("#fDelivered").checked:false,recur:curType==="filming"?$("#fRecur").value:"none",revision:$("#fRevision")?$("#fRevision").checked:false,priority:$("#fPriority")?$("#fPriority").checked:false,captions:$("#fCaptions")?$("#fCaptions").checked:false,music:$("#fMusic")?$("#fMusic").checked:false,screenTitle:$("#fScreenTitle")?$("#fScreenTitle").value.trim():"",format:(curType==="daily"&&$("#fFormat"))?$("#fFormat").value:""};
-  if(WRITTEN_IDS.includes(curType)){data.footageUrl="";data.footageUrl2="";data.audioUrl="";data.captions=false;data.music=false;data.screenTitle="";data.priority=false;}
+  if(curType===POST_ONLY){data.postDate="";data.revision=false;data.postCaption=$("#fPostCap").value.trim();data.postCaption2=$("#fPostCap2").value.trim();}
+  if(BUILTIN_IDS.includes(curType)){data.footageUrl="";data.footageUrl2="";data.audioUrl="";data.captions=false;data.music=false;data.screenTitle="";data.priority=false;}
   let task;
   if(id){const ex=state.tasks.find(x=>x.id===id);task=ex?{...ex,...data}:{id,completed:false,completedAt:null,createdAt:Date.now(),...data};}
   else task={id:"t"+Date.now()+Math.random().toString(36).slice(2,6),completed:false,completedAt:null,createdAt:Date.now(),...data};
@@ -4292,7 +4304,7 @@ function settingsHTML(){
     <div class="card set-card set-wide">
       <div class="card-h">Edit Types <span class="set-count">${TYPES.length}</span></div>
       <div class="set-add"><input class="inp" id="typLabel" placeholder="New edit type"><input type="color" class="swatch" id="typColor" value="#6b7fa8"><label class="set-due"><input type="checkbox" id="typDue" checked> Due date</label><button class="btn primary" id="typAdd">Add</button></div>
-      <div class="set-list">${TYPES.filter(tp=>tp.id!=="filming"&&tp.id!=="braindump").map(tp=>{const u=state.tasks.filter(t=>t.type===tp.id).length;return `<div class="set-row" data-typ="${esc(tp.id)}"><input type="color" class="swatch" data-act="tcolor" value="${tp.color}"><input class="inp set-inp" data-act="tlabel" value="${esc(tp.label)}"><label class="set-due"><input type="checkbox" data-act="tdue" ${tp.due?"checked":""}> Uses due date</label><span class="set-used">${u} entr${u===1?"y":"ies"}</span><button class="ic del" data-act="trm" title="Remove" ${(u||TYPES.length<=1||WRITTEN_IDS.includes(tp.id))?"disabled":""}>${TRASH}</button></div>`;}).join("")}</div>
+      <div class="set-list">${TYPES.filter(tp=>tp.id!=="filming"&&tp.id!=="braindump").map(tp=>{const u=state.tasks.filter(t=>t.type===tp.id).length;return `<div class="set-row" data-typ="${esc(tp.id)}"><input type="color" class="swatch" data-act="tcolor" value="${tp.color}"><input class="inp set-inp" data-act="tlabel" value="${esc(tp.label)}"><label class="set-due"><input type="checkbox" data-act="tdue" ${tp.due?"checked":""}> Uses due date</label><span class="set-used">${u} entr${u===1?"y":"ies"}</span><button class="ic del" data-act="trm" title="Remove" ${(u||TYPES.length<=1||BUILTIN_IDS.includes(tp.id))?"disabled":""}>${TRASH}</button></div>`;}).join("")}</div>
     </div>
       ${isAdmin() ? `<div class="card set-card set-wide">
         <div class="card-h">Admin console</div>
@@ -4367,8 +4379,8 @@ function parseCSV(text){
   return rows.filter(r=>r.length>1||(r.length===1&&r[0].trim()!==""));
 }
 function exportCSV(){
-  const headers=["ID","Type","ClientAbbr","ClientName","ProjectName","Editor","DueDate","PostDate","Status","ProjectURL","FootageURL","FootageURL2","AudioURL","Notes","Captions","StockMusic","ScreenTitle","ClientIG","ClientTikTok","ClientYT","ClientFB"];
-  const rows=state.tasks.filter(t=>!t.completed).map(t=>{const c=clientByAbbr(t.clientAbbr)||{};return [t.id,(TYPE_MAP[t.type]?.label||t.type),t.clientAbbr,c.name||"",t.projectName||"",t.assignee||"",t.dueDate||"",(hasSplitDays(t)?t.postDate:""),"Active",t.projectUrl||"",t.footageUrl||"",t.footageUrl2||"",t.audioUrl||"",t.notes||"",t.captions?"yes":"",t.music?"yes":"",t.screenTitle||"",(c.social||{}).ig||"",(c.social||{}).tiktok||"",(c.social||{}).yt||"",(c.social||{}).fb||""];});
+  const headers=["ID","Type","ClientAbbr","ClientName","ProjectName","Editor","DueDate","PostDate","Status","ProjectURL","FootageURL","FootageURL2","AudioURL","Notes","Captions","StockMusic","ScreenTitle","ClientIG","ClientTikTok","ClientYT","ClientFB","Caption","Caption2"];
+  const rows=state.tasks.filter(t=>!t.completed).map(t=>{const c=clientByAbbr(t.clientAbbr)||{};return [t.id,(TYPE_MAP[t.type]?.label||t.type),t.clientAbbr,c.name||"",t.projectName||"",t.assignee||"",t.dueDate||"",(hasSplitDays(t)?t.postDate:""),"Active",t.projectUrl||"",t.footageUrl||"",t.footageUrl2||"",t.audioUrl||"",t.notes||"",t.captions?"yes":"",t.music?"yes":"",t.screenTitle||"",(c.social||{}).ig||"",(c.social||{}).tiktok||"",(c.social||{}).yt||"",(c.social||{}).fb||"",t.postCaption||"",t.postCaption2||""];});
   const blob=new Blob([toCSV(headers,rows)],{type:"text/csv;charset=utf-8"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download=`anomaly-pipeline-${todayStr()}.csv`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
@@ -4380,7 +4392,7 @@ async function importCSV(file){
   let text; try{text=await file.text();}catch(e){toast("Couldn't read file");return;}
   const rows=parseCSV(text); if(rows.length<2){toast("Nothing to import");return;}
   const head=rows[0].map(h=>h.trim().toLowerCase()), idx=n=>head.indexOf(n);
-  const col={id:idx("id"),type:idx("type"),abbr:idx("clientabbr")>=0?idx("clientabbr"):idx("client"),name:idx("clientname"),proj:idx("projectname"),ed:idx("editor"),due:idx("duedate"),post:idx("postdate"),status:idx("status"),purl:idx("projecturl"),furl:idx("footageurl"),furl2:idx("footageurl2"),aurl:idx("audiourl"),notes:idx("notes"),caps:idx("captions"),mus:idx("stockmusic"),sti:idx("screentitle"),sig:idx("clientig"),stt:idx("clienttiktok"),syt:idx("clientyt"),sfb:idx("clientfb")};
+  const col={id:idx("id"),type:idx("type"),abbr:idx("clientabbr")>=0?idx("clientabbr"):idx("client"),name:idx("clientname"),proj:idx("projectname"),ed:idx("editor"),due:idx("duedate"),post:idx("postdate"),status:idx("status"),purl:idx("projecturl"),furl:idx("footageurl"),furl2:idx("footageurl2"),aurl:idx("audiourl"),notes:idx("notes"),caps:idx("captions"),mus:idx("stockmusic"),sti:idx("screentitle"),sig:idx("clientig"),stt:idx("clienttiktok"),syt:idx("clientyt"),sfb:idx("clientfb"),pcap:idx("caption"),pcap2:idx("caption2")};
   if(col.abbr<0){toast("CSV needs a ClientAbbr column");return;}
   let added=0,updated=0,skipped=0;const socialDone=new Set();
   for(let r=1;r<rows.length;r++){
@@ -4400,7 +4412,7 @@ async function importCSV(file){
     const id=g(col.id)||("t"+Date.now()+Math.random().toString(36).slice(2,6));
     const existing=state.tasks.find(x=>x.id===id);
     if(col.post<0)post=(existing&&existing.dueDate===due&&hasSplitDays(existing))?existing.postDate:"";
-    await backend.upsertTask({id,type:typeId,clientAbbr:abbr,projectName:g(col.proj),assignee:g(col.ed),dueDate:due,postDate:post,projectUrl:g(col.purl),footageUrl:g(col.furl),footageUrl2:g(col.furl2),audioUrl:g(col.aurl),notes:g(col.notes),captions:/^(yes|true|1)$/i.test(g(col.caps)),music:/^(yes|true|1)$/i.test(g(col.mus)),screenTitle:g(col.sti),completed,completedAt:completed?((existing&&existing.completedAt)||Date.now()):null,createdAt:existing?existing.createdAt:Date.now()});
+    await backend.upsertTask({id,type:typeId,clientAbbr:abbr,projectName:g(col.proj),assignee:g(col.ed),dueDate:due,postDate:post,projectUrl:g(col.purl),footageUrl:g(col.furl),footageUrl2:g(col.furl2),audioUrl:g(col.aurl),notes:g(col.notes),captions:/^(yes|true|1)$/i.test(g(col.caps)),music:/^(yes|true|1)$/i.test(g(col.mus)),screenTitle:g(col.sti),postCaption:col.pcap>=0?g(col.pcap):((existing&&existing.postCaption)||""),postCaption2:col.pcap2>=0?g(col.pcap2):((existing&&existing.postCaption2)||""),completed,completedAt:completed?((existing&&existing.completedAt)||Date.now()):null,createdAt:existing?existing.createdAt:Date.now()});
     existing?updated++:added++;
   }
   if(socialDone.size)await syncSocialMirror();
